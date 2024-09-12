@@ -3,7 +3,6 @@ package game.consumerables;
 import edu.monash.fit2099.engine.actors.Actor;
 import edu.monash.fit2099.engine.actors.attributes.ActorAttributeOperations;
 import edu.monash.fit2099.engine.actors.attributes.BaseActorAttributes;
-import edu.monash.fit2099.engine.items.Item;
 
 /**
  * Class representing a Flask of Rejuvenation that restores mana when consumed.
@@ -15,7 +14,7 @@ import edu.monash.fit2099.engine.items.Item;
  *
  * @author Gurgobind Singh
  */
-public class FlaskOfRejuvenation extends ConsumableItem
+public class FlaskOfRejuvenation extends ConsumableItem implements Consumable
 {
 
     /**
@@ -49,19 +48,18 @@ public class FlaskOfRejuvenation extends ConsumableItem
      * If there are no charges remaining, it prints a message indicating that the flask is empty.
      *
      * @param actor the actor consuming the flask
-     * @param item the item being consumed (e.g., this flask)
      * @return a message describing the result of consuming the flask
      */
     @Override
-    public String consume(Actor actor, Item item)
+    public String consume(Actor actor)
     {
         if (charges > 0)
         {
             actor.modifyAttribute(BaseActorAttributes.MANA, ActorAttributeOperations.INCREASE, RESTORE_MANA);
             charges--;
-            return  item + " consumed by " + actor + ". " + actor + " feels rejuvenated. ";
+            return  "Flask Of Rejuvenation consumed by " + actor + ". " + actor + " feels rejuvenated. ";
         } else {
-            return item + " is empty. ";
+            return "Flask Of Rejuvenation is empty. ";
         }
     }
 
