@@ -1,4 +1,4 @@
-package game;
+package game.utility;
 
 /**
  * Fancy messages used to print the game title
@@ -6,7 +6,7 @@ package game;
  * Font: Georgia11
  * Created by:
  * @author Adrian Kristanto
- * Modified by:
+ * Modified by: Gurgobind Singh
  */
 public class FancyMessage {
     public static String TITLE =
