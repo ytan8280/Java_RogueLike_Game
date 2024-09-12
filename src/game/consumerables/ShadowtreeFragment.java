@@ -3,7 +3,6 @@ package game.consumerables;
 import edu.monash.fit2099.engine.actors.Actor;
 import edu.monash.fit2099.engine.actors.attributes.ActorAttributeOperations;
 import edu.monash.fit2099.engine.actors.attributes.BaseActorAttributes;
-import edu.monash.fit2099.engine.items.Item;
 import game.attributes.ExtendedBaseActorAttributes;
 
 /**
@@ -15,7 +14,7 @@ import game.attributes.ExtendedBaseActorAttributes;
  *
  * @author Gurgobind Singh
  */
-public class ShadowtreeFragment extends ConsumableItem
+public class ShadowtreeFragment extends ConsumableItem implements Consumable
 {
 
     /**
@@ -50,18 +49,17 @@ public class ShadowtreeFragment extends ConsumableItem
      * The fragment is removed from the actor's inventory once consumed.
      *
      * @param actor the actor consuming the fragment
-     * @param item the item being consumed (e.g., this fragment)
      * @return a message describing the result of consuming the fragment, including the changes to the actor's attributes
      */
     @Override
-    public String consume(Actor actor, Item item)
+    public String consume(Actor actor)
     {
         actor.modifyAttributeMaximum(BaseActorAttributes.HEALTH, ActorAttributeOperations.INCREASE, MAX_HIT_POINTS_INCREASES);
         actor.modifyAttributeMaximum(BaseActorAttributes.MANA, ActorAttributeOperations.INCREASE, MAX_MANA_INCREASES);
         actor.modifyAttributeMaximum(ExtendedBaseActorAttributes.STRENGTH, ActorAttributeOperations.INCREASE, MAX_STRENGTH_INCREASES);
-        actor.removeItemFromInventory(item); // Remove the fragment from the actor's inventory
+        actor.removeItemFromInventory(this); // Remove the fragment from the actor's inventory
 
-        return item + " consumed by " + actor + ". " + actor + " feels stronger. ";
+        return "Shadowtree Fragment consumed by " + actor + ". " + actor + " feels stronger. ";
     }
 
 }
