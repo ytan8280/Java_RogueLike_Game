@@ -9,3 +9,7 @@
   MM     ,M   MM     ,M   MM    ,dP' MM     ,M   M     YMM           MM        MM      MM    MM    M     YMM `Mb.     MM  
 .JMMmmmmMMM .JMMmmmmMMM .JMMmmmdP' .JMMmmmmMMM .JML.    YM         .JMML.    .JMML.  .JMML..JMML..JML.    YM   `"bmmmdPY  
 ```
+```
+The link to group contributioon logs: 
+https://docs.google.com/spreadsheets/d/1SUf3UrHc17eIl8IGB3DIBPZ7dSrl_GxkQ95T_dozI7c/edit?usp=sharing
+```
