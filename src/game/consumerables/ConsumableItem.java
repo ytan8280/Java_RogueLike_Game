@@ -7,7 +7,6 @@ import game.actions.ConsumeAction;
 
 /**
  * Abstract class representing a consumable item in the game world.
- *
  * This class extends the Item class to provide a base for items that can be consumed by actors.
  * Consumable items have a defined behavior when they are consumed, which is specified by subclasses.
  * The Consumable class ensures that any item that can be consumed has a name, a display character,
@@ -15,21 +14,18 @@ import game.actions.ConsumeAction;
  *
  * @author Gurgobind Singh
  */
-public abstract class ConsumableItem extends Item
+
+public abstract class ConsumableItem extends Item implements Consumable
 {
 
     /**
-     * Constructor.
+     * Constructor for a consumable item.
+     * Initializes a consumable item with the specified name, display character, and portability.
+     * This constructor is used by subclasses to create specific types of consumable items.
      *
-     * Initializes a new Consumable item with the specified name, display character, and portability.
-     * This constructor calls the superclass constructor to set the common attributes of all items,
-     * including the consumable items. Consumable items are intended to be items that can be picked up,
-     * carried, and used by actors in the game.
-     *
-     *
-     * @param name the name of this Consumable item
-     * @param displayChar the character to use to represent this item if it is on the ground
-     * @param portable true if and only if the Item can be picked up
+     * @param name        the name of the consumable item
+     * @param displayChar the character used to represent the item on the game map
+     * @param portable    whether the item can be picked up and carried by actors
      */
     public ConsumableItem(String name, char displayChar, boolean portable)
     {
@@ -37,35 +33,32 @@ public abstract class ConsumableItem extends Item
     }
 
     /**
-     * Abstract method to consume the item.
+     * Returns an ActionList of allowable actions for the consumable item.
+     * This method specifies the actions that can be performed on the consumable item by a given actor.
+     * By default, the only allowable action for consumable items is the ConsumeAction,
+     * which allows an actor to consume the item.
      *
-     * Subclasses of Consumable must implement this method to define their specific consumption behavior.
-     * When an item is consumed, it performs an action that affects the actor consuming it, such as restoring health
-     * or mana, or applying a status effect. The exact behavior of the consume method will depend on the subclass's
-     * implementation and the item type.
-     *
-     *
-     * @param actor the actor consuming the item
-     * @param item the item being consumed
-     * @return a description of what happens when the item is consumed
-     */
-    public abstract String consume(Actor actor, Item item);
-
-    /**
-     * Provides the allowable actions for this item.
-     *
-     * This method overrides the default behavior to allow actors to consume the item by adding a ConsumeAction
-     * to the action list. If the item is portable and can be consumed by the actor, it will appear as an available
-     * action for the actor to perform.
-     *
-     * @param actor the actor that may perform actions on this item
-     * @return an action list containing the available actions for this item
+     * @param actor the actor interacting with the consumable item
+     * @return an ActionList containing the ConsumeAction for the consumable item
      */
     @Override
-    public ActionList allowableActions (Actor actor)
+    public ActionList allowableActions(Actor actor)
     {
-        ActionList action = new ActionList(new ConsumeAction(actor, this));
-        return action;
+        ActionList actions = new ActionList();
+        actions.add(new ConsumeAction(actor, this)); // Adds a consume action for the item
+        return actions;
     }
+
+    /**
+     * Abstract method that defines the consumption behavior of the consumable item.
+     * Subclasses of ConsumableItem must implement this method to define what happens
+     * when an actor consumes the item. The implementation of this method should specify the
+     * effects of the item on the actor (e.g., healing, mana restoration,etc.).
+     *
+     * @param actor the actor consuming the item
+     * @return a string describing the result of the consumption
+     */
+    @Override
+    public abstract String consume(Actor actor);
 
 }
