@@ -1,7 +1,6 @@
 package game.consumerables;
 
 import edu.monash.fit2099.engine.actors.Actor;
-import edu.monash.fit2099.engine.items.Item;
 
 /**
  * Class representing a Flask of Healing that can heal the actor when consumed.
@@ -46,19 +45,18 @@ public class FlaskOfHealing extends ConsumableItem
      * If there are no charges remaining, it prints a message indicating that the flask is empty.
      *
      * @param actor the actor consuming the flask
-     * @param item the item being consumed (e.g., this flask)
      * @return a message describing the result of consuming the flask
      */
     @Override
-    public String consume(Actor actor, Item item)
+    public String consume(Actor actor)
     {
         if (charges > 0)
         {
             actor.heal(HEALING_HIT_POINTS);
             charges--;
-            return item + " consumed by " + actor + ". " + actor + " is healed. ";
+            return "Flask Of Healing consumed by " + actor + ". " + actor + " is healed. ";
         } else {
-            return item +  " is empty. ";
+            return "Flask Of Healing is empty. ";
         }
     }
 
