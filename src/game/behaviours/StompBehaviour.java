@@ -5,7 +5,7 @@ import edu.monash.fit2099.engine.actors.Actor;
 import edu.monash.fit2099.engine.actors.Behaviour;
 import edu.monash.fit2099.engine.positions.*;
 import game.attributes.Ability;
-import game.ground.Fire;
+import game.fire.Fire;
 
 import java.util.Random;
 
@@ -134,7 +134,7 @@ public class StompBehaviour extends Action implements Behaviour
 
             if (!originalGround.hasCapability(Ability.FIRE_RESISTANT))
             {
-                destination.setGround(new Fire(originalGround, BURN_DURATION, FIRE_DAMAGE, actor, map));
+                destination.addItem(new Fire(BURN_DURATION, FIRE_DAMAGE, actor, map));
             }
         }
     }
