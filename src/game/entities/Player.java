@@ -123,6 +123,11 @@ public class Player extends Actor
         display.println("Mana: (" + getMana() + "/" + getMaxMana() + ")");
         display.println("Strength: " + getStrength());
 
+        if (!isConscious()) {
+            display.println(FancyMessage.YOU_DIED);
+            System.exit(0);
+        }
+
         if (lastAction.getNextAction() != null)
             return lastAction.getNextAction();
 
@@ -130,5 +135,6 @@ public class Player extends Actor
         return menu.showMenu(this, display);
 
     }
+
 
 }
