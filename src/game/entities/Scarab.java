@@ -7,12 +7,14 @@ import edu.monash.fit2099.engine.actors.Actor;
 import edu.monash.fit2099.engine.actors.Behaviour;
 import edu.monash.fit2099.engine.displays.Display;
 import edu.monash.fit2099.engine.positions.GameMap;
+import game.actions.ConsumeAction;
 import game.behaviours.WanderBehaviour;
+import game.consumerables.Consumable;
 
 import java.util.HashMap;
 import java.util.Map;
 
-public class Scarab extends Actor {
+public class Scarab extends Actor implements Consumable {
     private final Map<Integer, Behaviour> behaviours = new HashMap<>();
 
     public Scarab() {
@@ -29,5 +31,17 @@ public class Scarab extends Actor {
                 return action;
         }
         return new DoNothingAction();
+    }
+
+    @Override
+    public ActionList allowableActions(Actor otherActor, String direction, GameMap map) {
+        ActionList actions = super.allowableActions(otherActor, direction, map);
+        actions.add(new ConsumeAction(otherActor, this));
+        return actions;
+    }
+
+    @Override
+    public String consume(Actor actor) {
+        return "Scarab was eaten by " + actor + ".";
     }
 }
