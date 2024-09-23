@@ -6,9 +6,9 @@ import edu.monash.fit2099.engine.positions.GameMap;
 import edu.monash.fit2099.engine.weapons.Weapon;
 import edu.monash.fit2099.engine.actions.*;
 import edu.monash.fit2099.engine.positions.Location;
-import game.attributes.Ability;
 import game.actions.AttackAction;
-import game.attributes.ExtendedBaseActorAttributes;
+import game.attributes.Ability;
+
 
 import java.util.Random;
 
@@ -48,11 +48,6 @@ public abstract class WeaponItem extends Item implements Weapon
     private float damageMultiplier;
 
     /**
-     * The strength points required to pick up this weapon.
-     */
-    private int strengthPoint;
-
-    /**
      * Constructor.
      * Initializes a weapon item with its name, display character, damage, verb, hit rate, and strength point requirement.
      *
@@ -61,17 +56,14 @@ public abstract class WeaponItem extends Item implements Weapon
      * @param damage      amount of damage this weapon does
      * @param verb        verb to use for this weapon, e.g. "hits", "zaps"
      * @param hitRate     the probability/chance to hit the target.
-     * @param strengthPoint The minimum strength required for the player to perform an action, such as picking up a weapon.
      */
-    public WeaponItem(String name, char displayChar, int damage, String verb, int hitRate, int strengthPoint)
+    public WeaponItem(String name, char displayChar, int damage, String verb, int hitRate)
     {
         super(name, displayChar, true);
         this.damage = damage;
         this.verb = verb;
         this.hitRate = hitRate;
         this.damageMultiplier = DEFAULT_DAMAGE_MULTIPLIER;
-        this.strengthPoint = strengthPoint;
-
     }
 
     /**
@@ -100,7 +92,7 @@ public abstract class WeaponItem extends Item implements Weapon
 
     /**
      * Provides a `PickUpAction` for the actor if they meet the necessary requirements.
-     * The actor must have the `PICK_UP_WEAPON` ability and meet the minimum strength requirement to pick up this weapon.
+     * The actor must have the `PICK_UP_WEAPON` ability requirement to pick up this weapon.
      *
      * @param actor the actor attempting to pick up the weapon
      * @return a `PickUpAction` if the actor can pick up the weapon, or `null` if they cannot
@@ -108,10 +100,9 @@ public abstract class WeaponItem extends Item implements Weapon
     @Override
     public PickUpAction getPickUpAction(Actor actor)
     {
-        if (actor.hasCapability(Ability.PICK_UP_WEAPON)) {
-            if (actor.getAttribute(ExtendedBaseActorAttributes.STRENGTH) >= strengthPoint) {
-                return new PickUpAction(this);
-            }
+        if (actor.hasCapability(Ability.PICK_UP_WEAPON))
+        {
+            return new PickUpAction(this);
         }
         return null;
     }
