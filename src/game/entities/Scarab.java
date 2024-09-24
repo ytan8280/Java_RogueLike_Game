@@ -7,6 +7,7 @@ import edu.monash.fit2099.engine.actors.Actor;
 import edu.monash.fit2099.engine.actors.Behaviour;
 import edu.monash.fit2099.engine.displays.Display;
 import edu.monash.fit2099.engine.positions.GameMap;
+import game.actions.AttackAction;
 import game.actions.ConsumeAction;
 import game.behaviours.WanderBehaviour;
 import game.consumerables.Consumable;
@@ -38,6 +39,7 @@ public class Scarab extends Actor implements Consumable {
     public ActionList allowableActions(Actor otherActor, String direction, GameMap map) {
         ActionList actions = super.allowableActions(otherActor, direction, map);
         actions.add(new ConsumeAction(otherActor, this));
+        actions.add(new AttackAction(this, direction));
         return actions;
     }
 
