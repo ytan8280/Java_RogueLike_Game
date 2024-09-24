@@ -10,6 +10,7 @@ import edu.monash.fit2099.engine.positions.GameMap;
 import game.actions.ConsumeAction;
 import game.behaviours.WanderBehaviour;
 import game.consumerables.Consumable;
+import game.effects.ScarabEffect;
 
 import java.util.HashMap;
 import java.util.Map;
@@ -43,6 +44,7 @@ public class Scarab extends Actor implements Consumable {
     @Override
     public String consume(Actor actor, GameMap map) {
         this.unconscious(map);
-        return "Scarab was eaten by " + actor + ".";
+        actor.addStatusEffect(new ScarabEffect());
+        return "Scarab was eaten by " + actor + ". " + actor + " got a temporary health and mana boost.";
     }
 }
