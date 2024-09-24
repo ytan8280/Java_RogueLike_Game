@@ -41,7 +41,7 @@ public class Scarab extends Actor implements Consumable {
     }
 
     @Override
-    public String consume(Actor actor) {
+    public String consume(Actor actor, GameMap map) {
         return "Scarab was eaten by " + actor + ".";
     }
 }

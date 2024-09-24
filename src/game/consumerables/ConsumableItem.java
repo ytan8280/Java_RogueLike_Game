@@ -3,6 +3,7 @@ package game.consumerables;
 import edu.monash.fit2099.engine.actions.ActionList;
 import edu.monash.fit2099.engine.items.*;
 import edu.monash.fit2099.engine.actors.Actor;
+import edu.monash.fit2099.engine.positions.GameMap;
 import game.actions.ConsumeAction;
 
 /**
@@ -59,6 +60,6 @@ public abstract class ConsumableItem extends Item implements Consumable
      * @return a string describing the result of the consumption
      */
     @Override
-    public abstract String consume(Actor actor);
+    public abstract String consume(Actor actor, GameMap map);
 
 }

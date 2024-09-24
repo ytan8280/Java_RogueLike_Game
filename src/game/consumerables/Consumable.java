@@ -1,6 +1,7 @@
 package game.consumerables;
 
 import edu.monash.fit2099.engine.actors.Actor;
+import edu.monash.fit2099.engine.positions.GameMap;
 
 /**
  * Interface representing a consumable item in the game world.
@@ -12,5 +13,5 @@ import edu.monash.fit2099.engine.actors.Actor;
  */
 public interface Consumable
 {
-    String consume(Actor actor);
+    String consume(Actor actor, GameMap map);
 }
