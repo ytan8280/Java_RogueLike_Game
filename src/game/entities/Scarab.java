@@ -6,7 +6,9 @@ import edu.monash.fit2099.engine.actions.DoNothingAction;
 import edu.monash.fit2099.engine.actors.Actor;
 import edu.monash.fit2099.engine.actors.Behaviour;
 import edu.monash.fit2099.engine.displays.Display;
+import edu.monash.fit2099.engine.positions.Exit;
 import edu.monash.fit2099.engine.positions.GameMap;
+import edu.monash.fit2099.engine.positions.Location;
 import game.actions.AttackAction;
 import game.actions.ConsumeAction;
 import game.behaviours.WanderBehaviour;
@@ -17,6 +19,7 @@ import java.util.HashMap;
 import java.util.Map;
 
 public class Scarab extends Actor implements Consumable {
+    private static final int EXPLOSION_DAMAGE = 25;
     private final Map<Integer, Behaviour> behaviours = new HashMap<>();
 
     public Scarab() {
@@ -48,5 +51,18 @@ public class Scarab extends Actor implements Consumable {
         this.unconscious(map);
         actor.addStatusEffect(new ScarabEffect());
         return "Scarab was eaten by " + actor + ". " + actor + " got a temporary health and mana boost.";
+    }
+
+    @Override
+    public String unconscious(Actor actor, GameMap map) {
+        Location here = map.locationOf(this);
+        for (Exit exit : here.getExits()) {
+            Location there = exit.getDestination();
+            if (map.isAnActorAt(there)) {
+                map.getActorAt(there).hurt(EXPLOSION_DAMAGE);
+            }
+        }
+        return super.unconscious(actor, map) + " " + this + " exploded and dealt "
+                + EXPLOSION_DAMAGE + " damage to all surrounding actors.";
     }
 }
