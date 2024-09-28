@@ -14,6 +14,7 @@ import game.actions.ConsumeAction;
 import game.behaviours.WanderBehaviour;
 import game.consumerables.Consumable;
 import game.effects.ScarabEffect;
+import game.items.CrimsonTear;
 
 import java.util.HashMap;
 import java.util.Map;
@@ -62,7 +63,9 @@ public class Scarab extends Actor implements Consumable {
                 map.getActorAt(there).hurt(EXPLOSION_DAMAGE);
             }
         }
+        here.addItem(new CrimsonTear());
         return super.unconscious(actor, map) + " " + this + " exploded and dealt "
-                + EXPLOSION_DAMAGE + " damage to all surrounding actors.";
+                + EXPLOSION_DAMAGE + " damage to all surrounding actors. "
+                + this + " dropped a Crimson Tear.";
     }
 }
