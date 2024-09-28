@@ -3,11 +3,10 @@ package game.behaviours;
 import edu.monash.fit2099.engine.actions.Action;
 import edu.monash.fit2099.engine.actors.Actor;
 import edu.monash.fit2099.engine.actors.Behaviour;
-import edu.monash.fit2099.engine.positions.*;
-import game.attributes.Ability;
-import game.fire.Fire;
+import edu.monash.fit2099.engine.positions.GameMap;
 
 import java.util.Random;
+import game.actions.ExplodeAction;
 
 /**
  * StompBehaviour represents a stomping attack behaviour that can be performed by an Actor.
@@ -15,20 +14,19 @@ import java.util.Random;
  * If the stomp is successful, it deals significant damage to the target. In addition, there is a chance of an explosion
  * occurring, which causes collateral damage to adjacent actors and burns the ground around the stomping actor.
  * This behaviour is typically used by other actors like NPCs (Furnace Golem).
- * @author Gurgobind Singh
+ * @author Gurgobind Singh/ Bryan Ong
  */
-public class StompBehaviour extends Action implements Behaviour
-{
+public class StompBehaviour extends Action implements Behaviour {
 
     /**
      * The target Actor to be stomped.
      */
-    private final Actor TARGET;
+    private final Actor target;
 
     /**
      * Random number generator used to determine the success of the stomp and explosion.
      */
-    private final Random RANDOM = new Random();
+    private final Random random = new Random();
 
     /**
      * The percentage chance of successfully stomping the target.
@@ -46,30 +44,20 @@ public class StompBehaviour extends Action implements Behaviour
     private final int EXPLOSION_RATE = 10;
 
     /**
-     * The amount of collateral damage dealt to adjacent actors during an explosion.
+     * The explosion action triggered if the explosion chance occurs.
+     * This handles collateral damage and potential environmental effects.
      */
-    private final int COLLATERAL_DAMAGE = 50;
-
-    /**
-     * The duration for which the ground will burn when set on fire by the explosion.
-     */
-    private final int BURN_DURATION = 5;
-
-    /**
-     * The amount of damage dealt by fire during each turn.
-     */
-    private final int FIRE_DAMAGE = 5;
+    private final ExplodeAction EXPLOSION = new ExplodeAction(50, 5, 5);
 
     /**
      * Constructor.
      *
-     * Initializes a new StompBehaviour with a target Actor.
+     * Initializes a new StompBehaviour with a specified target Actor.
      *
      * @param target the target Actor to stomp
      */
-    public StompBehaviour(Actor target)
-    {
-        this.TARGET = target;
+    public StompBehaviour(Actor target) {
+        this.target = target;
     }
 
     /**
@@ -83,77 +71,27 @@ public class StompBehaviour extends Action implements Behaviour
      * @return a descriptive String of the results of the action
      */
     @Override
-    public String execute(Actor actor, GameMap map)
-    {
+    public String execute(Actor actor, GameMap map) {
         String result = "";
-        boolean stompOccurred = RANDOM.nextInt(100) < STOMP_RATE;
-        boolean explosionOccurred = RANDOM.nextInt(100) < EXPLOSION_RATE;
+        boolean stompOccurred = random.nextInt(100) < STOMP_RATE;
+        boolean explosionOccurred = random.nextInt(100) < EXPLOSION_RATE;
 
-            if (stompOccurred)
-            {
-                TARGET.hurt(STOMP_DAMAGE);
-                result += actor + " successfully stomps " + TARGET;
-
-            } else {
-                result += actor + " misses " + TARGET + ".";
-            }
-
-            if (explosionOccurred)
-            {
-                applyExplosionEffects(actor, TARGET, map);
-                result += "\n" + actor + "'s stomp attack results in shockwave in the surrounding areas.";
-            }
-
-        result = checkTargetStatus(actor, TARGET, map, result);
-        return result;
-    }
-
-    /**
-     * Applies explosion effects when the stomp results in an explosion.
-     * This includes dealing collateral damage to nearby actors who are not fire-resistant
-     * and setting the ground on fire for a duration.
-     *
-     * @param actor the Actor performing the stomp
-     * @param otherActor the Actor receiving collateral damage
-     * @param map the map where the actor is located
-     */
-    private void applyExplosionEffects(Actor actor, Actor otherActor ,GameMap map)
-    {
-        Location actorLocation = map.locationOf(actor);
-        for (Exit exit : actorLocation.getExits())
-        {
-            Location adjacentLocation = exit.getDestination();
-            Actor adjacentActor = adjacentLocation.getActor();
-            if (adjacentActor != null && !adjacentActor.hasCapability(Ability.FIRE_RESISTANT))
-            {
-                otherActor.hurt(COLLATERAL_DAMAGE);
-            }
-
-            Location destination = exit.getDestination();
-            Ground originalGround = destination.getGround();
-
-            if (!originalGround.hasCapability(Ability.FIRE_RESISTANT))
-            {
-                destination.addItem(new Fire(BURN_DURATION, FIRE_DAMAGE, actor, map));
-            }
+        if (stompOccurred) {
+            target.hurt(STOMP_DAMAGE);
+            result += actor + " successfully stomps " + target;
+        } else {
+            result += actor + " misses " + target + ".";
         }
-    }
 
-    /**
-     * Checks the status of the target after the stomp. If the target is unconscious, the unconscious method is called.
-     *
-     * @param actor the Actor performing the stomp
-     * @param otherActor the target Actor
-     * @param map the map where the actors are located
-     * @param result the result string to append the target's status
-     * @return the updated result string
-     */
-    private String checkTargetStatus(Actor actor, Actor otherActor, GameMap map, String result)
-    {
-        if (!otherActor.isConscious())
-        {
-            result += "\n" + otherActor.unconscious(actor, map);
+        if (explosionOccurred) {
+            EXPLOSION.execute(actor, map);
+            result += "\n" + actor + "'s stomp attack causes a shockwave!";
         }
+
+        if (!target.isConscious()) {
+            result += "\n" + target.unconscious(actor, map);
+        }
+
         return result;
     }
 
@@ -166,14 +104,9 @@ public class StompBehaviour extends Action implements Behaviour
      * @return this Action if the target is adjacent, or null otherwise
      */
     @Override
-    public Action getAction(Actor actor, GameMap map)
-    {
-        for (Exit exit : map.locationOf(actor).getExits())
-        {
-            if (exit.getDestination() == map.locationOf(TARGET))
-            {
-                return this;
-            }
+    public Action getAction(Actor actor, GameMap map) {
+        if (map.locationOf(actor).getExits().stream().anyMatch(exit -> exit.getDestination() == map.locationOf(target))) {
+            return this;
         }
         return null;
     }
@@ -185,9 +118,7 @@ public class StompBehaviour extends Action implements Behaviour
      * @return an empty string, as no specific menu description is provided
      */
     @Override
-    public String menuDescription(Actor actor)
-    {
+    public String menuDescription(Actor actor) {
         return "";
     }
-
 }
