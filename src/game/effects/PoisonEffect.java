@@ -43,6 +43,39 @@ public class PoisonEffect extends StatusEffect {
         this.perpetrator = perpetrator;
     }
 
+    /**
+     * Applies the poison effect each turn. The poisoned actor takes damage, and the duration decreases by one turn.
+     * If the actor dies due to poison, they are marked as unconscious.
+     *
+     * @param location The current location of the actor
+     * @param actor    The actor affected by the poison
+     */
+    @Override
+    public void tick(Location location, Actor actor) {
+        Display display = new Display();
+
+        if (actor.isConscious() && poisonDuration > 0) {
+            actor.hurt(poisonDamage);
+            poisonDuration--;
+            display.println(actor + " is Poisoned.");
+        }
+
+        // If the actor dies due to poison, handle their death
+        if (!actor.isConscious()) {
+            display.println(actor + " died due to Poison Effect.");
+
+            if (location != null) {
+                GameMap map = location.map();
+                // If there's a perpetrator, pass them to the unconscious method
+                if (perpetrator != null) {
+                    display.println(actor.unconscious(perpetrator, map));
+                } else {
+                    // If no perpetrator, call the method without a perpetrator
+                    display.println(actor.unconscious(map));
+                }
+            }
+        }
+    }
 
     /**
      * Provides a string representation of the poison effect, including the remaining duration.
