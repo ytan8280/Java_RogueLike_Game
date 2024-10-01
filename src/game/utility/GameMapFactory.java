@@ -65,4 +65,27 @@ public class GameMapFactory {
 
         return new GameMap("Belurat, Tower Settlement", groundFactory, map);
     }
+
+    /**
+     * Creates the "Belurat Sewers" map.
+     *
+     * @return GameMap representing the "Belurat Sewers"
+     */
+    public GameMap createBeluratSewers() {
+        FancyGroundFactory sewerFactory = new FancyGroundFactory(new Dirt(), new Wall(), new PoisonSwamp(), new Puddle());
+
+        List<String> map = Arrays.asList(
+                "##++++++#####++++++++~~~~~++++",
+                "##+++++++###+++++++++~~~~~++++",
+                "##++++++++++++++++++~~~~~~~++~",
+                "###+++++++++++++++.~~~~~~~~.~~",
+                "~~~~~.+++++~~~++++~~~~~~~~~..~",
+                "~~~~~~~~~~~~~~~++++~~~~+++~...",
+                "~~~~+~~~~~~~~~~+++++~~~~~~~###",
+                "+~~~~++####~~~~~++++##.~++~###",
+                "++~~+++#####~~~~~++###++~~~###",
+                "+~~++++######~~~~++###++~~~###");
+
+        return new GameMap("Belurat Sewers", sewerFactory, map);
+    }
 }
