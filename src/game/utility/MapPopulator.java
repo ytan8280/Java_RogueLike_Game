@@ -74,5 +74,23 @@ public class MapPopulator
         sewersMap.at(0, 6).setGround(new Gate(returnDestinations));
     }
 
+    /**
+     * Creates a map of destinations for the gates.
+     *
+     * @param map1 The first map
+     * @param x1 The x-coordinate for the first map
+     * @param y1 The y-coordinate for the first map
+     * @param map2 The second map
+     * @param x2 The x-coordinate for the second map
+     * @param y2 The y-coordinate for the second map
+     * @return A map of destinations
+     */
+    private Map<GameMap, Location> createDestinations(GameMap map1, int x1, int y1, GameMap map2, int x2, int y2) {
+        Map<GameMap, Location> destinations = new HashMap<>();
+        destinations.put(map1, map1.at(x1, y1));
+        destinations.put(map2, map2.at(x2, y2));
+        return destinations;
+    }
+
 
 }
