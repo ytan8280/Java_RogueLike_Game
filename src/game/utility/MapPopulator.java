@@ -92,5 +92,17 @@ public class MapPopulator
         return destinations;
     }
 
-
+    /**
+     * Creates return destinations for the gates.
+     *
+     * @param gravesiteMap The Gravesite map
+     * @param x The x-coordinate for the Gravesite map
+     * @param y The y-coordinate for the Gravesite map
+     * @return A map of return destinations
+     */
+    private Map<GameMap, Location> createReturnDestinations(GameMap gravesiteMap, int x, int y) {
+        Map<GameMap, Location> returnDestinations = new HashMap<>();
+        returnDestinations.put(gravesiteMap, gravesiteMap.at(x, y));
+        return returnDestinations;
+    }
 }
