@@ -6,7 +6,7 @@ package game.utility;
  * Font: Georgia11
  * Created by:
  * @author Adrian Kristanto
- * Modified by: Gurgobind Singh
+ * Modified by: Tan Yan Yi
  */
 public class FancyMessage {
     public static String TITLE =
@@ -26,4 +26,35 @@ public class FancyMessage {
                     "     MM    MM.      ,MP MM       M        MM     ,MP MM    MM   Y  ,   MM     ,MP \n" +
                     "     MM    `Mb.    ,dP' YM.     ,M        MM    ,dP' MM    MM     ,M   MM    ,dP' \n" +
                     "   .JMML.    `\"bmmd\"'    `bmmmmd\"'      .JMMmmmdP' .JMML..JMMmmmmMMM .JMMmmmdP'   \n";
+
+    public static String GRAVESITE_PLAIN =
+            "  .g8\"\"\"bgd `7MM\"\"\"Mq.        db `7MMF'   `7MF'`7MM\"\"\"YMM   .M\"\"\"bgd `7MMF'MMP\"\"MM\"\"YMM `7MM\"\"\"YMM      `7MM\"\"\"Mq.`7MMF'            db      `7MMF'`7MN.   `7MF'\n" +
+            ".dP'     `M   MM   `MM.      ;MM:  `MA     ,V    MM    `7  ,MI    \"Y   MM  P'   MM   `7   MM    `7        MM   `MM. MM             ;MM:       MM    MMN.    M  \n" +
+            "dM'       `   MM   ,M9      ,V^MM.  VM:   ,V     MM   d    `MMb.       MM       MM        MM   d          MM   ,M9  MM            ,V^MM.      MM    M YMb   M  \n" +
+            "MM            MMmmdM9      ,M  `MM   MM.  M'     MMmmMM      `YMMNq.   MM       MM        MMmmMM          MMmmdM9   MM           ,M  `MM      MM    M  `MN. M  \n" +
+            "MM.    `7MMF' MM  YM.      AbmmmqMA  `MM A'      MM   Y  , .     `MM   MM       MM        MM   Y  ,       MM        MM      ,    AbmmmqMA     MM    M   `MM.M  \n" +
+            "`Mb.     MM   MM   `Mb.   A'     VML  :MM;       MM     ,M Mb     dM   MM       MM        MM     ,M       MM        MM     ,M   A'     VML    MM    M     YMM  \n" +
+            "  `\"bmmmdPY .JMML. .JMM..AMA.   .AMMA. VF      .JMMmmmmMMM P\"Ybmmd\"  .JMML.   .JMML.    .JMMmmmmMMM     .JMML.    .JMMmmmmMMM .AMA.   .AMMA..JMML..JML.    YM  \n" +
+            "                                                                                                                                                               ";
+
+    public static String BELURAT_SEWERS =
+            "`7MM\"\"\"Yp, `7MM\"\"\"YMM  `7MMF'    `7MMF'   `7MF'`7MM\"\"\"Mq.        db   MMP\"\"MM\"\"YMM      .M\"\"\"bgd `7MM\"\"\"YMM `7MMF'     A     `7MF'`7MM\"\"\"YMM  `7MM\"\"\"Mq.   .M\"\"\"bgd \n" +
+            "  MM    Yb   MM    `7    MM        MM       M    MM   `MM.      ;MM:  P'   MM   `7     ,MI    \"Y   MM    `7   `MA     ,MA     ,V    MM    `7    MM   `MM. ,MI    \"Y \n" +
+            "  MM    dP   MM   d      MM        MM       M    MM   ,M9      ,V^MM.      MM          `MMb.       MM   d      VM:   ,VVM:   ,V     MM   d      MM   ,M9  `MMb.     \n" +
+            "  MM\"\"\"bg.   MMmmMM      MM        MM       M    MMmmdM9      ,M  `MM      MM            `YMMNq.   MMmmMM       MM.  M' MM.  M'     MMmmMM      MMmmdM9     `YMMNq. \n" +
+            "  MM    `Y   MM   Y  ,   MM      , MM       M    MM  YM.      AbmmmqMA     MM          .     `MM   MM   Y  ,    `MM A'  `MM A'      MM   Y  ,   MM  YM.   .     `MM \n" +
+            "  MM    ,9   MM     ,M   MM     ,M YM.     ,M    MM   `Mb.   A'     VML    MM          Mb     dM   MM     ,M     :MM;    :MM;       MM     ,M   MM   `Mb. Mb     dM \n" +
+            ".JMMmmmd9  .JMMmmmmMMM .JMMmmmmMMM  `bmmmmd\"'  .JMML. .JMM..AMA.   .AMMA..JMML.        P\"Ybmmd\"  .JMMmmmmMMM      VF      VF      .JMMmmmmMMM .JMML. .JMM.P\"Ybmmd\"  \n" +
+            "                                                                                                                                                                    ";
+
+    public static String BELURAT_TOWER_SETTLEMENT =
+            "`7MM\"\"\"Yp, `7MM\"\"\"YMM  `7MMF'    `7MMF'   `7MF'`7MM\"\"\"Mq.        db   MMP\"\"MM\"\"YMM             MMP\"\"MM\"\"YMM   .g8\"\"8q.`7MMF'     A     `7MF'`7MM\"\"\"YMM  `7MM\"\"\"Mq.       .M\"\"\"bgd `7MM\"\"\"YMM MMP\"\"MM\"\"YMM MMP\"\"MM\"\"YMM `7MMF'      `7MM\"\"\"YMM  `7MMM.     ,MMF'`7MM\"\"\"YMM  `7MN.   `7MF'MMP\"\"MM\"\"YMM \n" +
+            "  MM    Yb   MM    `7    MM        MM       M    MM   `MM.      ;MM:  P'   MM   `7             P'   MM   `7 .dP'    `YM.`MA     ,MA     ,V    MM    `7    MM   `MM.     ,MI    \"Y   MM    `7 P'   MM   `7 P'   MM   `7   MM          MM    `7    MMMb    dPMM    MM    `7    MMN.    M  P'   MM   `7 \n" +
+            "  MM    dP   MM   d      MM        MM       M    MM   ,M9      ,V^MM.      MM                       MM      dM'      `MM VM:   ,VVM:   ,V     MM   d      MM   ,M9      `MMb.       MM   d        MM           MM        MM          MM   d      M YM   ,M MM    MM   d      M YMb   M       MM      \n" +
+            "  MM\"\"\"bg.   MMmmMM      MM        MM       M    MMmmdM9      ,M  `MM      MM                       MM      MM        MM  MM.  M' MM.  M'     MMmmMM      MMmmdM9         `YMMNq.   MMmmMM        MM           MM        MM          MMmmMM      M  Mb  M' MM    MMmmMM      M  `MN. M       MM      \n" +
+            "  MM    `Y   MM   Y  ,   MM      , MM       M    MM  YM.      AbmmmqMA     MM                       MM      MM.      ,MP  `MM A'  `MM A'      MM   Y  ,   MM  YM.       .     `MM   MM   Y  ,     MM           MM        MM      ,   MM   Y  ,   M  YM.P'  MM    MM   Y  ,   M   `MM.M       MM      \n" +
+            "  MM    ,9   MM     ,M   MM     ,M YM.     ,M    MM   `Mb.   A'     VML    MM           ,,          MM      `Mb.    ,dP'   :MM;    :MM;       MM     ,M   MM   `Mb.     Mb     dM   MM     ,M     MM           MM        MM     ,M   MM     ,M   M  `YM'   MM    MM     ,M   M     YMM       MM      \n" +
+            ".JMMmmmd9  .JMMmmmmMMM .JMMmmmmMMM  `bmmmmd\"'  .JMML. .JMM..AMA.   .AMMA..JMML.         dg        .JMML.      `\"bmmd\"'      VF      VF      .JMMmmmmMMM .JMML. .JMM.    P\"Ybmmd\"  .JMMmmmmMMM   .JMML.       .JMML.    .JMMmmmmMMM .JMMmmmmMMM .JML. `'  .JMML..JMMmmmmMMM .JML.    YM     .JMML.    \n" +
+            "                                                                                        ,j                                                                                                                                                                                                           \n" +
+            "                                                                                       ,'                                                                                                                                                                                                           ";
 }
