@@ -21,7 +21,7 @@ import game.weapons.BareFist;
  * It also includes custom behavior for when the player is unconscious, printing a special "You Died" message when the player dies.
  * Created by:
  * @author Adrian Kristanto
- * Modified by: Gurgobind Singh
+ * Modified by: Gurgobind Singh, Tan Yan Yi
  *
  */
 public class Player extends Actor
@@ -112,6 +112,7 @@ public class Player extends Actor
      * @param map where the actor fell unconscious
      * @return a string containing the "You Died" message followed by additional details of unconsciousness.
      */
+    @Override
     public String unconscious(GameMap map)
     {
         return FancyMessage.YOU_DIED + super.unconscious(map);

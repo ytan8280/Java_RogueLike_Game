@@ -25,7 +25,7 @@ public class Floor extends Ground
     }
 
     /**
-     * Implement a terrain that is only passable if actor has ENTER_FLOOR capability.
+     * Implement a terrain that is only passable if actor has ENTER_GROUND capability.
      *
      * @param actor the Actor to check
      * @return true or false
@@ -33,7 +33,7 @@ public class Floor extends Ground
     @Override
     public boolean canActorEnter(Actor actor)
     {
-        return actor.hasCapability(Ability.ENTER_FLOOR);
+        return actor.hasCapability(Ability.ENTER_GROUND);
     }
 
 }
