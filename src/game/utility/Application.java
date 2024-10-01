@@ -11,7 +11,7 @@ import game.entities.Player;
  * It also defines the game's starting state and runs the main game loop.
  * Created by:
  * @author Adrian Kristanto
- * Modified by: Tan Yan Yi
+ * Modified by: Gurgobind Singh, Bryan Ong, Tan Yan Yi
  */
 public class Application {
 
