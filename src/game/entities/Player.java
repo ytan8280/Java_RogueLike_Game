@@ -41,7 +41,7 @@ public class Player extends Actor
     {
         super(name, displayChar, hitPoints);
         this.addCapability(Status.HOSTILE_TO_ENEMY);
-        this.addCapability(Ability.ENTER_FLOOR);
+        this.addCapability(Ability.ENTER_GROUND);
         this.addCapability(Ability.PICK_UP_WEAPON);
         this.setIntrinsicWeapon(new BareFist());
         this.addAttribute(BaseActorAttributes.MANA, new BaseActorAttribute(mana));
@@ -103,6 +103,18 @@ public class Player extends Actor
     public String unconscious(Actor actor, GameMap map)
     {
         return FancyMessage.YOU_DIED + super.unconscious(actor, map);
+    }
+
+    /**
+     * Overriding the unconscious method to include the "You Died" message.
+     * When the player falls unconscious (i.e., hit points reach zero), it appends the "You Died" message to the default unconscious message.
+     *
+     * @param map where the actor fell unconscious
+     * @return a string containing the "You Died" message followed by additional details of unconsciousness.
+     */
+    public String unconscious(GameMap map)
+    {
+        return FancyMessage.YOU_DIED + super.unconscious(map);
     }
 
     /**
