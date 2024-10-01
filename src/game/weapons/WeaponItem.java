@@ -8,6 +8,7 @@ import edu.monash.fit2099.engine.actions.*;
 import edu.monash.fit2099.engine.positions.Location;
 import game.actions.AttackAction;
 import game.attributes.Ability;
+import game.weapons.weaponArt.WeaponArt;
 
 
 import java.util.Random;
@@ -17,7 +18,7 @@ import java.util.Random;
  * This abstract class extends the `Item` class and implements the `Weapon` interface, providing basic functionality for weapon items,
  * including attack actions, pick-up actions, and checking for strength requirements.
  *
- * Modified by: Gurgobind Singh
+ * Modified by: Gurgobind Singh, Bryan Ong
  */
 public abstract class WeaponItem extends Item implements Weapon
 {
@@ -47,6 +48,8 @@ public abstract class WeaponItem extends Item implements Weapon
      */
     private float damageMultiplier;
 
+    private WeaponArt weaponArt;
+
     /**
      * Constructor.
      * Initializes a weapon item with its name, display character, damage, verb, hit rate, and strength point requirement.
@@ -57,13 +60,14 @@ public abstract class WeaponItem extends Item implements Weapon
      * @param verb        verb to use for this weapon, e.g. "hits", "zaps"
      * @param hitRate     the probability/chance to hit the target.
      */
-    public WeaponItem(String name, char displayChar, int damage, String verb, int hitRate)
+    public WeaponItem(String name, char displayChar, int damage, String verb, int hitRate, WeaponArt weaponArt)
     {
         super(name, displayChar, true);
         this.damage = damage;
         this.verb = verb;
         this.hitRate = hitRate;
         this.damageMultiplier = DEFAULT_DAMAGE_MULTIPLIER;
+        this.weaponArt = weaponArt;
     }
 
     /**
@@ -80,6 +84,7 @@ public abstract class WeaponItem extends Item implements Weapon
     public String attack(Actor attacker, Actor target, GameMap map)
     {
         Random rand = new Random();
+        String res = "";
         if (!(rand.nextInt(100) < this.hitRate))
         {
             return attacker + " misses " + target + ".";
@@ -87,7 +92,11 @@ public abstract class WeaponItem extends Item implements Weapon
 
         target.hurt(Math.round(damage * damageMultiplier));
 
-        return String.format("%s %s %s for %d damage", attacker, verb, target, damage);
+        if (weaponArt != null) {
+            res = weaponArt.execute(attacker, target, map);
+        }
+
+        return String.format("%s %s %s for %d damage", attacker, verb, target, damage) + "\n" + res;
     }
 
     /**

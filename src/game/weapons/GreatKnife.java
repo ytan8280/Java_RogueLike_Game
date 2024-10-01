@@ -4,6 +4,7 @@ import edu.monash.fit2099.engine.actors.Actor;
 import edu.monash.fit2099.engine.items.PickUpAction;
 import game.attributes.Ability;
 import game.attributes.ExtendedBaseActorAttributes;
+import game.weapons.weaponArt.WeaponArt;
 
 /**
  * Class representing the Great Knife, a specific weapon item in the game.
@@ -11,7 +12,7 @@ import game.attributes.ExtendedBaseActorAttributes;
  * for the Great Knife weapon, including its name, display character, damage, verb,
  * hit rate, and required strength.
  *
- * @author: Gurgobind Singh
+ * @author: Gurgobind Singh, Bryan Ong
  */
 public class GreatKnife extends WeaponItem
 {
@@ -22,9 +23,9 @@ public class GreatKnife extends WeaponItem
      * Initializes the Great Knife weapon with predefined attributes such as
      * its name, display character, damage, verb, hit rate, and minimum strength required.
      */
-    public GreatKnife()
+    public GreatKnife(WeaponArt weaponArt)
     {
-        super("Great Knife", '†', 75, "stabs", 60);
+        super("Great Knife", '†', 75, "stabs", 60, weaponArt);
     }
 
     /**

@@ -4,6 +4,7 @@ import edu.monash.fit2099.engine.actors.Actor;
 import edu.monash.fit2099.engine.items.PickUpAction;
 import game.attributes.Ability;
 import game.attributes.ExtendedBaseActorAttributes;
+import game.weapons.weaponArt.WeaponArt;
 
 /**
  * Class representing the Short Sword, a specific weapon item in the game.
@@ -11,7 +12,7 @@ import game.attributes.ExtendedBaseActorAttributes;
  * for the Short Sword weapon, including its name, display character, damage, verb,
  * hit rate, and required strength.
  *
- * @author: Gurgobind Singh
+ * @author: Gurgobind Singh, Bryan Ong
  */
 public class ShortSword extends WeaponItem
 {
@@ -22,9 +23,9 @@ public class ShortSword extends WeaponItem
      * Initializes the Short Sword weapon with predefined attributes such as
      * its name, display character, damage, verb, hit rate, and minimum strength required.
      */
-    public ShortSword()
+    public ShortSword(WeaponArt weaponArt)
     {
-        super("Short Sword", '!', 100, "slashes", 75);
+        super("Short Sword", '!', 100, "slashes", 75, weaponArt);
     }
 
     /**

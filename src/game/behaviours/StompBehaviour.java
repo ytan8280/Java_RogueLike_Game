@@ -3,10 +3,16 @@ package game.behaviours;
 import edu.monash.fit2099.engine.actions.Action;
 import edu.monash.fit2099.engine.actors.Actor;
 import edu.monash.fit2099.engine.actors.Behaviour;
+import edu.monash.fit2099.engine.positions.Exit;
 import edu.monash.fit2099.engine.positions.GameMap;
 
 import java.util.Random;
+
+import edu.monash.fit2099.engine.positions.Ground;
+import edu.monash.fit2099.engine.positions.Location;
 import game.actions.ExplodeAction;
+import game.attributes.Ability;
+import game.fire.Fire;
 
 /**
  * StompBehaviour represents a stomping attack behaviour that can be performed by an Actor.
@@ -44,10 +50,20 @@ public class StompBehaviour extends Action implements Behaviour {
     private final int EXPLOSION_RATE = 10;
 
     /**
+     * The duration for which the ground will burn.
+     */
+    private final int BURN_DURATION = 5;
+
+    /**
+     * The amount of damage the fire deals per turn.
+     */
+    private final int FIRE_DAMAGE = 5;
+
+    /**
      * The explosion action triggered if the explosion chance occurs.
      * This handles collateral damage and potential environmental effects.
      */
-    private final ExplodeAction EXPLOSION = new ExplodeAction(50, 5, 5);
+    private final ExplodeAction EXPLOSION = new ExplodeAction(50);
 
     /**
      * Constructor.
@@ -86,6 +102,7 @@ public class StompBehaviour extends Action implements Behaviour {
         if (explosionOccurred) {
             EXPLOSION.execute(actor, map);
             result += "\n" + actor + "'s stomp attack causes a shockwave!";
+            igniteGround(actor, map);
         }
 
         if (!target.isConscious()) {
@@ -94,6 +111,26 @@ public class StompBehaviour extends Action implements Behaviour {
 
         return result;
     }
+
+    /**
+     * Ignites the ground around the actor after a successful stomp.
+     *
+     * @param actor the actor performing the stomp
+     * @param map the game map where the actor is located
+     */
+    private void igniteGround(Actor actor, GameMap map) {
+        Location location = map.locationOf(actor);
+        for (Exit exit : location.getExits()) {
+            Location adjacentLocation = exit.getDestination();
+            Ground ground = adjacentLocation.getGround();
+
+            // Ignite the ground if it is not fire-resistant
+            if (!ground.hasCapability(Ability.FIRE_RESISTANT)) {
+                adjacentLocation.addItem(new Fire(BURN_DURATION, FIRE_DAMAGE, actor, map));
+            }
+        }
+    }
+
 
     /**
      * Returns the Action associated with this behaviour if the target is adjacent to the actor.

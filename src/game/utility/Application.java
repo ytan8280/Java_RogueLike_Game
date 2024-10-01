@@ -4,14 +4,14 @@ import edu.monash.fit2099.engine.displays.Display;
 import edu.monash.fit2099.engine.positions.GameMap;
 import edu.monash.fit2099.engine.positions.World;
 import game.entities.Player;
-
 /**
  * The main class to start the game.
  * This class creates the world, sets up the game map, and initializes various game entities.
  * It also defines the game's starting state and runs the main game loop.
  * Created by:
  * @author Adrian Kristanto
- * Modified by: Tan Yan Yi
+ * Modified by: Gurgobind Singh, Bryan Ong
+ *
  */
 public class Application {
 
