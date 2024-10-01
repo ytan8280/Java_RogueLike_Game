@@ -42,4 +42,22 @@ public class PoisonSwamp extends Ground {
         return result;
     }
 
+    /**
+     * This method is called each turn to handle the poison effect of the swamp.
+     * It applies poison damage to any actor standing on the PoisonSwamp, unless they have poison resistance.
+     *
+     * @param location the location of the PoisonSwamp on the map
+     */
+    @Override
+    public void tick(Location location)
+    {
+        Actor actor = location.getActor();
+
+        if (actor != null && actor.isConscious() && !actor.hasCapability(Ability.POISON_RESISTANT))
+        {
+            applyPoisonDamage(actor);
+        }
+
+    }
+
 }
