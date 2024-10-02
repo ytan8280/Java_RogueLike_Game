@@ -4,12 +4,16 @@ import edu.monash.fit2099.engine.actions.ActionList;
 import edu.monash.fit2099.engine.actors.Actor;
 import edu.monash.fit2099.engine.actors.attributes.ActorAttributeOperations;
 import edu.monash.fit2099.engine.actors.attributes.BaseActorAttributes;
+import edu.monash.fit2099.engine.positions.Exit;
 import edu.monash.fit2099.engine.positions.GameMap;
 import edu.monash.fit2099.engine.positions.Ground;
 import edu.monash.fit2099.engine.positions.Location;
 import game.actions.ConsumeAction;
 import game.attributes.Ability;
 import game.consumerables.Consumable;
+import game.entities.Scarab;
+
+import java.util.Random;
 
 /**
  * A class that represents a random puddle of water.
@@ -23,6 +27,7 @@ import game.consumerables.Consumable;
 public class Puddle extends Ground implements Consumable
 {
     private static final int MANA_BOOST = 5;
+    private static final int SCARAB_SPAWN_CHANCE = 10;
 
     /**
      * Constructor.
@@ -47,6 +52,21 @@ public class Puddle extends Ground implements Consumable
     @Override
     public String consume(Actor actor, GameMap map) {
         actor.modifyAttribute(BaseActorAttributes.MANA, ActorAttributeOperations.INCREASE, MANA_BOOST);
-        return actor + " drinks from a puddle. They gain " + MANA_BOOST + " mana.";
+        String result = actor + " drinks from a puddle. They gain " + MANA_BOOST + " mana.";
+
+        if (new Random().nextInt(0, 100) < SCARAB_SPAWN_CHANCE) {
+            Location here = map.locationOf(actor);
+            Scarab scarab = new Scarab();
+            for (Exit exit : here.getExits()) {
+                Location there = exit.getDestination();
+                if (!map.isAnActorAt(there) && there.getGround().canActorEnter(scarab)) {
+                    map.addActor(scarab, there);
+                    result += " A scarab has spawned.";
+                    break;
+                }
+            }
+        }
+
+        return result;
     }
 }
