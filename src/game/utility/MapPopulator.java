@@ -58,15 +58,21 @@ public class MapPopulator
     }
 
     /**
-     * Sets up gates between the Gravesite map and other maps.
+     * Sets up gates between the Gravesite map and other maps (Tower and Sewers).
+     * <p>
+     * This method creates a mapping of destinations from the Gravesite map to the specified Tower
+     * and Sewers maps. It also initializes return gates allowing travel back to the Gravesite
+     * from the Tower and Sewers.
      *
-     * @param gravesiteMap The Gravesite map
-     * @param towerMap The Tower map
-     * @param sewersMap The Sewers map
+     * @param gravesiteMap The map representing the Gravesite area
+     * @param towerMap The map representing the Belurat, Tower Settlement area
+     * @param sewersMap The map representing the Belurat Sewers area
      */
     private void setupGates(GameMap gravesiteMap, GameMap towerMap, GameMap sewersMap) {
+        Map<GameMap, Location> gravesiteDestinations = new HashMap<>();
         // Set up gates for Gravesite to Tower and Sewers
-        Map<GameMap, Location> gravesiteDestinations = createDestinations(towerMap, 2, 6, sewersMap, 0, 6);
+        createDestinations(gravesiteDestinations, towerMap, 2, 6);
+        createDestinations(gravesiteDestinations, sewersMap, 0, 6);
         gravesiteMap.at(44, 4).setGround(new Gate(gravesiteDestinations));
 
         // Set up return gates from Tower and Sewers to Gravesite
@@ -76,21 +82,18 @@ public class MapPopulator
     }
 
     /**
-     * Creates a map of destinations for the gates.
+     * Adds a destination to the given map of destinations.
+     * <p>
+     * This method updates the provided map by adding a new destination, consisting of the specified map
+     * and its corresponding location defined by the x and y coordinates.
      *
-     * @param map1 The first map
-     * @param x1 The x-coordinate for the first map
-     * @param y1 The y-coordinate for the first map
-     * @param map2 The second map
-     * @param x2 The x-coordinate for the second map
-     * @param y2 The y-coordinate for the second map
-     * @return A map of destinations
+     * @param destinations The map to which the new destination will be added
+     * @param map The game map representing the destination
+     * @param x The x-coordinate of the destination location in the map
+     * @param y The y-coordinate of the destination location in the map
      */
-    private Map<GameMap, Location> createDestinations(GameMap map1, int x1, int y1, GameMap map2, int x2, int y2) {
-        Map<GameMap, Location> destinations = new HashMap<>();
-        destinations.put(map1, map1.at(x1, y1));
-        destinations.put(map2, map2.at(x2, y2));
-        return destinations;
+    private void createDestinations(Map<GameMap, Location> destinations, GameMap map, int x, int y) {
+        destinations.put(map, map.at(x, y));
     }
 
     /**
