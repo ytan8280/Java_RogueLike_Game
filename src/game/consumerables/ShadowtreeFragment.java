@@ -3,6 +3,7 @@ package game.consumerables;
 import edu.monash.fit2099.engine.actors.Actor;
 import edu.monash.fit2099.engine.actors.attributes.ActorAttributeOperations;
 import edu.monash.fit2099.engine.actors.attributes.BaseActorAttributes;
+import edu.monash.fit2099.engine.positions.GameMap;
 import game.attributes.ExtendedBaseActorAttributes;
 
 /**
@@ -52,7 +53,7 @@ public class ShadowtreeFragment extends ConsumableItem implements Consumable
      * @return a message describing the result of consuming the fragment, including the changes to the actor's attributes
      */
     @Override
-    public String consume(Actor actor)
+    public String consume(Actor actor, GameMap map)
     {
         actor.modifyAttributeMaximum(BaseActorAttributes.HEALTH, ActorAttributeOperations.INCREASE, MAX_HIT_POINTS_INCREASES);
         actor.modifyAttributeMaximum(BaseActorAttributes.MANA, ActorAttributeOperations.INCREASE, MAX_MANA_INCREASES);
