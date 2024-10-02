@@ -60,6 +60,12 @@ public class PoisonEffect extends StatusEffect {
             display.println(actor + " is Poisoned.");
         }
 
+        // Remove the poison effect if the duration has expired
+        if (poisonDuration == 0) {
+            actor.removeStatusEffect(this);  // Remove poison effect after it ends
+            display.println(actor + " is no longer Poisoned.");
+        }
+
         // If the actor dies due to poison, handle their death
         if (!actor.isConscious()) {
             display.println(actor + " died due to Poison Effect.");
