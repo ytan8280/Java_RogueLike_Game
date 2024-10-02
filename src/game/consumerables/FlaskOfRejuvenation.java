@@ -3,6 +3,7 @@ package game.consumerables;
 import edu.monash.fit2099.engine.actors.Actor;
 import edu.monash.fit2099.engine.actors.attributes.ActorAttributeOperations;
 import edu.monash.fit2099.engine.actors.attributes.BaseActorAttributes;
+import edu.monash.fit2099.engine.positions.GameMap;
 
 /**
  * Class representing a Flask of Rejuvenation that restores mana when consumed.
@@ -51,7 +52,7 @@ public class FlaskOfRejuvenation extends ConsumableItem implements Consumable
      * @return a message describing the result of consuming the flask
      */
     @Override
-    public String consume(Actor actor)
+    public String consume(Actor actor, GameMap map)
     {
         if (charges > 0)
         {

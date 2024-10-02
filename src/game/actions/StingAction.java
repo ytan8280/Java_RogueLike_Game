@@ -1,0 +1,119 @@
+package game.actions;
+
+import edu.monash.fit2099.engine.actions.Action;
+import edu.monash.fit2099.engine.actors.Actor;
+import edu.monash.fit2099.engine.positions.GameMap;
+import game.effects.PoisonEffect;
+
+import java.util.Random;
+
+/**
+ * Class representing a Sting Action where the Man-Fly stings the target.
+ * The sting deals damage and has a chance to poison the target if they are not resistant.
+ *
+ * @author: Gurgobind Singh
+ */
+public class StingAction extends Action
+{
+
+    /**
+     * The target of the sting attack.
+     */
+    private Actor target;
+
+    /**
+     * The direction of the target relative to the attacker.
+     */
+    private String direction;
+
+    /**
+     * The chance to hit with the sting attack (25%).
+     */
+    private static final int HIT_CHANCE = 25;
+
+    /**
+     * The amount of damage dealt by the sting attack (20 damage).
+     */
+    private static final int DAMAGE = 20;
+
+    /**
+     * The chance to apply poison on a successful sting (30%).
+     */
+    private static final int POISON_CHANCE = 30;
+
+    /**
+     * The amount of damage dealt by poison per turn (10 damage).
+     */
+    private static final int POISON_DAMAGE = 10;
+
+    /**
+     * The duration of the poison effect in turns (2 turns).
+     */
+    private static final int POISON_DURATION = 2;
+
+    /**
+     * Random number generator used to determine the outcome of the sting action.
+     */
+    private final Random RANDOM = new Random();
+
+    /**
+     * Constructor for the StingAction.
+     * Initializes the sting action with the target actor and the direction of the target.
+     *
+     * @param target    The actor to be stung by the Man-Fly.
+     * @param direction The direction of the target relative to the attacker.
+     */
+    public StingAction(Actor target, String direction) {
+        this.target = target;
+        this.direction = direction;
+    }
+
+    /**
+     * Executes the sting action.
+     * Attempts to hit the target with the sting, dealing damage and potentially applying a poison effect.
+     *
+     * @param actor The actor performing the action (the Man-Fly).
+     * @param map   The current map the actor is on.
+     * @return A string describing the result of the sting action.
+     */
+    @Override
+    public String execute(Actor actor, GameMap map) {
+        // Check if the attack hits
+        if (RANDOM.nextInt(100) < HIT_CHANCE) {
+            target.hurt(DAMAGE);
+            String result = actor + " stings " + target;
+
+            // Check if poison is applied
+            if (RANDOM.nextInt(100) < POISON_CHANCE)
+            {
+                if (!target.hasCapability(game.attributes.Ability.POISON_RESISTANT))
+                {
+                    target.addStatusEffect(new PoisonEffect(POISON_DAMAGE, POISON_DURATION, actor));
+                    result += "\n" + actor + " poisons " + target;
+                }
+            }
+
+            // Check if the target is unconscious after the sting
+            if (!target.isConscious()) {
+                result += "\n" + target.unconscious(actor, map);
+            }
+
+            return result;
+        } else {
+            return actor + " misses " + target;
+        }
+    }
+
+    /**
+     * Provides a description of the action for menu display.
+     * Not implemented in this case.
+     *
+     * @param actor The actor performing the action.
+     * @return A string describing the action for the menu.
+     */
+    @Override
+    public String menuDescription(Actor actor) {
+        return "";
+    }
+
+}

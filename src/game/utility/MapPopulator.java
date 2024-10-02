@@ -7,6 +7,7 @@ import game.consumerables.FlaskOfRejuvenation;
 import game.consumerables.ShadowtreeFragment;
 import game.entities.enemies.FurnaceGolem;
 import game.ground.Gate;
+import game.ground.Graveyard;
 import game.weapons.GreatKnife;
 import game.weapons.ShortSword;
 import game.weapons.weaponArt.Lifesteal;
@@ -22,7 +23,7 @@ import java.util.HashMap;
  * and gates that connect different maps.
  * Created by:
  * @author Bryan Ong
- * modified by: Tan Yan Yi
+ * modified by: Tan Yan Yi, Gurgobind Singh
  */
 public class MapPopulator
 {
@@ -108,4 +109,22 @@ public class MapPopulator
         returnDestinations.put(gravesiteMap, gravesiteMap.at(x, y));
         return returnDestinations;
     }
+
+    /**
+     * Places a specified number of Graveyards randomly on the given map.
+     *
+     * @param map The map where the graveyards will be placed
+     * @param count The number of graveyards to place
+     */
+    public void placeRandomGraveyards(GameMap map, int count) {
+        int width = map.getXRange().max();
+        int height = map.getYRange().max();
+
+        for (int i = 0; i < count; i++) {
+            int x = random.nextInt(width + 1); // Random x-coordinate within map bounds
+            int y = random.nextInt(height + 1); // Random y-coordinate within map bounds
+            map.at(x, y).setGround(new Graveyard());
+        }
+    }
+
 }

@@ -50,6 +50,10 @@ public class Application {
         // Populate the Gravesite map with items and actors
         mapPopulator.populateGameMap(gravesiteMap, beluratTowerMap, beluratSewersMap);
 
+        // Place graveyards on Tower and Sewers maps
+        mapPopulator.placeRandomGraveyards(beluratTowerMap, 5);
+        mapPopulator.placeRandomGraveyards(beluratSewersMap, 5);
+
         // Start the game loop
         world.run();
     }

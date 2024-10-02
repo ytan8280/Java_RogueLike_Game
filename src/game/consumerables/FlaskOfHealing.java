@@ -1,6 +1,7 @@
 package game.consumerables;
 
 import edu.monash.fit2099.engine.actors.Actor;
+import edu.monash.fit2099.engine.positions.GameMap;
 
 /**
  * Class representing a Flask of Healing that can heal the actor when consumed.
@@ -48,7 +49,7 @@ public class FlaskOfHealing extends ConsumableItem
      * @return a message describing the result of consuming the flask
      */
     @Override
-    public String consume(Actor actor)
+    public String consume(Actor actor, GameMap map)
     {
         if (charges > 0)
         {
