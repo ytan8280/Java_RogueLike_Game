@@ -45,7 +45,9 @@ public class Puddle extends Ground implements Consumable
     @Override
     public ActionList allowableActions(Actor actor, Location location, String direction) {
         ActionList actions = super.allowableActions(actor, location, direction);
-        actions.add(new ConsumeAction(actor, this));
+        if (location.getActor() == actor) {
+            actions.add(new ConsumeAction(actor, this));
+        }
         return actions;
     }
 
