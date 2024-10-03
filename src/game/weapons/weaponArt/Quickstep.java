@@ -47,6 +47,6 @@ public class Quickstep implements WeaponArt {
             Location space = map.locationOf(attacker);
             return (attacker + " escapes to " + space);
         }
-        return "";
+        return attacker + " fails to escape";
     }
 }
