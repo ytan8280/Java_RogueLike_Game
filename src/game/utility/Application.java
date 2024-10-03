@@ -1,16 +1,19 @@
 package game.utility;
 
+import edu.monash.fit2099.engine.actors.Actor;
 import edu.monash.fit2099.engine.displays.Display;
 import edu.monash.fit2099.engine.positions.GameMap;
 import edu.monash.fit2099.engine.positions.World;
-import edu.monash.fit2099.engine.positions.Location;
-import game.consumerables.FlaskOfHealing;
-import game.consumerables.FlaskOfRejuvenation;
-import game.consumerables.ShadowtreeFragment;
+import game.consumables.FlaskOfHealing;
+import game.consumables.FlaskOfRejuvenation;
+import game.consumables.ShadowtreeFragment;
 import game.entities.Player;
 import game.entities.enemies.FurnaceGolem;
 import game.ground.Gate;
 import game.ground.Graveyard;
+import game.spawner.EntitySpawner;
+import game.spawner.ManFlySpawner;
+import game.spawner.SpiritSpawner;
 import game.weapons.GreatKnife;
 import game.weapons.ShortSword;
 import game.weapons.weaponArt.Lifesteal;
@@ -65,8 +68,9 @@ public class Application {
         populateGameMap(gravesiteMap, beluratTowerMap, beluratSewersMap);
 
         // Place graveyards on Tower and Sewers maps
-        placeRandomGraveyards(beluratTowerMap, 5);
-        placeRandomGraveyards(beluratSewersMap, 5);
+        placeRandomGraveyards(beluratTowerMap, 5, new SpiritSpawner(), 20);
+        placeRandomGraveyards(beluratSewersMap, 5, new ManFlySpawner(), 15);
+
 
         // Start the game loop
         world.run();
@@ -136,14 +140,14 @@ public class Application {
      * @param map   The map where the graveyards will be placed
      * @param count The number of graveyards to place
      */
-    private static void placeRandomGraveyards(GameMap map, int count) {
+    private static void placeRandomGraveyards(GameMap map, int count, EntitySpawner<Actor> entitySpawner, double spawnChance) {
         int width = map.getXRange().max();
         int height = map.getYRange().max();
 
         for (int i = 0; i < count; i++) {
-            int x = random.nextInt(width + 1); // Random x-coordinate within map bounds
-            int y = random.nextInt(height + 1); // Random y-coordinate within map bounds
-            map.at(x, y).setGround(new Graveyard());
+            int x = random.nextInt(width + 1);
+            int y = random.nextInt(height + 1);
+            map.at(x, y).setGround(new Graveyard(entitySpawner, spawnChance));
         }
     }
 }
