@@ -4,12 +4,9 @@ import edu.monash.fit2099.engine.actions.ActionList;
 import edu.monash.fit2099.engine.actors.Actor;
 import edu.monash.fit2099.engine.positions.*;
 import game.actions.EnterGateAction;
-import game.attributes.Ability;
 import game.utility.Destination;
-import game.utility.FancyMessage;
 
 import java.util.List;
-import java.util.Map;
 
 /**
  * Represents a gate in the game that allows actors to travel between different maps.
