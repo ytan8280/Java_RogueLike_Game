@@ -19,7 +19,9 @@ import game.weapons.ShortSword;
 import game.weapons.weaponArt.Lifesteal;
 import game.weapons.weaponArt.Quickstep;
 
-import java.util.*;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Random;
 
 /**
  * The main class to start the game.
@@ -136,9 +138,13 @@ public class Application {
 
     /**
      * Places a specified number of Graveyards randomly on the given map.
+     * Each Graveyard has a chance to spawn entities over time, based on the provided entity spawner
+     * and spawn chance. The graveyards will be placed at random x and y coordinates within the map's bounds.
      *
-     * @param map   The map where the graveyards will be placed
-     * @param count The number of graveyards to place
+     * @param map          The map where the graveyards will be placed.
+     * @param count        The number of graveyards to place on the map.
+     * @param entitySpawner The entity spawner responsible for spawning entities in the graveyard.
+     * @param spawnChance  The percentage chance (0-100) that a new entity will spawn on each tick in the graveyard.
      */
     private static void placeRandomGraveyards(GameMap map, int count, EntitySpawner<Actor> entitySpawner, double spawnChance) {
         int width = map.getXRange().max();
@@ -150,5 +156,5 @@ public class Application {
             map.at(x, y).setGround(new Graveyard(entitySpawner, spawnChance));
         }
     }
-}
 
+}
