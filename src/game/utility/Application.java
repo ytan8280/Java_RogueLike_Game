@@ -1,5 +1,6 @@
 package game.utility;
 
+import edu.monash.fit2099.engine.actors.Actor;
 import edu.monash.fit2099.engine.displays.Display;
 import edu.monash.fit2099.engine.positions.GameMap;
 import edu.monash.fit2099.engine.positions.World;
@@ -10,12 +11,17 @@ import game.entities.Player;
 import game.entities.enemies.FurnaceGolem;
 import game.ground.Gate;
 import game.ground.Graveyard;
+import game.spawner.EntitySpawner;
+import game.spawner.ManFlySpawner;
+import game.spawner.SpiritSpawner;
 import game.weapons.GreatKnife;
 import game.weapons.ShortSword;
 import game.weapons.weaponArt.Lifesteal;
 import game.weapons.weaponArt.Quickstep;
 
-import java.util.*;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Random;
 
 /**
  * The main class to start the game.
@@ -71,8 +77,9 @@ public class Application {
         populateGameMap(gravesiteMap, beluratTowerMap, beluratSewersMap);
 
         // Place graveyards on Tower and Sewers maps
-        placeRandomGraveyards(beluratTowerMap, 5);
-        placeRandomGraveyards(beluratSewersMap, 5);
+        placeRandomGraveyards(beluratTowerMap, 5, new SpiritSpawner(), 20);
+        placeRandomGraveyards(beluratSewersMap, 5, new ManFlySpawner(), 15);
+
 
         // Start the game loop
         world.run();
@@ -138,18 +145,22 @@ public class Application {
 
     /**
      * Places a specified number of Graveyards randomly on the given map.
+     * Each Graveyard has a chance to spawn entities over time, based on the provided entity spawner
+     * and spawn chance. The graveyards will be placed at random x and y coordinates within the map's bounds.
      *
-     * @param map   The map where the graveyards will be placed
-     * @param count The number of graveyards to place
+     * @param map          The map where the graveyards will be placed.
+     * @param count        The number of graveyards to place on the map.
+     * @param entitySpawner The entity spawner responsible for spawning entities in the graveyard.
+     * @param spawnChance  The percentage chance (0-100) that a new entity will spawn on each tick in the graveyard.
      */
-    private static void placeRandomGraveyards(GameMap map, int count) {
+    private static void placeRandomGraveyards(GameMap map, int count, EntitySpawner<Actor> entitySpawner, double spawnChance) {
         int width = map.getXRange().max();
         int height = map.getYRange().max();
 
         for (int i = 0; i < count; i++) {
-            int x = random.nextInt(width + 1); // Random x-coordinate within map bounds
-            int y = random.nextInt(height + 1); // Random y-coordinate within map bounds
-            map.at(x, y).setGround(new Graveyard());
+            int x = random.nextInt(width + 1);
+            int y = random.nextInt(height + 1);
+            map.at(x, y).setGround(new Graveyard(entitySpawner, spawnChance));
         }
     }
 }
