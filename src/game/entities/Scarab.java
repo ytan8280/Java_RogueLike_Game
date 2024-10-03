@@ -12,7 +12,7 @@ import edu.monash.fit2099.engine.positions.Location;
 import game.actions.AttackAction;
 import game.actions.ConsumeAction;
 import game.behaviours.WanderBehaviour;
-import game.consumerables.Consumable;
+import game.consumables.Consumable;
 import game.effects.ScarabEffect;
 import game.items.CrimsonTear;
 

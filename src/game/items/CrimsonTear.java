@@ -3,7 +3,7 @@ package game.items;
 import edu.monash.fit2099.engine.actors.Actor;
 import edu.monash.fit2099.engine.items.Item;
 import edu.monash.fit2099.engine.positions.GameMap;
-import game.consumerables.Consumable;
+import game.consumables.Consumable;
 import game.effects.Regeneration;
 
 public class CrimsonTear extends Item implements Consumable {

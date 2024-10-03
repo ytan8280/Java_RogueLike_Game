@@ -1,4 +1,4 @@
-package game.consumerables;
+package game.consumables;
 
 import edu.monash.fit2099.engine.actors.Actor;
 import edu.monash.fit2099.engine.actors.attributes.ActorAttributeOperations;
