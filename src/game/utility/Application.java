@@ -3,7 +3,20 @@ package game.utility;
 import edu.monash.fit2099.engine.displays.Display;
 import edu.monash.fit2099.engine.positions.GameMap;
 import edu.monash.fit2099.engine.positions.World;
+import edu.monash.fit2099.engine.positions.Location;
+import game.consumerables.FlaskOfHealing;
+import game.consumerables.FlaskOfRejuvenation;
+import game.consumerables.ShadowtreeFragment;
 import game.entities.Player;
+import game.entities.enemies.FurnaceGolem;
+import game.ground.Gate;
+import game.ground.Graveyard;
+import game.weapons.GreatKnife;
+import game.weapons.ShortSword;
+import game.weapons.weaponArt.Lifesteal;
+import game.weapons.weaponArt.Quickstep;
+
+import java.util.*;
 
 /**
  * The main class to start the game.
@@ -15,13 +28,14 @@ import game.entities.Player;
  */
 public class Application {
 
+    private static final Random random = new Random();
+
     public static void main(String[] args) {
         // Initialize the game world
         World world = new World(new Display());
 
-        // Create map factory and populator
+        // Create map factory
         GameMapFactory mapFactory = new GameMapFactory();
-        MapPopulator mapPopulator = new MapPopulator();
 
         // Create game maps
         GameMap gravesiteMap = mapFactory.createGravesitePlain();
@@ -33,7 +47,7 @@ public class Application {
         world.addGameMap(beluratTowerMap);
         world.addGameMap(beluratSewersMap);
 
-        // BEHOLD, ELDEN THING!
+        // Display game title with delay
         for (String line : FancyMessage.TITLE.split("\n")) {
             new Display().println(line);
             try {
@@ -48,13 +62,89 @@ public class Application {
         world.addPlayer(player, gravesiteMap.at(7, 4)); // Start player in the Gravesite map
 
         // Populate the Gravesite map with items and actors
-        mapPopulator.populateGameMap(gravesiteMap, beluratTowerMap, beluratSewersMap);
+        populateGameMap(gravesiteMap, beluratTowerMap, beluratSewersMap);
 
         // Place graveyards on Tower and Sewers maps
-        mapPopulator.placeRandomGraveyards(beluratTowerMap, 5);
-        mapPopulator.placeRandomGraveyards(beluratSewersMap, 5);
+        placeRandomGraveyards(beluratTowerMap, 5);
+        placeRandomGraveyards(beluratSewersMap, 5);
 
         // Start the game loop
         world.run();
     }
+
+    /**
+     * Populates the Gravesite map with actors, items, and gates.
+     *
+     * @param gravesiteMap The "Gravesite Plain" map to populate
+     * @param towerMap     The "Belurat, Tower Settlement" map
+     * @param sewersMap    The "Belurat Sewers" map
+     */
+    private static void populateGameMap(GameMap gravesiteMap, GameMap towerMap, GameMap sewersMap) {
+        // Add actors and items to Gravesite map
+        gravesiteMap.at(42, 4).addActor(new FurnaceGolem());
+        gravesiteMap.at(5, 8).addItem(new GreatKnife(new Lifesteal()));
+        gravesiteMap.at(7, 8).addItem(new ShortSword(null));
+        gravesiteMap.at(5, 9).addItem(new GreatKnife(new Quickstep()));
+        gravesiteMap.at(6, 5).addItem(new FlaskOfHealing());
+        gravesiteMap.at(8, 5).addItem(new FlaskOfRejuvenation());
+        gravesiteMap.at(8, 4).addItem(new ShadowtreeFragment());
+        gravesiteMap.at(27, 4).addItem(new ShadowtreeFragment());
+        gravesiteMap.at(6, 4).addItem(new ShadowtreeFragment());
+        gravesiteMap.at(40, 9).addItem(new ShadowtreeFragment());
+        gravesiteMap.at(40, 0).addItem(new ShadowtreeFragment());
+
+        // Setup gates
+        setupGates(gravesiteMap, towerMap, sewersMap);
+    }
+
+    /**
+     * Sets up gates between the Gravesite map and other maps (Tower and Sewers).
+     *
+     * @param gravesiteMap The map representing the Gravesite area
+     * @param towerMap     The map representing the Belurat, Tower Settlement area
+     * @param sewersMap    The map representing the Belurat Sewers area
+     */
+    private static void setupGates(GameMap gravesiteMap, GameMap towerMap, GameMap sewersMap) {
+        // Set up gates for Gravesite to Tower and Sewers
+        List<Destination> gravesiteDestinations = new ArrayList<>();
+        createDestinations(gravesiteDestinations, towerMap, FancyMessage.BELURAT_TOWER_SETTLEMENT, 2, 6);
+        createDestinations(gravesiteDestinations, sewersMap, FancyMessage.BELURAT_SEWERS, 0, 6);
+        gravesiteMap.at(44, 4).setGround(new Gate(gravesiteDestinations));
+
+        List<Destination> returnDestinations = new ArrayList<>();
+        // Set up return gates from Tower and Sewers to Gravesite
+        createDestinations(returnDestinations, gravesiteMap, FancyMessage.GRAVESITE_PLAIN, 44, 4);
+        towerMap.at(2, 6).setGround(new Gate(returnDestinations));
+        sewersMap.at(0, 6).setGround(new Gate(returnDestinations));
+    }
+
+    /**
+     * Adds a destination to the given list of destinations.
+     *
+     * @param destinations The list to which the new destination will be added
+     * @param map          The game map representing the destination
+     * @param x            The x-coordinate of the destination location in the map
+     * @param y            The y-coordinate of the destination location in the map
+     */
+    private static void createDestinations(List<Destination> destinations, GameMap map, String fancyMessage, int x, int y) {
+        destinations.add(new Destination(map.at(x, y), fancyMessage));
+    }
+
+    /**
+     * Places a specified number of Graveyards randomly on the given map.
+     *
+     * @param map   The map where the graveyards will be placed
+     * @param count The number of graveyards to place
+     */
+    private static void placeRandomGraveyards(GameMap map, int count) {
+        int width = map.getXRange().max();
+        int height = map.getYRange().max();
+
+        for (int i = 0; i < count; i++) {
+            int x = random.nextInt(width + 1); // Random x-coordinate within map bounds
+            int y = random.nextInt(height + 1); // Random y-coordinate within map bounds
+            map.at(x, y).setGround(new Graveyard());
+        }
+    }
 }
+
