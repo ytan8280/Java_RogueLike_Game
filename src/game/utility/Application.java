@@ -4,9 +4,9 @@ import edu.monash.fit2099.engine.actors.Actor;
 import edu.monash.fit2099.engine.displays.Display;
 import edu.monash.fit2099.engine.positions.GameMap;
 import edu.monash.fit2099.engine.positions.World;
-import game.consumables.FlaskOfHealing;
-import game.consumables.FlaskOfRejuvenation;
-import game.consumables.ShadowtreeFragment;
+import game.consumerables.FlaskOfHealing;
+import game.consumerables.FlaskOfRejuvenation;
+import game.consumerables.ShadowtreeFragment;
 import game.entities.Player;
 import game.entities.enemies.FurnaceGolem;
 import game.ground.Gate;
@@ -27,6 +27,7 @@ import java.util.Random;
  * The main class to start the game.
  * This class creates the world, sets up the game map, and initializes various game entities.
  * It also defines the game's starting state and runs the main game loop.
+ *
  * Created by:
  * @author Adrian Kristanto
  * Modified by: Gurgobind Singh, Bryan Ong, Tan Yan Yi
@@ -35,6 +36,12 @@ public class Application {
 
     private static final Random random = new Random();
 
+    /**
+     * The entry point of the application.
+     * Initializes the game world, creates maps, adds entities and items, and starts the game loop.
+     *
+     * @param args Command-line arguments (not used)
+     */
     public static void main(String[] args) {
         // Initialize the game world
         World world = new World(new Display());
@@ -156,5 +163,4 @@ public class Application {
             map.at(x, y).setGround(new Graveyard(entitySpawner, spawnChance));
         }
     }
-
 }
