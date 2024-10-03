@@ -12,7 +12,7 @@ import edu.monash.fit2099.engine.positions.Ground;
 import edu.monash.fit2099.engine.positions.Location;
 import game.actions.ExplodeAction;
 import game.attributes.Ability;
-import game.fire.Fire;
+import game.items.Fire;
 
 /**
  * StompBehaviour represents a stomping attack behaviour that can be performed by an Actor.
