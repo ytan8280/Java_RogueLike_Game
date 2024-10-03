@@ -13,9 +13,7 @@ import game.weapons.ShortSword;
 import game.weapons.weaponArt.Lifesteal;
 import game.weapons.weaponArt.Quickstep;
 
-import java.util.Random;
-import java.util.Map;
-import java.util.HashMap;
+import java.util.*;
 
 /**
  * A utility class responsible for populating game maps with actors, items, and gates.
@@ -71,12 +69,16 @@ public class MapPopulator
     private void setupGates(GameMap gravesiteMap, GameMap towerMap, GameMap sewersMap) {
         Map<GameMap, Location> gravesiteDestinations = new HashMap<>();
         // Set up gates for Gravesite to Tower and Sewers
+<<<<<<< Updated upstream
         createDestinations(gravesiteDestinations, towerMap, 2, 6);
         createDestinations(gravesiteDestinations, sewersMap, 0, 6);
+=======
+        List<Destination> gravesiteDestinations = createDestinations(towerMap, FancyMessage.BELURAT_TOWER_SETTLEMENT, 2, 6, sewersMap, FancyMessage.BELURAT_SEWERS, 0, 6);
+>>>>>>> Stashed changes
         gravesiteMap.at(44, 4).setGround(new Gate(gravesiteDestinations));
 
         // Set up return gates from Tower and Sewers to Gravesite
-        Map<GameMap, Location> returnDestinations = createReturnDestinations(gravesiteMap, 44, 4);
+        List<Destination> returnDestinations = createReturnDestinations(gravesiteMap, FancyMessage.GRAVESITE_PLAIN,  44, 4);
         towerMap.at(2, 6).setGround(new Gate(returnDestinations));
         sewersMap.at(0, 6).setGround(new Gate(returnDestinations));
     }
@@ -92,8 +94,16 @@ public class MapPopulator
      * @param x The x-coordinate of the destination location in the map
      * @param y The y-coordinate of the destination location in the map
      */
+<<<<<<< Updated upstream
     private void createDestinations(Map<GameMap, Location> destinations, GameMap map, int x, int y) {
         destinations.put(map, map.at(x, y));
+=======
+    private List<Destination> createDestinations(GameMap map1, String fancyMessage1, int x1, int y1, GameMap map2, String fancyMessage2, int x2, int y2) {
+        List<Destination> destinations = new ArrayList<>();
+        destinations.add(new Destination(map1.at(x1, y1), fancyMessage1));
+        destinations.add(new Destination(map2.at(x2, y2), fancyMessage2));
+        return destinations;
+>>>>>>> Stashed changes
     }
 
     /**
@@ -104,9 +114,9 @@ public class MapPopulator
      * @param y The y-coordinate for the Gravesite map
      * @return A map of return destinations
      */
-    private Map<GameMap, Location> createReturnDestinations(GameMap gravesiteMap, int x, int y) {
-        Map<GameMap, Location> returnDestinations = new HashMap<>();
-        returnDestinations.put(gravesiteMap, gravesiteMap.at(x, y));
+    private List<Destination> createReturnDestinations(GameMap gravesiteMap, String fancyMessage, int x, int y) {
+        List<Destination> returnDestinations = new ArrayList<>();
+        returnDestinations.add(new Destination(gravesiteMap.at(x, y), fancyMessage));
         return returnDestinations;
     }
 
