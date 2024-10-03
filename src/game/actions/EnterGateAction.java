@@ -4,6 +4,7 @@ import edu.monash.fit2099.engine.actors.Actor;
 import edu.monash.fit2099.engine.displays.Display;
 import edu.monash.fit2099.engine.actions.Action;
 import edu.monash.fit2099.engine.positions.GameMap;
+import edu.monash.fit2099.engine.positions.Location;
 import game.utility.Destination;
 
 /**
@@ -50,16 +51,21 @@ public class EnterGateAction extends Action {
      */
     @Override
     public String execute(Actor actor, GameMap map) {
+        GameMap destinationMap = destination.getMap();
+        Location spawnLocation = destination.getSpawnLocation();
         // Check if the destination is blocked by another actor
-        if (destination.getSpawnLocation().containsAnActor()) {
-            return actor + " cannot travel to " + destination.getMap().toString() + " because the gate is blocked by " + destination.getSpawnLocation().getActor();
+        if (spawnLocation.containsAnActor()) {
+            Actor blockingActor = spawnLocation.getActor();
+            return actor + " cannot travel to " + destinationMap + " because the gate is blocked by " + blockingActor;
         }
+
+        String fancyMessage = destination.getFancyMessage();
         // Display the fancy message when entering the location
-        displayFancyMessage(destination.getFancyMessage());
+        displayFancyMessage(fancyMessage);
 
         // Move the actor to the new location
-        destination.getMap().moveActor(actor, destination.getSpawnLocation());
-        return actor + " enters the gate and arrives at " + destination.getMap().toString();
+        destinationMap.moveActor(actor, spawnLocation);
+        return actor + " enters the gate and arrives at " + destinationMap;
     }
 
     /**
