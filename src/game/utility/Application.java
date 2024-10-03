@@ -1,16 +1,22 @@
 package game.utility;
 
 import edu.monash.fit2099.engine.actors.Actor;
+import edu.monash.fit2099.engine.positions.FancyGroundFactory;
 import edu.monash.fit2099.engine.displays.Display;
 import edu.monash.fit2099.engine.positions.GameMap;
 import edu.monash.fit2099.engine.positions.World;
-import game.consumerables.FlaskOfHealing;
-import game.consumerables.FlaskOfRejuvenation;
-import game.consumerables.ShadowtreeFragment;
+import game.consumables.FlaskOfHealing;
+import game.consumables.FlaskOfRejuvenation;
+import game.consumables.ShadowtreeFragment;
 import game.entities.Player;
 import game.entities.enemies.FurnaceGolem;
 import game.ground.Gate;
 import game.ground.Graveyard;
+import game.ground.Dirt;
+import game.ground.Floor;
+import game.ground.Puddle;
+import game.ground.PoisonSwamp;
+import game.ground.Wall;
 import game.spawner.EntitySpawner;
 import game.spawner.ManFlySpawner;
 import game.spawner.SpiritSpawner;
@@ -20,6 +26,7 @@ import game.weapons.weaponArt.Lifesteal;
 import game.weapons.weaponArt.Quickstep;
 
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.List;
 import java.util.Random;
 
@@ -27,7 +34,6 @@ import java.util.Random;
  * The main class to start the game.
  * This class creates the world, sets up the game map, and initializes various game entities.
  * It also defines the game's starting state and runs the main game loop.
- *
  * Created by:
  * @author Adrian Kristanto
  * Modified by: Gurgobind Singh, Bryan Ong, Tan Yan Yi
@@ -36,23 +42,14 @@ public class Application {
 
     private static final Random random = new Random();
 
-    /**
-     * The entry point of the application.
-     * Initializes the game world, creates maps, adds entities and items, and starts the game loop.
-     *
-     * @param args Command-line arguments (not used)
-     */
     public static void main(String[] args) {
         // Initialize the game world
         World world = new World(new Display());
 
-        // Create map factory
-        GameMapFactory mapFactory = new GameMapFactory();
-
         // Create game maps
-        GameMap gravesiteMap = mapFactory.createGravesitePlain();
-        GameMap beluratTowerMap = mapFactory.createBeluratTower();
-        GameMap beluratSewersMap = mapFactory.createBeluratSewers();
+        GameMap gravesiteMap = createGravesitePlain();
+        GameMap beluratTowerMap = createBeluratTower();
+        GameMap beluratSewersMap = createBeluratSewers();
 
         // Add maps to the world
         world.addGameMap(gravesiteMap);
@@ -86,6 +83,75 @@ public class Application {
     }
 
     /**
+     * Creates the "Gravesite Plain" map.
+     *
+     * @return GameMap representing the "Gravesite Plain"
+     */
+    private static GameMap createGravesitePlain() {
+        FancyGroundFactory groundFactory = new FancyGroundFactory(new Dirt(), new Wall(), new Floor(), new Puddle());
+
+        List<String> map = Arrays.asList(
+                "..........~~~~~~~...~~~~~~~......~...........",
+                "~..........~~~~~....~~~~~~...................",
+                "~~.........~~~~.....~~~~~~...................",
+                "~~~..#####..~~.....~~~~~~~...................",
+                "~~~..#___#........~~~~~~~~~..................",
+                "~~~..#___#.......~~~~~~.~~~..................",
+                "~~~..##_##......~~~~~~.......................",
+                "~~~~...........~~~~~~~...........~~..........",
+                "~~~~~.........~~~~~~~~.......~~~~~~~.........",
+                "~~~~~~.......~~~~~~~~~~.....~~~~~~~~.........");
+
+        return new GameMap("Gravesite Plain", groundFactory, map);
+    }
+
+    /**
+     * Creates the "Belurat, Tower Settlement" map.
+     *
+     * @return GameMap representing the "Belurat, Tower Settlement"
+     */
+    private static GameMap createBeluratTower() {
+        FancyGroundFactory groundFactory = new FancyGroundFactory(new Dirt(), new Wall(), new Floor(), new Puddle());
+
+        List<String> map = Arrays.asList(
+                "###########........................##########",
+                "#____#____#......................._____#____#",
+                "#____#_.._#.#...~~~.......~~~....#____#____##",
+                "###_~~____###...~~~..~~~..~~~...####______###",
+                "###...____###..~~~~..~~~~..~~~...######_____#",
+                "##~~###..####..~~~...~~~.....~~~..####..#####",
+                "##__.....####..~~~.~~~~~..~~~....#####____###",
+                "###..##..##.#..~~..~~~~~..~~~~....####~..####",
+                "#....__..__.#..~~..~~~~~~..~~....__~~~~######",
+                "###########....................##############");
+
+        return new GameMap("Belurat, Tower Settlement", groundFactory, map);
+    }
+
+    /**
+     * Creates the "Belurat Sewers" map.
+     *
+     * @return GameMap representing the "Belurat Sewers"
+     */
+    private static GameMap createBeluratSewers() {
+        FancyGroundFactory sewerFactory = new FancyGroundFactory(new Dirt(), new Wall(), new PoisonSwamp(), new Puddle());
+
+        List<String> map = Arrays.asList(
+                "##++++++#####++++++++~~~~~++++",
+                "##+++++++###+++++++++~~~~~++++",
+                "##++++++++++++++++++~~~~~~~++~",
+                "###+++++++++++++++.~~~~~~~~.~~",
+                "~~~~~.+++++~~~++++~~~~~~~~~..~",
+                "~~~~~~~~~~~~~~~++++~~~~+++~...",
+                "~~~~+~~~~~~~~~~+++++~~~~~~~###",
+                "+~~~~++####~~~~~++++##.~++~###",
+                "++~~+++#####~~~~~++###++~~~###",
+                "+~~++++######~~~~++###++~~~###");
+
+        return new GameMap("Belurat Sewers", sewerFactory, map);
+    }
+
+    /**
      * Populates the Gravesite map with actors, items, and gates.
      *
      * @param gravesiteMap The "Gravesite Plain" map to populate
@@ -93,8 +159,17 @@ public class Application {
      * @param sewersMap    The "Belurat Sewers" map
      */
     private static void populateGameMap(GameMap gravesiteMap, GameMap towerMap, GameMap sewersMap) {
-        // Add actors and items to Gravesite map
-        gravesiteMap.at(42, 4).addActor(new FurnaceGolem());
+        addItems(gravesiteMap);
+        addActors(gravesiteMap);
+        setupGates(gravesiteMap, towerMap, sewersMap);
+    }
+
+    /**
+     * Adds items to the specified map.
+     *
+     * @param gravesiteMap The map to which items will be added.
+     */
+    private static void addItems(GameMap gravesiteMap) {
         gravesiteMap.at(5, 8).addItem(new GreatKnife(new Lifesteal()));
         gravesiteMap.at(7, 8).addItem(new ShortSword(null));
         gravesiteMap.at(5, 9).addItem(new GreatKnife(new Quickstep()));
@@ -105,9 +180,15 @@ public class Application {
         gravesiteMap.at(6, 4).addItem(new ShadowtreeFragment());
         gravesiteMap.at(40, 9).addItem(new ShadowtreeFragment());
         gravesiteMap.at(40, 0).addItem(new ShadowtreeFragment());
+    }
 
-        // Setup gates
-        setupGates(gravesiteMap, towerMap, sewersMap);
+    /**
+     * Adds actors to the specified map.
+     *
+     * @param gravesiteMap The map to which actors will be added.
+     */
+    private static void addActors(GameMap gravesiteMap) {
+        gravesiteMap.at(42, 4).addActor(new FurnaceGolem());
     }
 
     /**
@@ -163,4 +244,5 @@ public class Application {
             map.at(x, y).setGround(new Graveyard(entitySpawner, spawnChance));
         }
     }
+
 }
