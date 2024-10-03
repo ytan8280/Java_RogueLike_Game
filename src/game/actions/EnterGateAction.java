@@ -5,6 +5,7 @@ import edu.monash.fit2099.engine.displays.Display;
 import edu.monash.fit2099.engine.actions.Action;
 import edu.monash.fit2099.engine.positions.GameMap;
 import edu.monash.fit2099.engine.positions.Location;
+import game.utility.Destination;
 
 /**
  * Action that allows an Actor to enter a gate and move to a different map and location.
@@ -12,21 +13,15 @@ import edu.monash.fit2099.engine.positions.Location;
  * @author Tan Yan Yi
  */
 public class EnterGateAction extends Action {
-    private GameMap destinationMap;
-    private Location destinationLocation;
-    private String fancyMessage;
+    private Destination destination;
 
     /**
      * Constructor for EnterGateAction.
      *
-     * @param destinationMap     The GameMap to which the actor will move
-     * @param destinationLocation The Location on the destination map
-     * @param fancyMessage       The fancy message to display when entering the gate
+     * @param destination     The Destination to which the actor will move
      */
-    public EnterGateAction(GameMap destinationMap, Location destinationLocation, String fancyMessage) {
-        this.destinationMap = destinationMap;
-        this.destinationLocation = destinationLocation;
-        this.fancyMessage = fancyMessage;
+    public EnterGateAction(Destination destination) {
+        this.destination = destination;
     }
 
     /**
@@ -57,15 +52,15 @@ public class EnterGateAction extends Action {
     @Override
     public String execute(Actor actor, GameMap map) {
         // Check if the destination is blocked by another actor
-        if (destinationLocation.containsAnActor()) {
-            return actor + " cannot travel to " + destinationMap.toString() + " because the gate is blocked by " + destinationLocation.getActor();
+        if (destination.getSpawnLocation().containsAnActor()) {
+            return actor + " cannot travel to " + destination.getMap().toString() + " because the gate is blocked by " + destination.getSpawnLocation().getActor();
         }
         // Display the fancy message when entering the location
-        displayFancyMessage(fancyMessage);
+        displayFancyMessage(destination.getFancyMessage());
 
         // Move the actor to the new location
-        destinationMap.moveActor(actor, destinationLocation);
-        return actor + " enters the gate and arrives at " + destinationMap.toString();
+        destination.getMap().moveActor(actor, destination.getSpawnLocation());
+        return actor + " enters the gate and arrives at " + destination.getMap().toString();
     }
 
     /**
@@ -76,8 +71,6 @@ public class EnterGateAction extends Action {
      */
     @Override
     public String menuDescription(Actor actor) {
-        return actor + " travels to " + destinationMap.toString();
+        return actor + " travels to " + destination.getMap().toString();
     }
-
-
 }

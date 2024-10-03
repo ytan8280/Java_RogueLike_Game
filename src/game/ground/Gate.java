@@ -5,8 +5,10 @@ import edu.monash.fit2099.engine.actors.Actor;
 import edu.monash.fit2099.engine.positions.*;
 import game.actions.EnterGateAction;
 import game.attributes.Ability;
+import game.utility.Destination;
 import game.utility.FancyMessage;
 
+import java.util.List;
 import java.util.Map;
 
 /**
@@ -20,34 +22,17 @@ public class Gate extends Ground {
      * A map of destination GameMaps and their corresponding Locations.
      * This defines where the gate will transport the actor.
      */
-    private Map<GameMap, Location> destinations; // Map of destinations
+    private List<Destination> destinations; // Map of destinations
 
     /**
      * Constructor for the generic Gate class.
      *
      * @param destinations    A map of destination GameMaps and their corresponding Locations
      */
-    public Gate(Map<GameMap, Location> destinations)
+    public Gate(List<Destination> destinations)
     {
         super('H', "Gate");
         this.destinations = destinations;
-    }
-
-    /**
-     * Get the fancy message for the corresponding GameMap.
-     *
-     * @param map The GameMap to retrieve the fancy message for
-     * @return The corresponding fancy message
-     */
-    private String getFancyMessage(GameMap map) {
-        if (map.toString().equals("Gravesite Plain") /* reference to your Gravesite map */) {
-            return FancyMessage.GRAVESITE_PLAIN;
-        } else if (map.toString().equals("Belurat, Tower Settlement") /* reference to your Tower Settlement map */) {
-            return FancyMessage.BELURAT_TOWER_SETTLEMENT;
-        } else if (map.toString().equals("Belurat Sewers") /* reference to your Sewers map */) {
-            return FancyMessage.BELURAT_SEWERS;
-        }
-        return ""; // Default if no match found
     }
 
     /**
@@ -64,9 +49,9 @@ public class Gate extends Ground {
     public ActionList allowableActions(Actor actor, Location location, String direction)
     {
         ActionList actions = new ActionList();
-        for (Map.Entry<GameMap, Location> entry : destinations.entrySet()) {
+        for (Destination destination : destinations) {
             // Add EnterGateAction and specify the fancy message for the destination
-            actions.add(new EnterGateAction(entry.getKey(), entry.getValue(), getFancyMessage(entry.getKey())));
+            actions.add(new EnterGateAction(destination));
         }
         return actions;
     }
