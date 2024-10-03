@@ -10,7 +10,7 @@ import edu.monash.fit2099.engine.positions.Ground;
 import edu.monash.fit2099.engine.positions.Location;
 import game.actions.ConsumeAction;
 import game.attributes.Ability;
-import game.consumerables.Consumable;
+import game.consumables.Consumable;
 import game.entities.Scarab;
 
 import java.util.Random;
