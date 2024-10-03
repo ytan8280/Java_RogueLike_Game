@@ -48,7 +48,12 @@ public class ExplodeAction extends Action{
                 adjacentActor.hurt(collateralDamage);
             }
         }
-        return "";
+
+        String res = "";
+        if (!actor.isConscious()) {
+            res += "\n" + actor.unconscious(actor, map);
+        }
+        return res;
     }
 
     /**
