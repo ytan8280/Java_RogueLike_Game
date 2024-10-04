@@ -35,6 +35,7 @@ import game.effects.Regeneration;
     @Override
     public String consume(Actor actor, GameMap map) {
         actor.addStatusEffect(new Regeneration());
+        actor.removeItemFromInventory(this);
         return actor + "consumes " + this + " giving them the Regeneration status effect.";
     }
 }
