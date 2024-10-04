@@ -48,11 +48,7 @@ public class ExplodeAction extends Action{
             }
         }
 
-        String res = "";
-        if (!actor.isConscious()) {
-            res += "\n" + actor.unconscious(actor, map);
-        }
-        return res;
+        return actor + " exploded damaging all surrounding actors.";
     }
 
     /**

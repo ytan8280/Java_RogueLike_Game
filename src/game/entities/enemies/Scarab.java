@@ -73,7 +73,7 @@ public class Scarab extends Enemy implements Consumable {
      */
     @Override
     public String unconscious(Actor actor, GameMap map) {
-        String result = new ExplodeAction(EXPLOSION_DAMAGE).execute(actor, map);
+        String result = new ExplodeAction(EXPLOSION_DAMAGE).execute(this, map);
         map.locationOf(this).addItem(new CrimsonTear());
         return super.unconscious(actor, map) + ". " + this + " exploded and dealt "
                 + EXPLOSION_DAMAGE + " damage to all surrounding actors. "
