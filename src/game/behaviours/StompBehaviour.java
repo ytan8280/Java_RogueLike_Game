@@ -27,12 +27,12 @@ public class StompBehaviour extends Action implements Behaviour {
     /**
      * The target Actor to be stomped.
      */
-    private final Actor target;
+    private final Actor TARGET;
 
     /**
      * Random number generator used to determine the success of the stomp and explosion.
      */
-    private final Random random = new Random();
+    private final Random RANDOM = new Random();
 
     /**
      * The percentage chance of successfully stomping the target.
@@ -73,7 +73,7 @@ public class StompBehaviour extends Action implements Behaviour {
      * @param target the target Actor to stomp
      */
     public StompBehaviour(Actor target) {
-        this.target = target;
+        this.TARGET = target;
     }
 
     /**
@@ -89,14 +89,14 @@ public class StompBehaviour extends Action implements Behaviour {
     @Override
     public String execute(Actor actor, GameMap map) {
         String result = "";
-        boolean stompOccurred = random.nextInt(100) < STOMP_RATE;
-        boolean explosionOccurred = random.nextInt(100) < EXPLOSION_RATE;
+        boolean stompOccurred = RANDOM.nextInt(100) < STOMP_RATE;
+        boolean explosionOccurred = RANDOM.nextInt(100) < EXPLOSION_RATE;
 
         if (stompOccurred) {
-            target.hurt(STOMP_DAMAGE);
-            result += actor + " successfully stomps " + target;
+            TARGET.hurt(STOMP_DAMAGE);
+            result += actor + " successfully stomps " + TARGET;
         } else {
-            result += actor + " misses " + target + ".";
+            result += actor + " misses " + TARGET + ".";
         }
 
         if (explosionOccurred) {
@@ -105,8 +105,8 @@ public class StompBehaviour extends Action implements Behaviour {
             igniteGround(actor, map);
         }
 
-        if (!target.isConscious()) {
-            result += "\n" + target.unconscious(actor, map);
+        if (!TARGET.isConscious()) {
+            result += "\n" + TARGET.unconscious(actor, map);
         }
 
         return result;
@@ -142,7 +142,7 @@ public class StompBehaviour extends Action implements Behaviour {
      */
     @Override
     public Action getAction(Actor actor, GameMap map) {
-        if (map.locationOf(actor).getExits().stream().anyMatch(exit -> exit.getDestination() == map.locationOf(target))) {
+        if (map.locationOf(actor).getExits().stream().anyMatch(exit -> exit.getDestination() == map.locationOf(TARGET))) {
             return this;
         }
         return null;
