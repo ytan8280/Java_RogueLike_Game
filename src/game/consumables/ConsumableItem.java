@@ -14,6 +14,7 @@ import game.actions.ConsumeAction;
  * and is portable, adhering to the structure and behavior expected from any item in the game world.
  *
  * @author Gurgobind Singh
+ * Modified by: Rawad El Nemr
  */
 
 public abstract class ConsumableItem extends Item implements Consumable
@@ -52,11 +53,12 @@ public abstract class ConsumableItem extends Item implements Consumable
 
     /**
      * Abstract method that defines the consumption behavior of the consumable item.
-     * Subclasses of ConsumableItem must implement this method to define what happens
-     * when an actor consumes the item. The implementation of this method should specify the
-     * effects of the item on the actor (e.g., healing, mana restoration,etc.).
+     * Implementing classes must define what happens when an actor consumes the item.
+     * The implementation should specify the effects of the item on the actor, such as
+     * healing, mana restoration, or any other effect.
      *
      * @param actor the actor consuming the item
+     * @param map the game map where the consumption takes place
      * @return a string describing the result of the consumption
      */
     @Override
