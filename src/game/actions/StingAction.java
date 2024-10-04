@@ -3,6 +3,7 @@ package game.actions;
 import edu.monash.fit2099.engine.actions.Action;
 import edu.monash.fit2099.engine.actors.Actor;
 import edu.monash.fit2099.engine.positions.GameMap;
+import game.attributes.Ability;
 import game.effects.PoisonEffect;
 
 import java.util.Random;
@@ -19,7 +20,7 @@ public class StingAction extends Action
     /**
      * The target of the sting attack.
      */
-    private Actor target;
+    private final Actor TARGET;
 
     /**
      * The direction of the target relative to the attacker.
@@ -64,7 +65,7 @@ public class StingAction extends Action
      * @param direction The direction of the target relative to the attacker.
      */
     public StingAction(Actor target, String direction) {
-        this.target = target;
+        this.TARGET = target;
         this.direction = direction;
     }
 
@@ -78,30 +79,32 @@ public class StingAction extends Action
      */
     @Override
     public String execute(Actor actor, GameMap map) {
+        String result = "";
         // Check if the attack hits
         if (RANDOM.nextInt(100) < HIT_CHANCE) {
-            target.hurt(DAMAGE);
-            String result = actor + " stings " + target;
+            TARGET.hurt(DAMAGE);
+            result += actor + " stings " + TARGET;
 
             // Check if poison is applied
             if (RANDOM.nextInt(100) < POISON_CHANCE)
             {
-                if (!target.hasCapability(game.attributes.Ability.POISON_RESISTANT))
+                if (!TARGET.hasCapability(Ability.POISON_RESISTANT))
                 {
-                    target.addStatusEffect(new PoisonEffect(POISON_DAMAGE, POISON_DURATION, actor));
-                    result += "\n" + actor + " poisons " + target;
+                    TARGET.addStatusEffect(new PoisonEffect(POISON_DAMAGE, POISON_DURATION, actor));
+                    result += "\n" + actor + " poisons " + TARGET;
                 }
             }
 
             // Check if the target is unconscious after the sting
-            if (!target.isConscious()) {
-                result += "\n" + target.unconscious(actor, map);
+            if (!TARGET.isConscious()) {
+                result += "\n" + TARGET.unconscious(actor, map);
             }
 
-            return result;
         } else {
-            return actor + " misses " + target;
+            result += actor + " misses " + TARGET;
         }
+
+        return result;
     }
 
     /**
