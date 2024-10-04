@@ -14,6 +14,7 @@ import game.attributes.ExtendedBaseActorAttributes;
  * Once consumed, the Shadowtree Fragment will disappear from the actor's inventory.
  *
  * @author Gurgobind Singh
+ * Modified by: Rawad El Nemr
  */
 public class ShadowtreeFragment extends ConsumableItem implements Consumable
 {
@@ -50,6 +51,7 @@ public class ShadowtreeFragment extends ConsumableItem implements Consumable
      * The fragment is removed from the actor's inventory once consumed.
      *
      * @param actor the actor consuming the fragment
+     * @param map the game map where the consumption takes place
      * @return a message describing the result of consuming the fragment, including the changes to the actor's attributes
      */
     @Override
