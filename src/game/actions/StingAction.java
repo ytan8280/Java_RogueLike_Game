@@ -3,6 +3,7 @@ package game.actions;
 import edu.monash.fit2099.engine.actions.Action;
 import edu.monash.fit2099.engine.actors.Actor;
 import edu.monash.fit2099.engine.positions.GameMap;
+import game.attributes.Ability;
 import game.effects.PoisonEffect;
 
 import java.util.Random;
@@ -86,7 +87,7 @@ public class StingAction extends Action
             // Check if poison is applied
             if (RANDOM.nextInt(100) < POISON_CHANCE)
             {
-                if (!TARGET.hasCapability(game.attributes.Ability.POISON_RESISTANT))
+                if (!TARGET.hasCapability(Ability.POISON_RESISTANT))
                 {
                     TARGET.addStatusEffect(new PoisonEffect(POISON_DAMAGE, POISON_DURATION, actor));
                     result += "\n" + actor + " poisons " + TARGET;
