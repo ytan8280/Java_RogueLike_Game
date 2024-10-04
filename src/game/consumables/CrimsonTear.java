@@ -1,9 +1,8 @@
-package game.items;
+package game.consumables;
 
 import edu.monash.fit2099.engine.actors.Actor;
 import edu.monash.fit2099.engine.items.Item;
 import edu.monash.fit2099.engine.positions.GameMap;
-import game.consumables.Consumable;
 import game.effects.Regeneration;
 
 public class CrimsonTear extends Item implements Consumable {

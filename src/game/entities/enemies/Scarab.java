@@ -1,4 +1,4 @@
-package game.entities;
+package game.entities.enemies;
 
 import edu.monash.fit2099.engine.actions.ActionList;
 import edu.monash.fit2099.engine.actors.Actor;
@@ -9,8 +9,7 @@ import game.actions.ExplodeAction;
 import game.behaviours.WanderBehaviour;
 import game.consumables.Consumable;
 import game.effects.ScarabEffect;
-import game.entities.enemies.Enemy;
-import game.items.CrimsonTear;
+import game.consumables.CrimsonTear;
 
 public class Scarab extends Enemy implements Consumable {
     private static final int EXPLOSION_DAMAGE = 25;

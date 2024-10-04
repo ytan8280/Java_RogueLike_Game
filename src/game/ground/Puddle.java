@@ -11,7 +11,7 @@ import edu.monash.fit2099.engine.positions.Location;
 import game.actions.ConsumeAction;
 import game.attributes.Ability;
 import game.consumables.Consumable;
-import game.entities.Scarab;
+import game.entities.enemies.Scarab;
 
 import java.util.Random;
 
