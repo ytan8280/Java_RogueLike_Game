@@ -17,8 +17,7 @@ import java.util.Random;
 
 /**
  * Represents a puddle of water on the ground in the game.
- *
- * The Puddle class extends the {@link Ground} class and is marked with the {@link Ability#FIRE_RESISTANT}
+ * The Puddle class extends the Ground class and is marked with the Ability FIRE_RESISTANT
  * capability, meaning that it cannot catch fire. When an actor stands on a puddle, they can consume it to
  * gain a mana boost, and there is a chance of spawning a Scarab nearby.
  *

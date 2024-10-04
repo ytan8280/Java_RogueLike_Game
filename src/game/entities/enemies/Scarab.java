@@ -12,13 +12,9 @@ import game.consumables.CrimsonTear;
 
 /**
  * The Scarab class represents a non-aggressive enemy entity that carries valuable consumables.
- *
  * Scarabs are creatures that wander around the map, and players can interact with them in two ways:
  * they can either consume the Scarab for temporary health and mana boosts or attack the Scarab,
  * causing it to explode and drop a valuable consumable, the Crimson Tear.
- *
- * The Scarab extends the {@link Enemy} class and implements the {@link Consumable} interface.
- * It has 25 hit points and explodes upon unconsciousness, dealing area damage.
  *
  * @author: Rawad El Nemr
  */
