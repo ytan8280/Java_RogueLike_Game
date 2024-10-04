@@ -11,8 +11,16 @@ import edu.monash.fit2099.engine.positions.Location;
  * Modified by: Tan Yan Yi, Gurgobind Singh
  */
 public class Destination {
-    private final Location spawnLocation;
-    private final String fancyMessage;
+
+    /**
+     * The spawn location representing where the destination is in the game map.
+     */
+    private final Location SPAWN_LOCATION;
+
+    /**
+     * A custom message describing or labeling the destination.
+     */
+    private final String FANCY_MESSAGE;
 
     /**
      * Constructs a Destination object with a specific spawn location and a fancy message.
@@ -21,8 +29,8 @@ public class Destination {
      * @param fancyMessage  A custom message that describes or labels the destination.
      */
     public Destination(Location spawnLocation, String fancyMessage) {
-        this.spawnLocation = spawnLocation;
-        this.fancyMessage = fancyMessage;
+        this.SPAWN_LOCATION = spawnLocation;
+        this.FANCY_MESSAGE = fancyMessage;
     }
 
     /**
@@ -31,7 +39,7 @@ public class Destination {
      * @return The GameMap where the spawn location resides.
      */
     public GameMap getMap() {
-        return spawnLocation.map();
+        return SPAWN_LOCATION.map();
     }
 
     /**
@@ -39,8 +47,8 @@ public class Destination {
      *
      * @return The Location where the player or entity will be spawned.
      */
-    public Location getSpawnLocation() {
-        return spawnLocation;
+    public Location getSPAWN_LOCATION() {
+        return SPAWN_LOCATION;
     }
 
     /**
@@ -48,7 +56,7 @@ public class Destination {
      *
      * @return A string containing the fancy message or description for the destination.
      */
-    public String getFancyMessage() {
-        return fancyMessage;
+    public String getFANCY_MESSAGE() {
+        return FANCY_MESSAGE;
     }
 }

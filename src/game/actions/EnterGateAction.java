@@ -52,14 +52,14 @@ public class EnterGateAction extends Action {
     @Override
     public String execute(Actor actor, GameMap map) {
         GameMap destinationMap = destination.getMap();
-        Location spawnLocation = destination.getSpawnLocation();
+        Location spawnLocation = destination.getSPAWN_LOCATION();
         // Check if the destination is blocked by another actor
         if (spawnLocation.containsAnActor()) {
             Actor blockingActor = spawnLocation.getActor();
             return actor + " cannot travel to " + destinationMap + " because the gate is blocked by " + blockingActor;
         }
 
-        String fancyMessage = destination.getFancyMessage();
+        String fancyMessage = destination.getFANCY_MESSAGE();
         // Display the fancy message when entering the location
         displayFancyMessage(fancyMessage);
 
