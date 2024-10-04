@@ -14,6 +14,7 @@ import edu.monash.fit2099.engine.positions.GameMap;
  * in a message indicating that the flask is empty.
  *
  * @author Gurgobind Singh
+ * Modified by: Rawad El Nemr
  */
 public class FlaskOfRejuvenation extends ConsumableItem implements Consumable
 {
@@ -44,11 +45,11 @@ public class FlaskOfRejuvenation extends ConsumableItem implements Consumable
 
     /**
      * Consumes the flask, restoring 100 mana to the actor if there are charges remaining.
-     *
      * If the flask has charges left, the method restores 100 mana to the actor and decrements the charge count.
      * If there are no charges remaining, it prints a message indicating that the flask is empty.
      *
      * @param actor the actor consuming the flask
+     * @param map the game map where the consumption takes place
      * @return a message describing the result of consuming the flask
      */
     @Override
