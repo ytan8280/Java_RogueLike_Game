@@ -53,19 +53,22 @@ public class EnterGateAction extends Action {
     public String execute(Actor actor, GameMap map) {
         GameMap destinationMap = destination.getMap();
         Location spawnLocation = destination.getSpawnLocation();
+        String result;
         // Check if the destination is blocked by another actor
         if (spawnLocation.containsAnActor()) {
             Actor blockingActor = spawnLocation.getActor();
-            return actor + " cannot travel to " + destinationMap + " because the gate is blocked by " + blockingActor;
+            result = actor + " cannot travel to " + destinationMap + " because the gate is blocked by " + blockingActor;
         }
+        else{
+            String fancyMessage = destination.getFancyMessage();
+            // Display the fancy message when entering the location
+            displayFancyMessage(fancyMessage);
 
-        String fancyMessage = destination.getFancyMessage();
-        // Display the fancy message when entering the location
-        displayFancyMessage(fancyMessage);
-
-        // Move the actor to the new location
-        destinationMap.moveActor(actor, spawnLocation);
-        return actor + " enters the gate and arrives at " + destinationMap;
+            // Move the actor to the new location
+            destinationMap.moveActor(actor, spawnLocation);
+            result = actor + " enters the gate and arrives at " + destinationMap;
+        }
+        return result;
     }
 
     /**
