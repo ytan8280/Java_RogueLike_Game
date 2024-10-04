@@ -44,7 +44,7 @@ public class ExplodeAction extends Action{
         for (Exit exit : actorLocation.getExits()) {
             Location adjacentLocation = exit.getDestination();
             Actor adjacentActor = adjacentLocation.getActor();
-            if (adjacentActor != null && !adjacentActor.hasCapability(Ability.FIRE_RESISTANT)) {
+            if (adjacentActor != null) {
                 adjacentActor.hurt(collateralDamage);
             }
         }
