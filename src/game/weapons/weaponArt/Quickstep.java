@@ -12,7 +12,6 @@ import java.util.Random;
 /**
  * The Quickstep class represents a weapon art that allows
  * the attacker to move to a random adjacent location after an attack.
- *
  * Upon execution, the attacker moves to a valid adjacent location on the map.
  * If no valid locations are available, no movement is made.
  *
