@@ -17,7 +17,7 @@ public class PoisonEffect extends StatusEffect {
     /**
      * The amount of damage inflicted by the poison each turn.
      */
-    private int poisonDamage;
+    private final int POISON_DAMAGE;
 
     /**
      * The duration of the poison in terms of the number of turns it will last.
@@ -27,7 +27,7 @@ public class PoisonEffect extends StatusEffect {
     /**
      * The actor who applied the poison, if applicable.
      */
-    private Actor perpetrator;
+    private final Actor PERPETRATOR;
 
     /**
      * Constructor to create a PoisonEffect.
@@ -38,9 +38,9 @@ public class PoisonEffect extends StatusEffect {
      */
     public PoisonEffect(int poisonDamage, int poisonDuration, Actor perpetrator) {
         super("Poisoned");
-        this.poisonDamage = poisonDamage;
+        this.POISON_DAMAGE = poisonDamage;
         this.poisonDuration = poisonDuration;
-        this.perpetrator = perpetrator;
+        this.PERPETRATOR = perpetrator;
     }
 
     /**
@@ -55,7 +55,7 @@ public class PoisonEffect extends StatusEffect {
         Display display = new Display();
 
         if (actor.isConscious() && poisonDuration > 0) {
-            actor.hurt(poisonDamage);
+            actor.hurt(POISON_DAMAGE);
             poisonDuration--;
             display.println(actor + " is Poisoned.");
         }
@@ -73,8 +73,8 @@ public class PoisonEffect extends StatusEffect {
             if (location != null) {
                 GameMap map = location.map();
                 // If there's a perpetrator, pass them to the unconscious method
-                if (perpetrator != null) {
-                    display.println(actor.unconscious(perpetrator, map));
+                if (PERPETRATOR != null) {
+                    display.println(actor.unconscious(PERPETRATOR, map));
                 } else {
                     // If no perpetrator, call the method without a perpetrator
                     display.println(actor.unconscious(map));
