@@ -23,10 +23,10 @@ public class Graveyard extends Ground {
     private static final Random random = new Random();
 
     /** The spawner responsible for creating entities at the graveyard */
-    private EntitySpawner<Actor> entitySpawner;
+    private final EntitySpawner<Actor> ENTITY_SPAWNER;
 
     /** The chance of spawning an entity, represented as a percentage (0-100) */
-    private double spawnChance;
+    private final int SPAWN_CHANCE;
 
     /**
      * Constructs a Graveyard object with a specified entity spawner and spawn chance.
@@ -34,10 +34,10 @@ public class Graveyard extends Ground {
      * @param entitySpawner The spawner responsible for creating and placing entities in the graveyard.
      * @param spawnChance The chance of spawning an entity, represented as a percentage between 0 and 100.
      */
-    public Graveyard(EntitySpawner<Actor> entitySpawner, double spawnChance) {
+    public Graveyard(EntitySpawner<Actor> entitySpawner, int spawnChance) {
         super('n', "Graveyard");
-        this.entitySpawner = entitySpawner;
-        this.spawnChance = spawnChance;
+        this.ENTITY_SPAWNER = entitySpawner;
+        this.SPAWN_CHANCE = spawnChance;
     }
 
     /**
@@ -61,8 +61,8 @@ public class Graveyard extends Ground {
      * @param location The location where the entity may be spawned.
      */
     private void spawn(Location location) {
-        if (entitySpawner != null && random.nextInt(100) < spawnChance && !location.containsAnActor()) {
-            entitySpawner.spawnEntity(location);
+        if (ENTITY_SPAWNER != null && random.nextInt(100) < SPAWN_CHANCE && !location.containsAnActor()) {
+            ENTITY_SPAWNER.spawnEntity(location);
         }
     }
 }

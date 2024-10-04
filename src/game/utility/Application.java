@@ -234,7 +234,7 @@ public class Application {
      * @param entitySpawner The entity spawner responsible for spawning entities in the graveyard.
      * @param spawnChance  The percentage chance (0-100) that a new entity will spawn on each tick in the graveyard.
      */
-    private static void placeRandomGraveyards(GameMap map, int count, EntitySpawner<Actor> entitySpawner, double spawnChance) {
+    private static void placeRandomGraveyards(GameMap map, int count, EntitySpawner<Actor> entitySpawner, int spawnChance) {
         int width = map.getXRange().max();
         int height = map.getYRange().max();
 
