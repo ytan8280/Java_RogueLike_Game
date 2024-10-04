@@ -79,10 +79,11 @@ public class StingAction extends Action
      */
     @Override
     public String execute(Actor actor, GameMap map) {
+        String result = "";
         // Check if the attack hits
         if (RANDOM.nextInt(100) < HIT_CHANCE) {
             TARGET.hurt(DAMAGE);
-            String result = actor + " stings " + TARGET;
+            result += actor + " stings " + TARGET;
 
             // Check if poison is applied
             if (RANDOM.nextInt(100) < POISON_CHANCE)
@@ -99,10 +100,11 @@ public class StingAction extends Action
                 result += "\n" + TARGET.unconscious(actor, map);
             }
 
-            return result;
         } else {
-            return actor + " misses " + TARGET;
+            result += actor + " misses " + TARGET;
         }
+
+        return result;
     }
 
     /**
