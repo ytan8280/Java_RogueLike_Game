@@ -1,68 +1,68 @@
 package game.ground;
 
-import edu.monash.fit2099.engine.positions.Location;
 import edu.monash.fit2099.engine.actors.Actor;
-import game.entities.enemies.Spirit;
-import game.entities.enemies.ManFly;
-import game.spawner.SpawningGround;
+import edu.monash.fit2099.engine.positions.Ground;
+import edu.monash.fit2099.engine.positions.Location;
+import game.spawner.EntitySpawner;
+
+import java.util.Random;
 
 /**
- * Represents a Graveyard spawning ground where specific actors can spawn.
- * This class extends the SpawningGround and defines spawn chances for the
- * Spirit and ManFly actor types. It specifies the map names associated with
- * each actor class for proper spawning.
+ * A ground type representing a graveyard, where entities may spawn over time.
+ * The Graveyard class extends the Ground class and provides functionality for spawning
+ * actors based on a random chance. It utilizes an EntitySpawner to handle the spawning of
+ * specific actors at the graveyard's location.
+ * On each game tick, the graveyard will check if it should spawn an entity depending on the
+ * configured spawn chance and whether the location is currently empty.
  *
- * @author: Gurgobind Singh
+ * @author Gurgobind Singh
  */
-public class Graveyard extends SpawningGround <Actor> {
+public class Graveyard extends Ground {
+
+    /** A random number generator used to determine if an entity should spawn */
+    private static final Random random = new Random();
+
+    /** The spawner responsible for creating entities at the graveyard */
+    private EntitySpawner<Actor> entitySpawner;
+
+    /** The chance of spawning an entity, represented as a percentage (0-100) */
+    private double spawnChance;
 
     /**
-     * Creates a new Graveyard instance with predefined spawn chances for
-     * Spirit and ManFly actors.
+     * Constructs a Graveyard object with a specified entity spawner and spawn chance.
+     *
+     * @param entitySpawner The spawner responsible for creating and placing entities in the graveyard.
+     * @param spawnChance The chance of spawning an entity, represented as a percentage between 0 and 100.
      */
-    public Graveyard() {
+    public Graveyard(EntitySpawner<Actor> entitySpawner, double spawnChance) {
         super('n', "Graveyard");
-        addSpawnChance(Spirit.class, 20);  // 20% chance for Spirit
-        addSpawnChance(ManFly.class, 15);   // 15% chance for ManFly
+        this.entitySpawner = entitySpawner;
+        this.spawnChance = spawnChance;
     }
 
     /**
-     * Retrieves the name of the map associated with the given actor class.
-     * This method returns the specific map name for the Spirit and ManFly
-     * classes.
+     * Ticks the graveyard and triggers the spawning process.
+     * This method is called on each game tick, and it checks whether an entity should be spawned.
+     * The spawn process is based on the configured spawn chance and whether the location is unoccupied.
      *
-     * @param actorClass the actor class for which to retrieve the map name
-     * @return the name of the map associated with the actor class
+     * @param location The location of the graveyard on the map. This determines where the entity should be spawned.
      */
     @Override
-    protected String getMapName(Class<? extends Actor> actorClass) {
-        if (actorClass.equals(Spirit.class)) {
-            return "Belurat, Tower Settlement";
-        }
-        else if (actorClass.equals(ManFly.class)) {
-            return "Belurat Sewers";
-        }
-        return "";
+    public void tick(Location location) {
+        super.tick(location);
+        spawn(location);
     }
 
     /**
-     * Spawns an actor at the specified location based on defined conditions.
-     * This method can be implemented as needed to spawn a generic actor
-     * or to handle specific spawning conditions.
+     * Handles the spawning of an entity in the graveyard.
+     * This method checks whether the spawn conditions are met (based on the spawn chance and absence
+     * of an actor at the location). If so, it uses the provided entity spawner to spawn a new entity.
      *
-     * @param location the location where the actor should be spawned
-     * @return the spawned actor, or null if not implemented
+     * @param location The location where the entity may be spawned.
      */
-    @Override
-    public Actor spawnActor(Location location)
-    {
-        if (location.map().toString().equals("Belurat, Tower Settlement")) {
-            return new Spirit();
+    private void spawn(Location location) {
+        if (entitySpawner != null && random.nextInt(100) < spawnChance && !location.containsAnActor()) {
+            entitySpawner.spawnEntity(location);
         }
-        else if (location.map().toString().equals("Belurat Sewers")) {
-            return new ManFly();
-        }
-        return null;
     }
-
 }

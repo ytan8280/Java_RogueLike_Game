@@ -1,4 +1,4 @@
-package game.consumerables;
+package game.consumables;
 
 import edu.monash.fit2099.engine.actions.ActionList;
 import edu.monash.fit2099.engine.items.*;
