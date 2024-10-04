@@ -16,32 +16,48 @@ import game.entities.enemies.Scarab;
 import java.util.Random;
 
 /**
- * A class that represents a random puddle of water.
- * The Puddle class extends the Ground class and adds the FIRE_RESISTANT capability.
- * This means that any ground represented by a puddle is resistant to fire-based effects and cannot catch fire.
- * Created by:
- * @author Adrian Kristanto
- * Modified by: Gurgobind Singh
+ * Represents a puddle of water on the ground in the game.
  *
+ * The Puddle class extends the {@link Ground} class and is marked with the {@link Ability#FIRE_RESISTANT}
+ * capability, meaning that it cannot catch fire. When an actor stands on a puddle, they can consume it to
+ * gain a mana boost, and there is a chance of spawning a Scarab nearby.
+ *
+ * Created by: Adrian Kristanto
+ * Modified by: Gurgobind Singh
  */
-public class Puddle extends Ground implements Consumable
-{
+public class Puddle extends Ground implements Consumable {
+
+    /**
+     * The amount of mana the actor gains when consuming from the puddle.
+     */
     private static final int MANA_BOOST = 5;
+
+    /**
+     * The percentage chance (out of 100) for a scarab to spawn when an actor drinks from the puddle.
+     */
     private static final int SCARAB_SPAWN_CHANCE = 10;
 
     /**
-     * Constructor.
+     * Constructor for the Puddle class.
      *
-     * Creates a Puddle object with a display character and description.
-     * The puddle is represented by the character '~' on the map and automatically
-     * gains the FIRE_RESISTANT capability to prevent it from being affected by fire.
+     * Initializes the puddle to be represented by the '~' character on the map.
+     * Adds the {@link Ability#FIRE_RESISTANT} capability, making the puddle immune to fire effects.
      */
-    public Puddle()
-    {
+    public Puddle() {
         super('~', "Puddle");
         this.addCapability(Ability.FIRE_RESISTANT);
     }
 
+    /**
+     * Returns the allowable actions that an actor can perform when interacting with this puddle.
+     *
+     * If the actor is standing on the puddle, they are allowed to consume the puddle to gain mana.
+     *
+     * @param actor     The actor interacting with the puddle.
+     * @param location  The location of the puddle on the game map.
+     * @param direction The direction of the actor relative to the puddle.
+     * @return A list of actions the actor can perform, including consuming the puddle.
+     */
     @Override
     public ActionList allowableActions(Actor actor, Location location, String direction) {
         ActionList actions = super.allowableActions(actor, location, direction);
@@ -51,11 +67,22 @@ public class Puddle extends Ground implements Consumable
         return actions;
     }
 
+    /**
+     * Defines the behavior when the puddle is consumed by an actor.
+     *
+     * The actor gains a mana boost by drinking from the puddle, and there is a 10% chance of a scarab
+     * spawning nearby on an adjacent tile.
+     *
+     * @param actor The actor consuming the puddle.
+     * @param map   The game map where the puddle is located.
+     * @return A string describing the outcome of the consumption, including mana gain and possible scarab spawn.
+     */
     @Override
     public String consume(Actor actor, GameMap map) {
         actor.modifyAttribute(BaseActorAttributes.MANA, ActorAttributeOperations.INCREASE, MANA_BOOST);
         String result = actor + " drinks from a puddle. They gain " + MANA_BOOST + " mana.";
 
+        // Attempt to spawn a Scarab with a 10% chance
         if (new Random().nextInt(0, 100) < SCARAB_SPAWN_CHANCE) {
             Location here = map.locationOf(actor);
             Scarab scarab = new Scarab();
@@ -72,3 +99,4 @@ public class Puddle extends Ground implements Consumable
         return result;
     }
 }
+
