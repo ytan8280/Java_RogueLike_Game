@@ -23,7 +23,6 @@ public class Scarab extends Enemy implements Consumable {
     public ActionList allowableActions(Actor otherActor, String direction, GameMap map) {
         ActionList actions = super.allowableActions(otherActor, direction, map);
         actions.add(new ConsumeAction(otherActor, this));
-        actions.add(new AttackAction(this, direction));
         return actions;
     }
 
