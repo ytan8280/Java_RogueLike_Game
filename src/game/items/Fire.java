@@ -13,23 +13,40 @@ import game.attributes.Ability;
  * will extinguish after a set duration.
  * Created by:
  * @author Rawad El Nemr
+ * Modified by: Gurgobind Singh
  * @version 1.0.0
  */
 public class Fire extends Item {
-    private final Actor perpetrator;
+
+    /**
+     * The actor that caused the fire.
+     */
+    private final Actor PERPETRATOR;
+
+    /**
+     * The age of the fire, representing how many turns it will last before extinguishing.
+     */
     private int age;
-    private final int fireDamage;
-    private final GameMap map;
+
+    /**
+     * The amount of damage the fire deals to actors per turn.
+     */
+    private final int FIRE_DAMAGE;
+
+    /**
+     * The game map where the fire is located.
+     */
+    private final GameMap MAP;
 
     /**
      * Constructor for the Fire item. Sets the display character and initializes the age.
      */
     public Fire(int age, int fireDamage, Actor perpetrator, GameMap map) {
         super("fire", 'w', false);
-        this.perpetrator = perpetrator;
+        this.PERPETRATOR = perpetrator;
         this.age = age;
-        this.fireDamage = fireDamage;
-        this.map = map;
+        this.FIRE_DAMAGE = fireDamage;
+        this.MAP = map;
     }
 
     /**
@@ -43,17 +60,16 @@ public class Fire extends Item {
     {
         String result = "";
 
-        actor.hurt(this.fireDamage);
+        actor.hurt(this.FIRE_DAMAGE);
         result += actor + " takes fire damage.";
 
         if (!actor.isConscious())
         {
-            result += "\n"+ actor.unconscious(perpetrator, map);
+            result += "\n"+ actor.unconscious(PERPETRATOR, MAP);
         }
 
         return result;
     }
-
 
     /**
      * Called once per game turn to update the Fire's status.
@@ -75,4 +91,5 @@ public class Fire extends Item {
         }
         this.age--;
     }
+
 }
