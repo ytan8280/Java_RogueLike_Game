@@ -16,7 +16,7 @@ public class ExplodeAction extends Action{
     /**
      * The damage dealt to adjacent actors.
      */
-    private final int collateralDamage;
+    private final int COLLATERAL_DAMAGE;
 
     /**
      * Constructor.
@@ -26,7 +26,7 @@ public class ExplodeAction extends Action{
      * @param collateralDamage The damage dealt to adjacent actors.
      */
     public ExplodeAction(int collateralDamage) {
-        this.collateralDamage = collateralDamage;
+        this.COLLATERAL_DAMAGE = collateralDamage;
     }
 
     /**
@@ -44,7 +44,7 @@ public class ExplodeAction extends Action{
             Location adjacentLocation = exit.getDestination();
             Actor adjacentActor = adjacentLocation.getActor();
             if (adjacentActor != null) {
-                adjacentActor.hurt(collateralDamage);
+                adjacentActor.hurt(COLLATERAL_DAMAGE);
             }
         }
 
