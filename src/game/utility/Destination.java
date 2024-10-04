@@ -6,6 +6,9 @@ import edu.monash.fit2099.engine.positions.Location;
 /**
  * Represents a destination in the game world with a specific location and a custom message.
  * This class is used for teleporting or linking locations, such as gates, to different parts of the map.
+ *
+ * @author: Rawad El Nemr
+ * Modified by: Tan Yan Yi, Gurgobind Singh
  */
 public class Destination {
     private final Location spawnLocation;
@@ -14,7 +17,7 @@ public class Destination {
     /**
      * Constructs a Destination object with a specific spawn location and a fancy message.
      *
-     * @param spawnLocation The {@link Location} representing where the destination is in the game map.
+     * @param spawnLocation The  Location representing where the destination is in the game map.
      * @param fancyMessage  A custom message that describes or labels the destination.
      */
     public Destination(Location spawnLocation, String fancyMessage) {
@@ -23,9 +26,9 @@ public class Destination {
     }
 
     /**
-     * Retrieves the {@link GameMap} associated with this destination.
+     * Retrieves the GameMap associated with this destination.
      *
-     * @return The {@link GameMap} where the spawn location resides.
+     * @return The GameMap where the spawn location resides.
      */
     public GameMap getMap() {
         return spawnLocation.map();
@@ -34,7 +37,7 @@ public class Destination {
     /**
      * Retrieves the spawn location for this destination.
      *
-     * @return The {@link Location} where the player or entity will be spawned.
+     * @return The Location where the player or entity will be spawned.
      */
     public Location getSpawnLocation() {
         return spawnLocation;
