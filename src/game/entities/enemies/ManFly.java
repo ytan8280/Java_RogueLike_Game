@@ -15,7 +15,7 @@ import game.attributes.Status;
 
 /**
  * Class representing a Man-Fly, an enemy entity capable of following and stinging hostile actors.
- * Man-Flies have moderate health and a wandering behavior, attacking hostile targets they encounter.
+ * Man-Flies have moderate hit points and a wandering behavior, attacking hostile targets they encounter.
  * They possess poison resistance and can poison enemies with their sting.
  *
  * @author: Gurgobind Singh

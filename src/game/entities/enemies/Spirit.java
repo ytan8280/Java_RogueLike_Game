@@ -13,8 +13,10 @@ import game.weapons.BareFist;
 import game.attributes.Status;
 
 /**
- * Class representing a Spirit, a wandering entity with a high health pool.
- * Spirits can attack hostile actors and have a default wandering behavior.
+ * Represents a Spirit, a durable wandering entity with high hit points.
+ * Spirits roam the map using WanderBehaviour and attack hostile actors with their intrinsic "BareFist" weapon.
+ * When a hostile actor is nearby, the Spirit will prioritize attacking.
+ * Spirits are passive wanderers until they detect a threat, making them unpredictable adversaries.
  *
  * @author: Gurgobind Singh
  */
