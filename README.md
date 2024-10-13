@@ -13,3 +13,15 @@
 The link to group contribution logs: 
 https://docs.google.com/spreadsheets/d/1SUf3UrHc17eIl8IGB3DIBPZ7dSrl_GxkQ95T_dozI7c/edit?usp=sharing
 ```
+
+## Assignment 3 REQ4 Proposed Idea
+As the Tarnished explores the Gravesite Plain, they come across a mysterious cloaked figure.
+The figure introduces himself as a Merchant, offering his goods to any wanderer in exchange for currency.
+The player approaches the Merchant and is given the options to buy goods or sell some of the items that are in their inventory.
+
+In this feature, a new Merchant entity will be added that can be interacted with to buy and sell items using coins.
+Coins can be gained from defeating enemies and selling items to the merchant.
+The number of coins that a player has is displayed alongside the health, mana, and strength statistics.
+The player can buy items such as weapons and consumables from the merchant.
+The merchant can move around but does not attack the player.
+The merchant spawns in the Gravesite Plain map.
