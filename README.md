@@ -30,3 +30,5 @@ When enemies are killed, they drop the coins in their wallets.
 This means that if an enemy kills another they pick up their coins, so they drop the total coins.
 The merchant can move around but does not attack the player.
 The merchant spawns in the Gravesite Plain map.
+
+Requirement approved by TA
