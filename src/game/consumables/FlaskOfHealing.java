@@ -1,7 +1,13 @@
 package game.consumables;
 
+import edu.monash.fit2099.engine.actions.ActionList;
 import edu.monash.fit2099.engine.actors.Actor;
 import edu.monash.fit2099.engine.positions.GameMap;
+import edu.monash.fit2099.engine.positions.Location;
+import game.actions.BuyAction;
+import game.actions.SellAction;
+import game.merchant.Buyable;
+import game.merchant.Sellable;
 
 /**
  * Class representing a Flask of Healing that can heal the actor when consumed.
@@ -14,7 +20,7 @@ import edu.monash.fit2099.engine.positions.GameMap;
  * @author Gurgobind Singh
  * Modified by: Rawad El Nemr
  */
-public class FlaskOfHealing extends ConsumableItem
+public class FlaskOfHealing extends ConsumableItem implements Buyable, Sellable
 {
 
     /**
@@ -62,4 +68,36 @@ public class FlaskOfHealing extends ConsumableItem
         }
     }
 
+    @Override
+    public int getBuyPrice() {
+        return 10;
+    }
+
+    @Override
+    public String buy(Actor buyer, Actor seller, GameMap map) {
+        seller.removeItemFromInventory(this);
+        buyer.addItemToInventory(this);
+        buyer.deductBalance(getBuyPrice());
+        return buyer + " bought " + this + " from " + seller;
+    }
+
+    @Override
+    public int getSellPrice() {
+        return 7;
+    }
+
+    @Override
+    public String sell(Actor buyer, Actor seller, GameMap map) {
+        seller.removeItemFromInventory(this);
+        buyer.addItemToInventory(this);
+        seller.addBalance(getSellPrice());
+        return seller + " sold " + this + " to " + buyer;
+    }
+
+    @Override
+    public ActionList allowableActions(Actor otherActor, Location location) {
+        ActionList actions = super.allowableActions(otherActor, location);
+        actions.add(new SellAction(otherActor, this));
+        return actions;
+    }
 }
