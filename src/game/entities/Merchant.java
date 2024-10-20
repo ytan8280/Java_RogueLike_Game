@@ -5,8 +5,15 @@ import edu.monash.fit2099.engine.actions.ActionList;
 import edu.monash.fit2099.engine.actors.Actor;
 import edu.monash.fit2099.engine.displays.Display;
 import edu.monash.fit2099.engine.positions.GameMap;
+import game.actions.BuyAction;
+import game.merchant.Buyable;
+
+import java.util.ArrayList;
+import java.util.List;
 
 public class Merchant extends Actor {
+    private final List<Buyable> shop = new ArrayList<>();
+
     public Merchant() {
         super("Merchant", 'M', 200);
     }
@@ -14,5 +21,22 @@ public class Merchant extends Actor {
     @Override
     public Action playTurn(ActionList actions, Action lastAction, GameMap map, Display display) {
         return null;
+    }
+
+    @Override
+    public ActionList allowableActions(Actor otherActor, String direction, GameMap map) {
+        ActionList actions = super.allowableActions(otherActor, direction, map);
+        for (Buyable buyable : shop) {
+            actions.add(new BuyAction(buyable));
+        }
+        return actions;
+    }
+
+    public void addToShop(Buyable buyable) {
+        shop.add(buyable);
+    }
+
+    public void removeFromShop(Buyable buyable) {
+        shop.remove(buyable);
     }
 }
