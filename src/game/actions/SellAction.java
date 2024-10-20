@@ -15,12 +15,12 @@ public class SellAction extends Action {
     }
 
     @Override
-    public String execute(Actor actor, GameMap map) {
-        return sellable.sell(actor, seller, map);
+    public String execute(Actor buyer, GameMap map) {
+        return sellable.sell(buyer, seller, map);
     }
 
     @Override
-    public String menuDescription(Actor actor) {
-        return actor + " sells " + sellable;
+    public String menuDescription(Actor buyer) {
+        return seller + " sells " + sellable + " to " + buyer;
     }
 }

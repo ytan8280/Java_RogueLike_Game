@@ -15,12 +15,12 @@ public class BuyAction extends Action {
     }
 
     @Override
-    public String execute(Actor actor, GameMap map) {
-        return buyable.buy(actor, seller, map);
+    public String execute(Actor seller, GameMap map) {
+        return buyable.buy(this.seller, seller, map);
     }
 
     @Override
-    public String menuDescription(Actor actor) {
-        return actor + " buys " + buyable;
+    public String menuDescription(Actor seller) {
+        return this.seller + " buys " + buyable + " from " + seller;
     }
 }
