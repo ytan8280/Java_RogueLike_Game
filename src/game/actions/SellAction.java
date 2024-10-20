@@ -6,21 +6,21 @@ import edu.monash.fit2099.engine.positions.GameMap;
 import game.merchant.Sellable;
 
 public class SellAction extends Action {
-    private final Actor seller;
+    private final Actor buyer;
     private final Sellable sellable;
 
-    public SellAction(Actor seller, Sellable sellable) {
-        this.seller = seller;
+    public SellAction(Actor buyer, Sellable sellable) {
+        this.buyer = buyer;
         this.sellable = sellable;
     }
 
     @Override
-    public String execute(Actor buyer, GameMap map) {
+    public String execute(Actor seller, GameMap map) {
         return sellable.sell(buyer, seller, map);
     }
 
     @Override
-    public String menuDescription(Actor buyer) {
+    public String menuDescription(Actor seller) {
         return seller + " sells " + sellable + " to " + buyer;
     }
 }
