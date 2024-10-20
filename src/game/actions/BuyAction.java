@@ -6,15 +6,17 @@ import edu.monash.fit2099.engine.positions.GameMap;
 import game.merchant.Buyable;
 
 public class BuyAction extends Action {
-    private Buyable buyable;
+    private final Actor seller;
+    private final Buyable buyable;
 
-    public BuyAction(Buyable buyable) {
+    public BuyAction(Actor seller, Buyable buyable) {
+        this.seller = seller;
         this.buyable = buyable;
     }
 
     @Override
     public String execute(Actor actor, GameMap map) {
-        return buyable.buy(actor, map);
+        return buyable.buy(actor, seller, map);
     }
 
     @Override

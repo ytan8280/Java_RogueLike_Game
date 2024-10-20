@@ -27,7 +27,7 @@ public class Merchant extends Actor {
     public ActionList allowableActions(Actor otherActor, String direction, GameMap map) {
         ActionList actions = super.allowableActions(otherActor, direction, map);
         for (Buyable buyable : shop) {
-            actions.add(new BuyAction(buyable));
+            actions.add(new BuyAction(this, buyable));
         }
         return actions;
     }

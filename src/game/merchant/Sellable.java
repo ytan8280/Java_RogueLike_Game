@@ -5,5 +5,5 @@ import edu.monash.fit2099.engine.positions.GameMap;
 
 public interface Sellable {
     int getPrice();
-    String sell(Actor actor, GameMap map);
+    String sell(Actor buyer, Actor seller, GameMap map);
 }
