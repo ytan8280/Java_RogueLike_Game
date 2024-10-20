@@ -21,6 +21,6 @@ public class SellAction extends Action {
 
     @Override
     public String menuDescription(Actor seller) {
-        return seller + " sells " + sellable + " to " + buyer;
+        return seller + " sells " + sellable + " to " + buyer + " for " + sellable.getSellPrice();
     }
 }

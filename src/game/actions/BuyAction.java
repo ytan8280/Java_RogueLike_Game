@@ -21,6 +21,6 @@ public class BuyAction extends Action {
 
     @Override
     public String menuDescription(Actor buyer) {
-        return buyer + " buys " + buyable + " from " + seller;
+        return buyer + " buys " + buyable + " from " + seller + " for " + buyable.getBuyPrice();
     }
 }
