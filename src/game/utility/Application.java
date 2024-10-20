@@ -8,6 +8,7 @@ import edu.monash.fit2099.engine.positions.World;
 import game.consumables.FlaskOfHealing;
 import game.consumables.FlaskOfRejuvenation;
 import game.consumables.ShadowtreeFragment;
+import game.entities.Merchant;
 import game.entities.Player;
 import game.entities.enemies.FurnaceGolem;
 import game.ground.Gate;
@@ -189,6 +190,9 @@ public class Application {
      */
     private static void addActors(GameMap gravesiteMap) {
         gravesiteMap.at(42, 4).addActor(new FurnaceGolem());
+        Merchant merchant = new Merchant();
+        merchant.addToShop(new FlaskOfHealing());
+        gravesiteMap.at(1, 6).addActor(merchant);
     }
 
     /**
