@@ -31,7 +31,9 @@ public class Merchant extends Actor {
         ActionList actions = super.allowableActions(otherActor, direction, map);
         if (otherActor.hasCapability(Ability.CAN_BUY)) {
             for (Buyable buyable : shop) {
-                actions.add(new BuyAction(this, buyable));
+                if (otherActor.getBalance() >= buyable.getBuyPrice()) {
+                    actions.add(new BuyAction(this, buyable));
+                }
             }
         }
         return actions;
