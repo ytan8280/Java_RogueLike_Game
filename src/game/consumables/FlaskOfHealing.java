@@ -9,6 +9,7 @@ import game.actions.SellAction;
 import game.attributes.Ability;
 import game.merchant.Buyable;
 import game.merchant.Sellable;
+import game.merchant.Trader;
 
 /**
  * Class representing a Flask of Healing that can heal the actor when consumed.
@@ -75,8 +76,8 @@ public class FlaskOfHealing extends ConsumableItem implements Buyable, Sellable
     }
 
     @Override
-    public String buy(Actor buyer, Actor seller, GameMap map) {
-        seller.removeItemFromInventory(this);
+    public String buy(Actor buyer, Trader seller, GameMap map) {
+        seller.removeFromShop(this);
         buyer.addItemToInventory(this);
         buyer.deductBalance(getBuyPrice());
         return buyer + " bought " + this + " from " + seller;

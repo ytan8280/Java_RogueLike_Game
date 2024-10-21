@@ -9,11 +9,12 @@ import edu.monash.fit2099.engine.positions.GameMap;
 import game.actions.BuyAction;
 import game.attributes.Ability;
 import game.merchant.Buyable;
+import game.merchant.Trader;
 
 import java.util.ArrayList;
 import java.util.List;
 
-public class Merchant extends Actor {
+public class Merchant extends Actor implements Trader {
     private final List<Buyable> shop = new ArrayList<>();
 
     public Merchant() {
@@ -39,10 +40,12 @@ public class Merchant extends Actor {
         return actions;
     }
 
+    @Override
     public void addToShop(Buyable buyable) {
         shop.add(buyable);
     }
 
+    @Override
     public void removeFromShop(Buyable buyable) {
         shop.remove(buyable);
     }
