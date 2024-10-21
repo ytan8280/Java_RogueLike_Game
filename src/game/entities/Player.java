@@ -135,6 +135,7 @@ public class Player extends Actor
         display.println(getNameAndHitPoints());
         display.println("Mana: (" + getMana() + "/" + getMaxMana() + ")");
         display.println("Strength: " + getStrength());
+        display.println("Balance: " + getBalance());
 
         if (!isConscious()) {
             display.println(FancyMessage.YOU_DIED);
