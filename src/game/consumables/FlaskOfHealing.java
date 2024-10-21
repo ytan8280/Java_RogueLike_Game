@@ -6,6 +6,7 @@ import edu.monash.fit2099.engine.positions.GameMap;
 import edu.monash.fit2099.engine.positions.Location;
 import game.actions.BuyAction;
 import game.actions.SellAction;
+import game.attributes.Ability;
 import game.merchant.Buyable;
 import game.merchant.Sellable;
 
@@ -97,7 +98,9 @@ public class FlaskOfHealing extends ConsumableItem implements Buyable, Sellable
     @Override
     public ActionList allowableActions(Actor otherActor, Location location) {
         ActionList actions = super.allowableActions(otherActor, location);
-        actions.add(new SellAction(otherActor, this));
+        if (otherActor.hasCapability(Ability.CAN_BE_SOLD_TO)) {
+            actions.add(new SellAction(otherActor, this));
+        }
         return actions;
     }
 }

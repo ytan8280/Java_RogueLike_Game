@@ -7,6 +7,7 @@ import edu.monash.fit2099.engine.actors.Actor;
 import edu.monash.fit2099.engine.displays.Display;
 import edu.monash.fit2099.engine.positions.GameMap;
 import game.actions.BuyAction;
+import game.attributes.Ability;
 import game.merchant.Buyable;
 
 import java.util.ArrayList;
@@ -17,6 +18,7 @@ public class Merchant extends Actor {
 
     public Merchant() {
         super("Merchant", 'M', 200);
+        this.addCapability(Ability.CAN_BE_SOLD_TO);
     }
 
     @Override
@@ -27,8 +29,10 @@ public class Merchant extends Actor {
     @Override
     public ActionList allowableActions(Actor otherActor, String direction, GameMap map) {
         ActionList actions = super.allowableActions(otherActor, direction, map);
-        for (Buyable buyable : shop) {
-            actions.add(new BuyAction(this, buyable));
+        if (otherActor.hasCapability(Ability.CAN_BUY)) {
+            for (Buyable buyable : shop) {
+                actions.add(new BuyAction(this, buyable));
+            }
         }
         return actions;
     }

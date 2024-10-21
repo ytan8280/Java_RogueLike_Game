@@ -43,10 +43,10 @@ public class Player extends Actor
         this.addCapability(Status.HOSTILE_TO_ENEMY);
         this.addCapability(Ability.ENTER_GROUND);
         this.addCapability(Ability.PICK_UP_WEAPON);
+        this.addCapability(Ability.CAN_BUY);
         this.setIntrinsicWeapon(new BareFist());
         this.addAttribute(BaseActorAttributes.MANA, new BaseActorAttribute(mana));
         this.addAttribute(ExtendedBaseActorAttributes.STRENGTH, new BaseActorAttribute(strength));
-
     }
 
     /**
