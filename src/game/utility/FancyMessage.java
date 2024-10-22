@@ -57,4 +57,14 @@ public class FancyMessage {
             ".JMMmmmd9  .JMMmmmmMMM .JMMmmmmMMM  `bmmmmd\"'  .JMML. .JMM..AMA.   .AMMA..JMML.         dg        .JMML.      `\"bmmd\"'      VF      VF      .JMMmmmmMMM .JMML. .JMM.    P\"Ybmmd\"  .JMMmmmmMMM   .JMML.       .JMML.    .JMMmmmmMMM .JMMmmmmMMM .JML. `'  .JMML..JMMmmmmMMM .JML.    YM     .JMML.    \n" +
             "                                                                                        ,j                                                                                                                                                                                                           \n" +
             "                                                                                       ,'                                                                                                                                                                                                           ";
+    public static String STAGE_FRONT =
+            " .M\"\"\"bgd MMP\"\"MM\"\"YMM   db       .g8\"\"\"bgd `7MM\"\"\"YMM      `7MM\"\"\"YMM `7MM\"\"\"Mq.   .g8\"\"8q. `7MN.   `7MF'MMP\"\"MM\"\"YMM \n" +
+            ",MI    \"Y P'   MM   `7  ;MM:    .dP'     `M   MM    `7        MM    `7   MM   `MM..dP'    `YM. MMN.    M  P'   MM   `7 \n" +
+            "`MMb.          MM      ,V^MM.   dM'       `   MM   d          MM   d     MM   ,M9 dM'      `MM M YMb   M       MM      \n" +
+            "  `YMMNq.      MM     ,M  `MM   MM            MMmmMM          MM\"\"MM     MMmmdM9  MM        MM M  `MN. M       MM      \n" +
+            ".     `MM      MM     AbmmmqMA  MM.    `7MMF' MM   Y  ,       MM   Y     MM  YM.  MM.      ,MP M   `MM.M       MM      \n" +
+            "Mb     dM      MM    A'     VML `Mb.     MM   MM     ,M       MM         MM   `Mb.`Mb.    ,dP' M     YMM       MM      \n" +
+            "P\"Ybmmd\"     .JMML..AMA.   .AMMA. `\"bmmmdPY .JMMmmmmMMM     .JMML.     .JMML. .JMM. `\"bmmd\"' .JML.    YM     .JMML.  ";
+
+
 }
