@@ -6,7 +6,7 @@ package game.utility;
  * Font: Georgia11
  * Created by:
  * @author Adrian Kristanto
- * Modified by: Tan Yan Yi
+ * Modified by: Tan Yan Yi, Gurgobind Singh
  */
 public class FancyMessage {
     public static String TITLE =
