@@ -29,6 +29,11 @@ public class Graveyard extends Ground {
     private final int SPAWN_CHANCE;
 
     /**
+     * The boundary for random number generation (used for calculating chances).
+     */
+    private static final int BOUNDARY = 100;
+
+    /**
      * Constructs a Graveyard object with a specified entity spawner and spawn chance.
      *
      * @param entitySpawner The spawner responsible for creating and placing entities in the graveyard.
@@ -61,7 +66,7 @@ public class Graveyard extends Ground {
      * @param location The location where the entity may be spawned.
      */
     private void spawn(Location location) {
-        if (ENTITY_SPAWNER != null && random.nextInt(100) < SPAWN_CHANCE && !location.containsAnActor()) {
+        if (ENTITY_SPAWNER != null && random.nextInt(BOUNDARY) < SPAWN_CHANCE && !location.containsAnActor()) {
             ENTITY_SPAWNER.spawnEntity(location);
         }
     }

@@ -1,7 +1,8 @@
-package game.actions;
+package game.behaviours;
 
 import edu.monash.fit2099.engine.actions.Action;
 import edu.monash.fit2099.engine.actors.Actor;
+import edu.monash.fit2099.engine.actors.Behaviour;
 import edu.monash.fit2099.engine.positions.GameMap;
 import game.attributes.Ability;
 import game.effects.PoisonEffect;
@@ -14,7 +15,7 @@ import java.util.Random;
  *
  * @author: Gurgobind Singh
  */
-public class StingAction extends Action
+public class StingBehaviour extends Action implements Behaviour
 {
 
     /**
@@ -23,9 +24,9 @@ public class StingAction extends Action
     private final Actor TARGET;
 
     /**
-     * The direction of the target relative to the attacker.
+     * The boundary for random number generation (used for calculating chances).
      */
-    private String direction;
+    private static final int BOUNDARY = 100;
 
     /**
      * The chance to hit with the sting attack (25%).
@@ -59,14 +60,22 @@ public class StingAction extends Action
 
     /**
      * Constructor for the StingAction.
-     * Initializes the sting action with the target actor and the direction of the target.
+     * Initializes the sting action with the target actor.
      *
      * @param target    The actor to be stung by the Man-Fly.
-     * @param direction The direction of the target relative to the attacker.
      */
-    public StingAction(Actor target, String direction) {
+    public StingBehaviour(Actor target) {
         this.TARGET = target;
-        this.direction = direction;
+    }
+
+    /**
+     * Determines if an event occurs based on a given chance.
+     *
+     * @param chance the chance (in percentage) for the event to occur
+     * @return true if the event occurs, false otherwise
+     */
+    private boolean happens(int chance) {
+        return RANDOM.nextInt(BOUNDARY) < chance; // Returns true if the random number is less than the chance.
     }
 
     /**
@@ -81,12 +90,12 @@ public class StingAction extends Action
     public String execute(Actor actor, GameMap map) {
         String result = "";
         // Check if the attack hits
-        if (RANDOM.nextInt(100) < HIT_CHANCE) {
+        if (happens(HIT_CHANCE)) {
             TARGET.hurt(DAMAGE);
             result += actor + " stings " + TARGET;
 
             // Check if poison is applied
-            if (RANDOM.nextInt(100) < POISON_CHANCE)
+            if (happens(POISON_CHANCE))
             {
                 if (!TARGET.hasCapability(Ability.POISON_RESISTANT))
                 {
@@ -105,6 +114,22 @@ public class StingAction extends Action
         }
 
         return result;
+    }
+
+    /**
+     * Returns the Action associated with this behaviour if the target is adjacent to the actor.
+     * If the target is not adjacent, this method returns null.
+     *
+     * @param actor the actor enacting the behaviour
+     * @param map the map where the actor is located
+     * @return this Action if the target is adjacent, or null otherwise
+     */
+    @Override
+    public Action getAction(Actor actor, GameMap map) {
+        if (map.locationOf(actor).getExits().stream().anyMatch(exit -> exit.getDestination() == map.locationOf(TARGET))) {
+            return this;
+        }
+        return null;
     }
 
     /**
