@@ -2,7 +2,6 @@ package game.powers;
 
 import edu.monash.fit2099.engine.actions.Action;
 import edu.monash.fit2099.engine.actors.Actor;
-import edu.monash.fit2099.engine.displays.Display;
 import edu.monash.fit2099.engine.positions.Exit;
 import edu.monash.fit2099.engine.positions.GameMap;
 import edu.monash.fit2099.engine.positions.Location;
@@ -83,7 +82,6 @@ public class Wind implements DivinePower {
     public DivinePower transitionToNextPower()
     {
 
-        Display display = new Display();
         DivinePower nextPower;
         if (RANDOM.nextInt(BOUNDARY) < FROST_CHANCE) {
             nextPower = new Frost();
@@ -91,7 +89,6 @@ public class Wind implements DivinePower {
             nextPower = new Lightning();
         }
 
-        display.println(nextPower.toString());
         return nextPower;
     }
 
