@@ -28,6 +28,11 @@ public class StingAction extends Action
     private String direction;
 
     /**
+     * The boundary for random number generation (used for calculating chances).
+     */
+    private static final int BOUNDARY = 100;
+
+    /**
      * The chance to hit with the sting attack (25%).
      */
     private static final int HIT_CHANCE = 25;
@@ -70,6 +75,16 @@ public class StingAction extends Action
     }
 
     /**
+     * Determines if an event occurs based on a given chance.
+     *
+     * @param chance the chance (in percentage) for the event to occur
+     * @return true if the event occurs, false otherwise
+     */
+    private boolean happens(int chance) {
+        return RANDOM.nextInt(BOUNDARY) < chance; // Returns true if the random number is less than the chance.
+    }
+
+    /**
      * Executes the sting action.
      * Attempts to hit the target with the sting, dealing damage and potentially applying a poison effect.
      *
@@ -81,12 +96,12 @@ public class StingAction extends Action
     public String execute(Actor actor, GameMap map) {
         String result = "";
         // Check if the attack hits
-        if (RANDOM.nextInt(100) < HIT_CHANCE) {
+        if (happens(HIT_CHANCE)) {
             TARGET.hurt(DAMAGE);
             result += actor + " stings " + TARGET;
 
             // Check if poison is applied
-            if (RANDOM.nextInt(100) < POISON_CHANCE)
+            if (happens(POISON_CHANCE))
             {
                 if (!TARGET.hasCapability(Ability.POISON_RESISTANT))
                 {
