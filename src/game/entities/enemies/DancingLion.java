@@ -10,6 +10,7 @@ import game.attributes.Status;
 import game.powers.DivinePowerManager;
 import game.ground.Gate;
 import game.powers.Wind;
+import game.tradeables.RemembranceOfTheDancingLion;
 import game.utility.Destination;
 import game.utility.FancyMessage;
 
@@ -84,6 +85,7 @@ public class DancingLion extends Enemy {
         List<Destination> returnDestinationsBeluratTower = new ArrayList<>();
         returnDestinationsBeluratTower.add(new Destination(beluratTowerMap.at(22, 0), FancyMessage.BELURAT_TOWER_SETTLEMENT));
         map.locationOf(this).setGround(new Gate(returnDestinationsBeluratTower));
-        return super.unconscious(actor, map);
+        map.locationOf(this).addItem(new RemembranceOfTheDancingLion());
+        return this + " drops Remembrance of Dancing Lion.\n" + super.unconscious(actor, map);
     }
 }
