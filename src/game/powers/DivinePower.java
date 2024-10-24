@@ -1,7 +1,6 @@
 package game.powers;
 
 import edu.monash.fit2099.engine.actors.Actor;
-import edu.monash.fit2099.engine.displays.Display;
 import edu.monash.fit2099.engine.positions.GameMap;
 
 /**
@@ -25,13 +24,11 @@ public interface DivinePower {
 
     /**
      * Transitions to the next divine power. The next power may be based on conditions
-     * such as the current game state, actor's status, or random chance.
+     * such as random chance.
      *
-     * @param display the display object used to output text and notify the player of changes
-     * @param actor the actor invoking the transition to the next divine power
-     * @return the next divine power to be used by the actor, which may be the same or different from the current power
+     * @return the next divine power to be used by the game entity, which may be the same or different from the current power
      */
-    DivinePower nextPower(Display display, Actor actor);
+    DivinePower transitionToNextPower();
 
     /**
      * Retrieves the name of the current divine power.
