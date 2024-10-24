@@ -1,7 +1,8 @@
-package game.actions;
+package game.behaviours;
 
 import edu.monash.fit2099.engine.actions.Action;
 import edu.monash.fit2099.engine.actors.Actor;
+import edu.monash.fit2099.engine.actors.Behaviour;
 import edu.monash.fit2099.engine.positions.GameMap;
 import game.attributes.Ability;
 import game.effects.PoisonEffect;
@@ -14,18 +15,13 @@ import java.util.Random;
  *
  * @author: Gurgobind Singh
  */
-public class StingAction extends Action
+public class StingBehaviour extends Action implements Behaviour
 {
 
     /**
      * The target of the sting attack.
      */
     private final Actor TARGET;
-
-    /**
-     * The direction of the target relative to the attacker.
-     */
-    private String direction;
 
     /**
      * The boundary for random number generation (used for calculating chances).
@@ -64,14 +60,12 @@ public class StingAction extends Action
 
     /**
      * Constructor for the StingAction.
-     * Initializes the sting action with the target actor and the direction of the target.
+     * Initializes the sting action with the target actor.
      *
      * @param target    The actor to be stung by the Man-Fly.
-     * @param direction The direction of the target relative to the attacker.
      */
-    public StingAction(Actor target, String direction) {
+    public StingBehaviour(Actor target) {
         this.TARGET = target;
-        this.direction = direction;
     }
 
     /**
@@ -120,6 +114,22 @@ public class StingAction extends Action
         }
 
         return result;
+    }
+
+    /**
+     * Returns the Action associated with this behaviour if the target is adjacent to the actor.
+     * If the target is not adjacent, this method returns null.
+     *
+     * @param actor the actor enacting the behaviour
+     * @param map the map where the actor is located
+     * @return this Action if the target is adjacent, or null otherwise
+     */
+    @Override
+    public Action getAction(Actor actor, GameMap map) {
+        if (map.locationOf(actor).getExits().stream().anyMatch(exit -> exit.getDestination() == map.locationOf(TARGET))) {
+            return this;
+        }
+        return null;
     }
 
     /**
