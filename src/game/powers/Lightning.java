@@ -1,7 +1,6 @@
 package game.powers;
 
 import edu.monash.fit2099.engine.actors.Actor;
-import edu.monash.fit2099.engine.displays.Display;
 import edu.monash.fit2099.engine.positions.GameMap;
 import game.actions.ExplodeAction;
 import game.attributes.Status;
@@ -89,8 +88,8 @@ public class Lightning implements DivinePower {
      * @return the next divine power, which could be Frost, Wind, or remain as Lightning
      */
     @Override
-    public DivinePower transitionToNextPower() {
-        Display display = new Display();
+    public DivinePower transitionToNextPower()
+    {
 
         int chance = RANDOM.nextInt(BOUNDARY);
         DivinePower nextPower;
@@ -104,7 +103,6 @@ public class Lightning implements DivinePower {
             nextPower = this; // remains Lightning
         }
 
-        display.println(nextPower.toString());
         return nextPower;
     }
 
