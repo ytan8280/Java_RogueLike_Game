@@ -63,11 +63,6 @@ public class BiteBehaviour extends Action implements Behaviour
         }else {
             result += actor + " misses " + TARGET;
         }
-
-        if (!TARGET.isConscious()) {
-            result += "\n" + TARGET.unconscious(actor, map);
-        }
-
         return result;
     }
 
