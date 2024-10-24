@@ -71,10 +71,8 @@ public class Frost implements DivinePower {
     @Override
     public DivinePower transitionToNextPower()
     {
-        Display display = new Display();
         DivinePower nextPower = new Wind();
 
-        display.println(nextPower.toString());
         return nextPower;
     }
 
