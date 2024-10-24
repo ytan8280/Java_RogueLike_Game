@@ -86,12 +86,12 @@ public class Lightning implements DivinePower {
      * There is a 40% chance to switch to Frost, a 40% chance to switch to Wind,
      * and a 20% chance to remain as Lightning.
      *
-     * @param display the display used to notify the player of the power change
-     * @param actor the actor transitioning to the next power
      * @return the next divine power, which could be Frost, Wind, or remain as Lightning
      */
     @Override
-    public DivinePower nextPower(Display display, Actor actor) {
+    public DivinePower transitionToNextPower() {
+        Display display = new Display();
+
         int chance = RANDOM.nextInt(BOUNDARY);
         DivinePower nextPower;
 
