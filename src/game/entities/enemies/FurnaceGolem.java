@@ -8,6 +8,7 @@ import game.behaviours.FollowBehaviour;
 import game.behaviours.StompBehaviour;
 import game.behaviours.WanderBehaviour;
 import game.attributes.Status;
+import game.tradeables.RemembranceOfFurnaceGolem;
 
 /**
  * Class representing the Furnace Golem, a powerful enemy entity that can wander around the map,
@@ -50,5 +51,12 @@ public class FurnaceGolem extends Enemy {
         }
 
         return actions;
+    }
+
+    @Override
+    public String unconscious(Actor actor, GameMap map) {
+
+        map.locationOf(this).addItem(new RemembranceOfFurnaceGolem());
+        return this + " drops Remembrance of Furnace Golem.\n" + super.unconscious(actor, map);
     }
 }
