@@ -41,7 +41,7 @@ public class Puddle extends Ground implements Consumable {
      * Constructor for the Puddle class.
      *
      * Initializes the puddle to be represented by the '~' character on the map.
-     * Adds the {@link Ability#FIRE_RESISTANT} capability, making the puddle immune to fire effects.
+     * Adds the Ability FIRE_RESISTANT and Status BODY_OF_WATER capability, making the puddle immune to fire effects.
      */
     public Puddle() {
         super('~', "Puddle");

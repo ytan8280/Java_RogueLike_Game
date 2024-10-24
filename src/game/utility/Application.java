@@ -9,6 +9,7 @@ import game.consumables.FlaskOfHealing;
 import game.consumables.FlaskOfRejuvenation;
 import game.consumables.ShadowtreeFragment;
 import game.entities.Player;
+import game.entities.SuspiciousTrader;
 import game.entities.enemies.DancingLion;
 import game.entities.enemies.FurnaceGolem;
 import game.ground.Gate;
@@ -201,7 +202,7 @@ public class Application {
         gravesiteMap.at(8, 5).addItem(new FlaskOfRejuvenation());
         gravesiteMap.at(8, 4).addItem(new ShadowtreeFragment());
         gravesiteMap.at(27, 4).addItem(new ShadowtreeFragment());
-        gravesiteMap.at(6, 4).addItem(new ShadowtreeFragment());
+        gravesiteMap.at(4, 4).addItem(new ShadowtreeFragment());
         gravesiteMap.at(40, 9).addItem(new ShadowtreeFragment());
         gravesiteMap.at(40, 0).addItem(new ShadowtreeFragment());
     }
@@ -216,6 +217,7 @@ public class Application {
     private static void addActors(GameMap gravesiteMap, GameMap towerMap ,GameMap stagefrontMap)
     {
         gravesiteMap.at(42, 4).addActor(new FurnaceGolem());
+        gravesiteMap.at(6, 4).addActor(new SuspiciousTrader());
         stagefrontMap.at(10, 1).addActor(new DancingLion(towerMap));
     }
 
