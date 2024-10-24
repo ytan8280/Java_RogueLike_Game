@@ -104,11 +104,6 @@ public class StompBehaviour extends Action implements Behaviour {
             result += "\n" + actor + "'s stomp attack causes a shockwave!";
             igniteGround(actor, map);
         }
-
-        if (!TARGET.isConscious()) {
-            result += "\n" + TARGET.unconscious(actor, map);
-        }
-
         return result;
     }
 
