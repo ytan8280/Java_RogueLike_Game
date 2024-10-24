@@ -90,6 +90,7 @@ public class BiteBehaviour extends Action implements Behaviour {
         if (happens(POWER_CHANGE_CHANCE)) {
             DivinePower newPower = divinePowerManager.getCurrentDivinePower().transitionToNextPower();
             divinePowerManager.setCurrentDivinePower(newPower);  // Update the current divine power
+            result += newPower.toString() + "\n";
         }
 
         // Apply the current divine power's special attack
