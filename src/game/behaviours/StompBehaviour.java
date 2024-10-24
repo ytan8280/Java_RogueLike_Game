@@ -35,29 +35,34 @@ public class StompBehaviour extends Action implements Behaviour {
     private final Random RANDOM = new Random();
 
     /**
+     * The boundary for random number generation (used for calculating chances).
+     */
+    private static final int BOUNDARY = 100;
+
+    /**
      * The percentage chance of successfully stomping the target.
      */
-    private final int STOMP_RATE = 5;
+    private static final int STOMP_RATE = 5;
 
     /**
      * The amount of damage dealt by a successful stomp.
      */
-    private final int STOMP_DAMAGE = 100;
+    private static final int STOMP_DAMAGE = 100;
 
     /**
      * The percentage chance of an explosion occurring after a stomp.
      */
-    private final int EXPLOSION_RATE = 10;
+    private static final int EXPLOSION_RATE = 10;
 
     /**
      * The duration for which the ground will burn.
      */
-    private final int BURN_DURATION = 5;
+    private static final int BURN_DURATION = 5;
 
     /**
      * The amount of damage the fire deals per turn.
      */
-    private final int FIRE_DAMAGE = 5;
+    private static final int FIRE_DAMAGE = 5;
 
     /**
      * The explosion action triggered if the explosion chance occurs.
@@ -77,6 +82,16 @@ public class StompBehaviour extends Action implements Behaviour {
     }
 
     /**
+     * Determines if an event occurs based on a given chance.
+     *
+     * @param chance the chance (in percentage) for the event to occur
+     * @return true if the event occurs, false otherwise
+     */
+    private boolean happens(int chance) {
+        return RANDOM.nextInt(BOUNDARY) < chance; // Returns true if the random number is less than the chance.
+    }
+
+    /**
      * Executes the stomp action. If the stomp succeeds, it deals damage to the target.
      * Additionally, there is a chance that an explosion occurs, dealing collateral damage to nearby actors
      * and turning the ground into fire.
@@ -89,17 +104,15 @@ public class StompBehaviour extends Action implements Behaviour {
     @Override
     public String execute(Actor actor, GameMap map) {
         String result = "";
-        boolean stompOccurred = RANDOM.nextInt(100) < STOMP_RATE;
-        boolean explosionOccurred = RANDOM.nextInt(100) < EXPLOSION_RATE;
 
-        if (stompOccurred) {
+        if (happens(STOMP_RATE)) {
             TARGET.hurt(STOMP_DAMAGE);
             result += actor + " successfully stomps " + TARGET;
         } else {
             result += actor + " misses " + TARGET + ".";
         }
 
-        if (explosionOccurred) {
+        if (happens(EXPLOSION_RATE)) {
             EXPLOSION.execute(actor, map);
             result += "\n" + actor + "'s stomp attack causes a shockwave!";
             igniteGround(actor, map);
