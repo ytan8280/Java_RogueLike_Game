@@ -10,6 +10,7 @@ import edu.monash.fit2099.engine.positions.Ground;
 import edu.monash.fit2099.engine.positions.Location;
 import game.actions.ConsumeAction;
 import game.attributes.Ability;
+import game.attributes.Status;
 import game.consumables.Consumable;
 import game.entities.enemies.Scarab;
 
@@ -45,6 +46,7 @@ public class Puddle extends Ground implements Consumable {
     public Puddle() {
         super('~', "Puddle");
         this.addCapability(Ability.FIRE_RESISTANT);
+        this.addCapability(Status.BODY_OF_WATER);
     }
 
     /**

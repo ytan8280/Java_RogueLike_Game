@@ -6,7 +6,7 @@ package game.utility;
  * Font: Georgia11
  * Created by:
  * @author Adrian Kristanto
- * Modified by: Tan Yan Yi
+ * Modified by: Tan Yan Yi, Gurgobind Singh
  */
 public class FancyMessage {
     public static String TITLE =
@@ -57,4 +57,12 @@ public class FancyMessage {
             ".JMMmmmd9  .JMMmmmmMMM .JMMmmmmMMM  `bmmmmd\"'  .JMML. .JMM..AMA.   .AMMA..JMML.         dg        .JMML.      `\"bmmd\"'      VF      VF      .JMMmmmmMMM .JMML. .JMM.    P\"Ybmmd\"  .JMMmmmmMMM   .JMML.       .JMML.    .JMMmmmmMMM .JMMmmmmMMM .JML. `'  .JMML..JMMmmmmMMM .JML.    YM     .JMML.    \n" +
             "                                                                                        ,j                                                                                                                                                                                                           \n" +
             "                                                                                       ,'                                                                                                                                                                                                           ";
+    public static String STAGEFRONT =
+            "O Horn-deck' d beast, from higher sphere deliver 'd.\n" +
+                    "Take root inside: the tower's sculpted keepers.\n" +
+                    "And perch' d within, we beg of thee; rise.\n" +
+                    "Dance and cavort, cleanse all that thou wilt.\n" +
+                    "Cruelty, woe, and those who plague the tower.\n" +
+                    "Cleanse away the strumpet's vile progeny.";
+
 }
