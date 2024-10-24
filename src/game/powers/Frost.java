@@ -66,13 +66,14 @@ public class Frost implements DivinePower {
     /**
      * Transitions to the next divine power, which is Wind in this case.
      *
-     * @param display the display used to notify the player of the power change
-     * @param actor the actor transitioning to the next power
      * @return the next divine power, which is Wind
      */
     @Override
-    public DivinePower nextPower(Display display, Actor actor) {
+    public DivinePower transitionToNextPower()
+    {
+        Display display = new Display();
         DivinePower nextPower = new Wind();
+
         display.println(nextPower.toString());
         return nextPower;
     }
