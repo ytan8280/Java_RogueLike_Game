@@ -3,7 +3,6 @@ package game.behaviours;
 import edu.monash.fit2099.engine.actions.Action;
 import edu.monash.fit2099.engine.actors.Actor;
 import edu.monash.fit2099.engine.actors.Behaviour;
-import edu.monash.fit2099.engine.displays.Display;
 import edu.monash.fit2099.engine.positions.GameMap;
 import game.powers.DivinePower;
 import game.powers.DivinePowerManager;
@@ -86,11 +85,10 @@ public class BiteBehaviour extends Action implements Behaviour {
     @Override
     public String execute(Actor actor, GameMap map) {
         String result = "";
-        Display display = new Display();
 
         // Chance to change the current divine power
         if (happens(POWER_CHANGE_CHANCE)) {
-            DivinePower newPower = divinePowerManager.getCurrentDivinePower().nextPower(display, actor);
+            DivinePower newPower = divinePowerManager.getCurrentDivinePower().transitionToNextPower();
             divinePowerManager.setCurrentDivinePower(newPower);  // Update the current divine power
         }
 
@@ -104,11 +102,6 @@ public class BiteBehaviour extends Action implements Behaviour {
             result += actor + " chomps " + TARGET + " for " + BITE_DAMAGE + " damage ";
         } else {
             result += actor + " misses " + TARGET;
-        }
-
-        // If the target is unconscious, handle the result
-        if (!TARGET.isConscious()) {
-            result += "\n" + TARGET.unconscious(actor, map);
         }
 
         return result;
