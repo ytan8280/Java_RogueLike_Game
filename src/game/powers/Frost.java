@@ -13,6 +13,7 @@ import game.attributes.Status;
  * The Frost class represents a divine power associated with freezing and ice-related effects.
  * This power can cause the target to drop all their items if they are near water, simulating the effect of frost
  * freezing their belongings and making them drop to the ground.
+ * It can transition to Wind.
  *
  * @author: Gurgobind Singh
  */
