@@ -2,7 +2,6 @@ package game.items;
 
 import edu.monash.fit2099.engine.actors.Actor;
 import edu.monash.fit2099.engine.positions.GameMap;
-import game.attributes.Ability;
 import game.effects.Regeneration;
 import game.weapons.FurnaceEngine;
 
