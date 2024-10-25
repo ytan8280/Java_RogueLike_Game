@@ -1,4 +1,4 @@
-package game.entities;
+package game.entities.player;
 
 /**
  * Inner class representing the saved state of the actor.

@@ -1,10 +1,12 @@
-package game.entities;
+package game.entities.player;
 
 import edu.monash.fit2099.engine.actors.Actor;
 import edu.monash.fit2099.engine.actors.attributes.ActorAttributeOperations;
 import edu.monash.fit2099.engine.actors.attributes.BaseActorAttributes;
 import edu.monash.fit2099.engine.positions.GameMap;
 import game.attributes.ExtendedBaseActorAttributes;
+import game.entities.Stateful;
+import game.entities.player.PlayerState;
 
 import java.util.LinkedList;
 
