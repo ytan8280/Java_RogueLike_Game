@@ -3,7 +3,6 @@ package game.entities;
 import edu.monash.fit2099.engine.actions.Action;
 import edu.monash.fit2099.engine.actions.ActionList;
 import edu.monash.fit2099.engine.actors.Actor;
-import edu.monash.fit2099.engine.actors.attributes.ActorAttributeOperations;
 import edu.monash.fit2099.engine.actors.attributes.BaseActorAttribute;
 import edu.monash.fit2099.engine.actors.attributes.BaseActorAttributes;
 import edu.monash.fit2099.engine.displays.Display;
@@ -15,8 +14,6 @@ import game.attributes.Status;
 import game.utility.FancyMessage;
 import game.weapons.BareFist;
 
-import java.util.LinkedList;
-
 /**
  * Class representing the Player.
  * The Player class extends the Actor class and represents the main character controlled by the player.
@@ -27,7 +24,7 @@ import java.util.LinkedList;
  * Modified by: Gurgobind Singh, Tan Yan Yi, Bryan Ong
  *
  */
-public class Player extends Actor implements Stateful
+public class Player extends Actor
 {
     /**
      * Constructor.
@@ -49,22 +46,9 @@ public class Player extends Actor implements Stateful
         this.setIntrinsicWeapon(new BareFist());
         this.addAttribute(BaseActorAttributes.MANA, new BaseActorAttribute(mana));
         this.addAttribute(ExtendedBaseActorAttributes.STRENGTH, new BaseActorAttribute(strength));
+        this.addCapability(ActorType.PLAYER);
 
     }
-
-    private final LinkedList<PlayerState> SAVED_STATES = new LinkedList<>();
-
-
-    /**
-     * Returns the player's current health.
-     *
-     * @return the player's health
-     */
-    public int getHealth()
-    {
-        return this.getAttribute(BaseActorAttributes.HEALTH);
-    }
-
 
     /**
      * Returns the player's current mana.
@@ -165,36 +149,5 @@ public class Player extends Actor implements Stateful
         return menu.showMenu(this, display);
 
     }
-
-    @Override
-    public String saveState(Actor target, GameMap map) {
-        int health = this.getHealth();
-        int mana = this.getMana();
-        int strength = this.getStrength();
-        SAVED_STATES.push(new PlayerState(health, mana, strength));
-
-//        System.out.println(this + " current saved states:");
-//        for (PlayerState state : SAVED_STATES) {
-//            System.out.println(" - Health: " + state.getHealth() +
-//                    ", Mana: " + state.getMana() +
-//                    ", Strength: " + state.getStrength());
-//        }
-
-        return "Remember thou must die!";
-    }
-
-    @Override
-    public String restoreState(Actor target, GameMap map) {
-        if (!SAVED_STATES.isEmpty()) {
-            PlayerState state = SAVED_STATES.pop();
-            this.modifyAttribute(BaseActorAttributes.HEALTH, ActorAttributeOperations.UPDATE, state.getHEALTH());
-            this.modifyAttribute(BaseActorAttributes.MANA, ActorAttributeOperations.UPDATE, state.getMANA());
-            this.modifyAttribute(ExtendedBaseActorAttributes.STRENGTH, ActorAttributeOperations.UPDATE, state.getSTRENGTH());
-
-            return "Remember thou art mortal!";
-        }
-        return "";
-    }
-
 
 }
