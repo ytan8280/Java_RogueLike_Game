@@ -4,6 +4,7 @@ import edu.monash.fit2099.engine.actions.Action;
 import edu.monash.fit2099.engine.actors.Actor;
 import edu.monash.fit2099.engine.positions.GameMap;
 import edu.monash.fit2099.engine.weapons.Weapon;
+import game.attributes.Ability;
 
 /**
  * Class representing an action to attack
@@ -54,11 +55,14 @@ public class AttackAction extends Action {
 
     @Override
     public String execute(Actor actor, GameMap map) {
+        String result = "";
         if (weapon == null) {
             weapon = actor.getIntrinsicWeapon();
         }
 
-        String result = weapon.attack(actor, target, map);
+        if (!target.hasCapability(Ability.IMMORTAL)) {
+            result += weapon.attack(actor, target, map);
+        }
         if (!target.isConscious()) {
             result += "\n" + target.unconscious(actor, map);
         }
