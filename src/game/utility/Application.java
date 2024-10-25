@@ -11,6 +11,10 @@ import game.consumables.ShadowtreeFragment;
 import game.entities.Merchant;
 import game.entities.Player;
 import game.entities.enemies.FurnaceGolem;
+import game.equipment.IronBoots;
+import game.equipment.IronChestplate;
+import game.equipment.IronHelmet;
+import game.equipment.IronLeggings;
 import game.ground.Gate;
 import game.ground.Graveyard;
 import game.ground.Dirt;
@@ -192,6 +196,10 @@ public class Application {
         gravesiteMap.at(42, 4).addActor(new FurnaceGolem());
         Merchant merchant = new Merchant();
         merchant.addToShop(new FlaskOfHealing());
+        merchant.addToShop(new IronHelmet());
+        merchant.addToShop(new IronChestplate());
+        merchant.addToShop(new IronLeggings());
+        merchant.addToShop(new IronBoots());
         gravesiteMap.at(1, 6).addActor(merchant);
     }
 
