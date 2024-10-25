@@ -57,7 +57,7 @@ public abstract class Actor extends GameEntity implements Printable {
     protected float damageMultiplier;
     private final Wallet wallet;
     private IntrinsicWeapon intrinsicWeapon;
-    private EquipmentManager equipment;
+    private final EquipmentManager equipment = new EquipmentManager();
 
     /**
      * The constructor of the Actor class.
