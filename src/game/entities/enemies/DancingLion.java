@@ -75,7 +75,7 @@ public class DancingLion extends Enemy {
 
     /**
      * This method is called when the Dancing Lion becomes unconscious.
-     * It places a Gate at the lion's location that leads to the Belurat Tower.
+     * It places a Gate at the lion's location that leads to the Belurat Tower and also its remembrance.
      *
      * @param actor the actor responsible for rendering the lion unconscious
      * @param map the map where the lion is located
