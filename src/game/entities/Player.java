@@ -26,6 +26,8 @@ import game.weapons.BareFist;
  */
 public class Player extends Actor
 {
+    private static final float DEFENCE_DAMAGE_REDUCTION_PERCENTAGE = 0.02f;
+
     /**
      * Constructor.
      * Initializes the player's attributes like name, display character, hit points, mana, and strength.
@@ -47,6 +49,7 @@ public class Player extends Actor
         this.setIntrinsicWeapon(new BareFist());
         this.addAttribute(BaseActorAttributes.MANA, new BaseActorAttribute(mana));
         this.addAttribute(ExtendedBaseActorAttributes.STRENGTH, new BaseActorAttribute(strength));
+        this.addAttribute(ExtendedBaseActorAttributes.DEFENCE, new BaseActorAttribute(0));
     }
 
     /**
@@ -67,6 +70,16 @@ public class Player extends Actor
     public int getStrength()
     {
         return this.getAttribute(ExtendedBaseActorAttributes.STRENGTH);
+    }
+
+    /**
+     * Returns the player's current defence.
+     *
+     * @return the player's defence
+     */
+    public int getDefence()
+    {
+        return this.getAttribute(ExtendedBaseActorAttributes.DEFENCE);
     }
 
     /**
@@ -118,6 +131,12 @@ public class Player extends Actor
         return FancyMessage.YOU_DIED + super.unconscious(map);
     }
 
+    @Override
+    public void hurt(int damage) {
+        int newDamage = Math.max(0, damage - Math.round(DEFENCE_DAMAGE_REDUCTION_PERCENTAGE * getDefence()));
+        super.hurt(newDamage);
+    }
+
     /**
      * Defines the player's actions for the current turn.
      * This method is called each turn to determine what the player will do. It displays the player's name, current hit points, mana, and strength.
@@ -135,6 +154,7 @@ public class Player extends Actor
         display.println(getNameAndHitPoints());
         display.println("Mana: (" + getMana() + "/" + getMaxMana() + ")");
         display.println("Strength: " + getStrength());
+        display.println("Defence: " + getDefence());
         display.println("Balance: " + getBalance());
 
         if (!isConscious()) {
