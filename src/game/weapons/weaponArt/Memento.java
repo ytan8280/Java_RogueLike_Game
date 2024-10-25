@@ -3,6 +3,8 @@ package game.weapons.weaponArt;
 import edu.monash.fit2099.engine.actors.Actor;
 import edu.monash.fit2099.engine.actors.attributes.BaseActorAttributes;
 import edu.monash.fit2099.engine.positions.GameMap;
+import game.entities.ActorType;
+import game.entities.PlayerSnapshot;
 import game.entities.Stateful;
 
 import java.util.Random;
@@ -14,6 +16,7 @@ public class Memento implements WeaponArt {
 
     private static final int HEALTH_DAMAGE = 5;
     private final Random RANDOM = new Random();
+    private final PlayerSnapshot playerSnapshot = new PlayerSnapshot();
 
     @Override
     public String execute(Actor attacker, Actor target, GameMap map) {
@@ -22,15 +25,23 @@ public class Memento implements WeaponArt {
             return attacker + " is too weak to use Memento.";
         }
 
+        String res = "";
+
         attacker.hurt(HEALTH_DAMAGE);
 
-        Stateful state = (Stateful) attacker;
+        Stateful snapshot = null;
+
+        if (attacker.hasCapability(ActorType.PLAYER)) {
+            snapshot = playerSnapshot;
+        }
 
         if (RANDOM.nextBoolean()) {
             // Save the current state (snapshot)
-            return state.saveState(target, map);
+            res += snapshot.saveState(attacker, target, map);
+        } else {
+            // Restore the last saved state
+            res += snapshot.restoreState(attacker, target, map);
         }
-        // Restore the last saved state
-        return state.restoreState(target, map);
+        return res;
     }
 }
