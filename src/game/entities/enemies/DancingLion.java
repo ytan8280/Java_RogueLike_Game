@@ -10,7 +10,7 @@ import game.attributes.Status;
 import game.powers.DivinePowerManager;
 import game.ground.Gate;
 import game.powers.Wind;
-import game.tradeables.RemembranceOfTheDancingLion;
+import game.items.RemembranceOfTheDancingLion;
 import game.utility.Destination;
 import game.utility.FancyMessage;
 

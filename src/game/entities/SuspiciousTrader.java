@@ -9,12 +9,13 @@ import edu.monash.fit2099.engine.items.Item;
 import edu.monash.fit2099.engine.positions.GameMap;
 import game.actions.TradeAction;
 import game.attributes.Ability;
-import game.tradeables.TradeableItem;
+import game.items.Tradeable;
 
 public class SuspiciousTrader extends Actor {
 
     public SuspiciousTrader(){
         super("Suspicious Trader", 'ඞ', 100);
+        this.addCapability(Ability.IMMORTAL);
     }
 
     @Override
@@ -22,7 +23,7 @@ public class SuspiciousTrader extends Actor {
         ActionList actions = new ActionList();
         for (Item item : otherActor.getItemInventory()) {
             if (item.hasCapability(Ability.CAN_TRADE)) {
-                actions.add(new TradeAction(this, (TradeableItem) item));
+                actions.add(new TradeAction(this, (Tradeable) item));
             }
         }
         return actions;

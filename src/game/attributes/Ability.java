@@ -13,5 +13,6 @@ public enum Ability
     FIRE_RESISTANT,   // Indicates the actor / ground cannot be burned
     PICK_UP_WEAPON, // Indicates the actor can pick up weapon
     POISON_RESISTANT, // Indicates the actor cannot be poisoned
-    CAN_TRADE
+    CAN_TRADE,
+    IMMORTAL
 }

@@ -8,7 +8,7 @@ import game.behaviours.FollowBehaviour;
 import game.behaviours.StompBehaviour;
 import game.behaviours.WanderBehaviour;
 import game.attributes.Status;
-import game.tradeables.RemembranceOfFurnaceGolem;
+import game.items.RemembranceOfFurnaceGolem;
 
 /**
  * Class representing the Furnace Golem, a powerful enemy entity that can wander around the map,
