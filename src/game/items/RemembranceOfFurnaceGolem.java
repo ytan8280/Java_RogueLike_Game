@@ -9,6 +9,7 @@ public class RemembranceOfFurnaceGolem extends TradeableItem {
 
     public RemembranceOfFurnaceGolem() {
         super("Remembrance of the Furnace Golem", '*', true);
+        TradeableItemRegistry.register(this);
     }
 
     @Override

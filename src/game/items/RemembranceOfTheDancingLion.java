@@ -14,6 +14,7 @@ public class RemembranceOfTheDancingLion extends TradeableItem {
 
     public RemembranceOfTheDancingLion() {
         super("Remembrance of the Dancing Lion", '*', true);
+        TradeableItemRegistry.register(this);
     }
 
     @Override
