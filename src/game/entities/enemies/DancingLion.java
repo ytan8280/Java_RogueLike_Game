@@ -45,7 +45,7 @@ public class DancingLion extends Enemy {
      * @param beluratTowerMap the map where Belurat Tower is located, used when the lion is unconscious.
      */
     public DancingLion(GameMap beluratTowerMap) {
-        super("Divine Beast Dancing Lion", 'S', 10);
+        super("Divine Beast Dancing Lion", 'S', 10000);
         this.addBehaviour(999, new WanderBehaviour());
         this.beluratTowerMap = beluratTowerMap;
         this.divinePowerManager = new DivinePowerManager(new Wind());
