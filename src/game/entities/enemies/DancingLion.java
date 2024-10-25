@@ -3,6 +3,7 @@ package game.entities.enemies;
 import edu.monash.fit2099.engine.actions.ActionList;
 import edu.monash.fit2099.engine.actors.Actor;
 import edu.monash.fit2099.engine.positions.GameMap;
+import edu.monash.fit2099.engine.positions.Location;
 import game.behaviours.BiteBehaviour;
 import game.behaviours.FollowBehaviour;
 import game.behaviours.WanderBehaviour;
@@ -44,7 +45,7 @@ public class DancingLion extends Enemy {
      * @param beluratTowerMap the map where Belurat Tower is located, used when the lion is unconscious.
      */
     public DancingLion(GameMap beluratTowerMap) {
-        super("Divine Beast Dancing Lion", 'S', 10000);
+        super("Divine Beast Dancing Lion", 'S', 10);
         this.addBehaviour(999, new WanderBehaviour());
         this.beluratTowerMap = beluratTowerMap;
         this.divinePowerManager = new DivinePowerManager(new Wind());
@@ -84,8 +85,12 @@ public class DancingLion extends Enemy {
     public String unconscious(Actor actor, GameMap map) {
         List<Destination> returnDestinationsBeluratTower = new ArrayList<>();
         returnDestinationsBeluratTower.add(new Destination(beluratTowerMap.at(22, 0), FancyMessage.BELURAT_TOWER_SETTLEMENT));
-        map.locationOf(this).setGround(new Gate(returnDestinationsBeluratTower));
-        map.locationOf(this).addItem(new RemembranceOfTheDancingLion());
+        Location actorLocation = map.locationOf(this);
+        if (actorLocation != null)
+        {
+            actorLocation.setGround(new Gate(returnDestinationsBeluratTower));
+            actorLocation.addItem(new RemembranceOfTheDancingLion());
+        }
         return this + " drops Remembrance of Dancing Lion.\n" + super.unconscious(actor, map);
     }
 }
