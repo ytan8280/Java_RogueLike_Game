@@ -3,7 +3,7 @@ package game.weapons.weaponArt;
 import edu.monash.fit2099.engine.actors.Actor;
 import edu.monash.fit2099.engine.actors.attributes.BaseActorAttributes;
 import edu.monash.fit2099.engine.positions.GameMap;
-import game.entities.ActorType;
+import game.attributes.Status;
 import game.entities.PlayerSnapshot;
 import game.entities.Stateful;
 
@@ -31,7 +31,7 @@ public class Memento implements WeaponArt {
 
         Stateful snapshot = null;
 
-        if (attacker.hasCapability(ActorType.PLAYER)) {
+        if (attacker.hasCapability(Status.MAIN_PLAYER)) {
             snapshot = playerSnapshot;
         }
 
