@@ -14,8 +14,6 @@ import game.attributes.ExtendedBaseActorAttributes;
 import game.attributes.Status;
 import game.utility.FancyMessage;
 import game.weapons.BareFist;
-import game.weapons.weaponArt.PlayerState;
-import game.weapons.weaponArt.Stateful;
 
 import java.util.LinkedList;
 
