@@ -19,7 +19,7 @@ import game.items.RemembranceOfFurnaceGolem;
  * Extends the abstract Enemy class.
  *
  * Created by Adrian Kristanto
- * Modified by Gurgobind Singh
+ * Modified by Gurgobind Singh, Tan Yan Yi
  */
 public class FurnaceGolem extends Enemy {
     /**
@@ -54,8 +54,15 @@ public class FurnaceGolem extends Enemy {
         return actions;
     }
 
-
-
+    /**
+     * Handles the behavior of the Furnace Golem upon becoming unconscious.
+     * When the Golem is defeated, it drops an item called "Remembrance of Furnace Golem" at its location on the map,
+     * allowing players to potentially acquire it as a reward.
+     *
+     * @param actor the actor causing the Furnace Golem to become unconscious
+     * @param map the GameMap on which the Golem is currently located
+     * @return a String describing the Golem's actions upon becoming unconscious, including the dropped item
+     */
     @Override
     public String unconscious(Actor actor, GameMap map)
     {
