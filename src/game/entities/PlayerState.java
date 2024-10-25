@@ -1,4 +1,4 @@
-package game.weapons.weaponArt;
+package game.entities;
 
 /**
  * Inner class representing the saved state of the actor.

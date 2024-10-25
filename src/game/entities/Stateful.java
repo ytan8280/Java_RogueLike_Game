@@ -1,4 +1,4 @@
-package game.weapons.weaponArt;
+package game.entities;
 
 import edu.monash.fit2099.engine.actors.Actor;
 import edu.monash.fit2099.engine.positions.GameMap;
