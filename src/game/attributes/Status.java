@@ -9,5 +9,6 @@ package game.attributes;
 public enum Status
 {
     HOSTILE_TO_ENEMY,
-    BODY_OF_WATER
+    BODY_OF_WATER,
+    MAIN_PLAYER
 }
