@@ -46,7 +46,6 @@ public class Player extends Actor
         this.setIntrinsicWeapon(new BareFist());
         this.addAttribute(BaseActorAttributes.MANA, new BaseActorAttribute(mana));
         this.addAttribute(ExtendedBaseActorAttributes.STRENGTH, new BaseActorAttribute(strength));
-        this.addCapability(Status.MAIN_PLAYER);
 
     }
 
