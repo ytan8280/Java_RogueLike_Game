@@ -42,6 +42,11 @@ public class Lightning implements DivinePower {
     private static final int DAMAGE = 50;
 
     /**
+     * The damage multiplier dealt of the lightning strike when target is on body of water.
+     */
+    private static final int DAMAGE_MULTIPLIER = 2;
+
+    /**
      * Applies the Lightning special attack, which deals high damage to the target.
      * If the target is near a body of water, the damage is doubled.
      *
@@ -57,7 +62,7 @@ public class Lightning implements DivinePower {
 
         // If the target is on water, double the damage
         if (map.locationOf(target).getGround().hasCapability(Status.BODY_OF_WATER)) {
-            newDamage = DAMAGE * 2;
+            newDamage = DAMAGE * DAMAGE_MULTIPLIER;
             result += "The storm answers with a vengeful strike. Lightning surges forth, electrifying the ground itself.";
         } else {
             result += "The storm calms, but the tempest's fury remains latent, waiting to strike.";
