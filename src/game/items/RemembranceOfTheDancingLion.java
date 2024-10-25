@@ -1,4 +1,4 @@
-package game.tradeables;
+package game.items;
 
 import edu.monash.fit2099.engine.actors.Actor;
 import edu.monash.fit2099.engine.actors.attributes.ActorAttributeOperations;
@@ -9,7 +9,7 @@ import game.powers.DivinePowerManager;
 import game.powers.Wind;
 import game.weapons.DivineBeastHead;
 
-public class RemembranceOfTheDancingLion extends Remembrance {
+public class RemembranceOfTheDancingLion extends TradeableItem {
     private final int MAX_HIT_POINTS_INCREASES = 50;
     private final int MAX_MANA_INCREASES = 100;
 

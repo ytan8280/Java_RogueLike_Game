@@ -3,13 +3,13 @@ package game.actions;
 import edu.monash.fit2099.engine.actions.Action;
 import edu.monash.fit2099.engine.actors.Actor;
 import edu.monash.fit2099.engine.positions.GameMap;
-import game.tradeables.TradeableItem;
+import game.items.Tradeable;
 
 public class TradeAction extends Action {
     private final Actor trader;
-    private final TradeableItem tradeableItem;
+    private final Tradeable tradeableItem;
 
-    public TradeAction(Actor trader, TradeableItem tradeableItem) {
+    public TradeAction(Actor trader, Tradeable tradeableItem) {
         this.trader = trader;
         this.tradeableItem = tradeableItem;
     }
