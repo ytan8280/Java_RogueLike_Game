@@ -2,7 +2,6 @@ package game.items;
 
 import edu.monash.fit2099.engine.actors.Actor;
 import edu.monash.fit2099.engine.positions.GameMap;
-import game.attributes.Ability;
 import game.effects.Regeneration;
 import game.weapons.FurnaceEngine;
 
@@ -10,6 +9,7 @@ public class RemembranceOfFurnaceGolem extends TradeableItem {
 
     public RemembranceOfFurnaceGolem() {
         super("Remembrance of the Furnace Golem", '*', true);
+        TradeableItemRegistry.register(this);
     }
 
     @Override

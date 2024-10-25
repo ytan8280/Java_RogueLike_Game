@@ -4,7 +4,6 @@ import edu.monash.fit2099.engine.actors.Actor;
 import edu.monash.fit2099.engine.actors.attributes.ActorAttributeOperations;
 import edu.monash.fit2099.engine.actors.attributes.BaseActorAttributes;
 import edu.monash.fit2099.engine.positions.GameMap;
-import game.attributes.Ability;
 import game.powers.DivinePowerManager;
 import game.powers.Wind;
 import game.weapons.DivineBeastHead;
@@ -15,6 +14,7 @@ public class RemembranceOfTheDancingLion extends TradeableItem {
 
     public RemembranceOfTheDancingLion() {
         super("Remembrance of the Dancing Lion", '*', true);
+        TradeableItemRegistry.register(this);
     }
 
     @Override
