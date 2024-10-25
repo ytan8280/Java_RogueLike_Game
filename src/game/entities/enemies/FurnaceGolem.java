@@ -3,6 +3,7 @@ package game.entities.enemies;
 import edu.monash.fit2099.engine.actions.ActionList;
 import edu.monash.fit2099.engine.actors.Actor;
 import edu.monash.fit2099.engine.positions.GameMap;
+import edu.monash.fit2099.engine.positions.Location;
 import game.attributes.Ability;
 import game.behaviours.FollowBehaviour;
 import game.behaviours.StompBehaviour;
@@ -53,10 +54,17 @@ public class FurnaceGolem extends Enemy {
         return actions;
     }
 
-    @Override
-    public String unconscious(Actor actor, GameMap map) {
 
-        map.locationOf(this).addItem(new RemembranceOfFurnaceGolem());
+
+    @Override
+    public String unconscious(Actor actor, GameMap map)
+    {
+        Location actorLocation = map.locationOf(this);
+        if (actorLocation != null)
+        {
+            actorLocation.addItem(new RemembranceOfFurnaceGolem());
+        }
+
         return this + " drops Remembrance of Furnace Golem.\n" + super.unconscious(actor, map);
     }
 }
