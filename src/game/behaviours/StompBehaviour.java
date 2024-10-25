@@ -5,14 +5,13 @@ import edu.monash.fit2099.engine.actors.Actor;
 import edu.monash.fit2099.engine.actors.Behaviour;
 import edu.monash.fit2099.engine.positions.Exit;
 import edu.monash.fit2099.engine.positions.GameMap;
-
-import java.util.Random;
-
 import edu.monash.fit2099.engine.positions.Ground;
 import edu.monash.fit2099.engine.positions.Location;
 import game.actions.ExplodeAction;
 import game.attributes.Ability;
 import game.items.Fire;
+
+import java.util.Random;
 
 /**
  * StompBehaviour represents a stomping attack behaviour that can be performed by an Actor.
@@ -144,7 +143,6 @@ public class StompBehaviour extends Action implements Behaviour {
             }
         }
     }
-
 
     /**
      * Returns the Action associated with this behaviour if the target is adjacent to the actor.
