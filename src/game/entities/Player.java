@@ -133,7 +133,7 @@ public class Player extends Actor
 
     @Override
     public void hurt(int damage) {
-        int newDamage = Math.max(0, damage - Math.round(DEFENCE_DAMAGE_REDUCTION_PERCENTAGE * getDefence()));
+        int newDamage = Math.max(0, damage - Math.round(damage * DEFENCE_DAMAGE_REDUCTION_PERCENTAGE * getDefence()));
         super.hurt(newDamage);
     }
 
