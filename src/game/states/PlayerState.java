@@ -1,4 +1,4 @@
-package game.entities.player;
+package game.states;
 
 /**
  * PlayerState represents the saved state of an actor (player) in the game.

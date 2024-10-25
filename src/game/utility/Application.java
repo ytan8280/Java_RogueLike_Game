@@ -8,7 +8,7 @@ import edu.monash.fit2099.engine.positions.World;
 import game.consumables.FlaskOfHealing;
 import game.consumables.FlaskOfRejuvenation;
 import game.consumables.ShadowtreeFragment;
-import game.entities.player.Player;
+import game.entities.Player;
 import game.entities.SuspiciousTrader;
 import game.entities.enemies.DancingLion;
 import game.entities.enemies.FurnaceGolem;

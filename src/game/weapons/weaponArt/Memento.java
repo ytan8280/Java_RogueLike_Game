@@ -3,8 +3,8 @@ package game.weapons.weaponArt;
 import edu.monash.fit2099.engine.actors.Actor;
 import edu.monash.fit2099.engine.actors.attributes.BaseActorAttributes;
 import edu.monash.fit2099.engine.positions.GameMap;
-import game.entities.player.PlayerSnapshot;
-import game.entities.Stateful;
+import game.states.PlayerSnapshot;
+import game.states.Stateful;
 import java.util.Random;
 
 /**
