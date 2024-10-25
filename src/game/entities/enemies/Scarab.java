@@ -3,6 +3,7 @@ package game.entities.enemies;
 import edu.monash.fit2099.engine.actions.ActionList;
 import edu.monash.fit2099.engine.actors.Actor;
 import edu.monash.fit2099.engine.positions.GameMap;
+import edu.monash.fit2099.engine.positions.Location;
 import game.actions.ConsumeAction;
 import game.actions.ExplodeAction;
 import game.behaviours.WanderBehaviour;
@@ -74,9 +75,15 @@ public class Scarab extends Enemy implements Consumable {
     @Override
     public String unconscious(Actor actor, GameMap map) {
         String result = new ExplodeAction(EXPLOSION_DAMAGE).execute(this, map);
-        map.locationOf(this).addItem(new CrimsonTear());
-        return super.unconscious(actor, map) + ". " + this + " exploded and dealt "
-                + EXPLOSION_DAMAGE + " damage to all surrounding actors. "
+
+        Location actorLocation = map.locationOf(this);
+        if (actorLocation != null)
+        {
+            actorLocation.addItem(new CrimsonTear());
+        }
+
+        return super.unconscious(actor, map) + ". \n" + this + " exploded and dealt "
+                + EXPLOSION_DAMAGE + " damage to all surrounding actors. \n"
                 + this + " dropped a Crimson Tear. " + result;
     }
 }
