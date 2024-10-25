@@ -1,4 +1,4 @@
-package game.entities;
+package game.entities.player;
 
 import edu.monash.fit2099.engine.actions.Action;
 import edu.monash.fit2099.engine.actions.ActionList;

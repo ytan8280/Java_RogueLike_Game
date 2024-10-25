@@ -4,7 +4,7 @@ import edu.monash.fit2099.engine.actors.Actor;
 import edu.monash.fit2099.engine.actors.attributes.BaseActorAttributes;
 import edu.monash.fit2099.engine.positions.GameMap;
 import game.attributes.Status;
-import game.entities.PlayerSnapshot;
+import game.entities.player.PlayerSnapshot;
 import game.entities.Stateful;
 
 import java.util.Random;
@@ -33,6 +33,10 @@ public class Memento implements WeaponArt {
 
         if (attacker.hasCapability(Status.MAIN_PLAYER)) {
             snapshot = playerSnapshot;
+        }
+
+        if (snapshot != null) {
+            return "";
         }
 
         if (RANDOM.nextBoolean()) {
