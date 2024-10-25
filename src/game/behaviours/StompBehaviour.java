@@ -55,6 +55,11 @@ public class StompBehaviour extends Action implements Behaviour {
     private static final int EXPLOSION_RATE = 10;
 
     /**
+     * The amount of damage dealt by a successful explosion.
+     */
+    private static final int EXPLOSION_DAMAGE = 50;
+
+    /**
      * The duration for which the ground will burn.
      */
     private static final int BURN_DURATION = 5;
@@ -68,7 +73,7 @@ public class StompBehaviour extends Action implements Behaviour {
      * The explosion action triggered if the explosion chance occurs.
      * This handles collateral damage and potential environmental effects.
      */
-    private final ExplodeAction EXPLOSION = new ExplodeAction(50);
+    private final ExplodeAction EXPLOSION = new ExplodeAction(EXPLOSION_DAMAGE);
 
     /**
      * Constructor.
@@ -117,6 +122,7 @@ public class StompBehaviour extends Action implements Behaviour {
             result += "\n" + actor + "'s stomp attack causes a shockwave!";
             igniteGround(actor, map);
         }
+
         return result;
     }
 
