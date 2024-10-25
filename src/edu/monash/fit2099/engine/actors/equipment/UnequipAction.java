@@ -19,6 +19,6 @@ public class UnequipAction extends Action {
 
     @Override
     public String menuDescription(Actor actor) {
-        return actor + " equips " + equippable;
+        return actor + " unequips " + equippable;
     }
 }
