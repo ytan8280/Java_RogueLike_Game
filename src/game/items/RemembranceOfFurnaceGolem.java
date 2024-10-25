@@ -10,7 +10,6 @@ public class RemembranceOfFurnaceGolem extends TradeableItem {
 
     public RemembranceOfFurnaceGolem() {
         super("Remembrance of the Furnace Golem", '*', true);
-        this.addCapability(Ability.CAN_TRADE);
     }
 
     @Override
