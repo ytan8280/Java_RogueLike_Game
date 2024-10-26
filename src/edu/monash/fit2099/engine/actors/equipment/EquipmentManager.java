@@ -3,6 +3,7 @@ package edu.monash.fit2099.engine.actors.equipment;
 import edu.monash.fit2099.engine.actors.Actor;
 import edu.monash.fit2099.engine.positions.GameMap;
 
+import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 
@@ -11,7 +12,7 @@ public class EquipmentManager {
     private Equippable chestplate;
     private Equippable leggings;
     private Equippable boots;
-    private List<Equippable> accessories;
+    private final List<Equippable> accessories = new ArrayList<>();
 
     public void tickEquipped(Actor actor, GameMap map) {
         if (helmet != null) {
@@ -26,10 +27,8 @@ public class EquipmentManager {
         if (boots != null) {
             boots.tickEquipped(actor, map);
         }
-        if (accessories != null) {
-            for (Equippable accessory : accessories) {
-                accessory.tickEquipped(actor, map);
-            }
+        for (Equippable accessory : accessories) {
+            accessory.tickEquipped(actor, map);
         }
     }
 
