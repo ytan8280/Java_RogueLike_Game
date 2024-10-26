@@ -11,10 +11,7 @@ import game.consumables.ShadowtreeFragment;
 import game.entities.Merchant;
 import game.entities.Player;
 import game.entities.enemies.FurnaceGolem;
-import game.equipment.IronBoots;
-import game.equipment.IronChestplate;
-import game.equipment.IronHelmet;
-import game.equipment.IronLeggings;
+import game.equipment.*;
 import game.ground.Gate;
 import game.ground.Graveyard;
 import game.ground.Dirt;
@@ -200,6 +197,9 @@ public class Application {
         merchant.addToShop(new IronChestplate());
         merchant.addToShop(new IronLeggings());
         merchant.addToShop(new IronBoots());
+        merchant.addToShop(new BandOfRegeneration());
+        merchant.addToShop(new FireAmulet());
+        merchant.addToShop(new RingOfValor());
         gravesiteMap.at(1, 6).addActor(merchant);
     }
 
