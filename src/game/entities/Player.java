@@ -5,6 +5,7 @@ import edu.monash.fit2099.engine.actions.ActionList;
 import edu.monash.fit2099.engine.actors.Actor;
 import edu.monash.fit2099.engine.actors.attributes.BaseActorAttribute;
 import edu.monash.fit2099.engine.actors.attributes.BaseActorAttributes;
+import edu.monash.fit2099.engine.actors.equipment.Equippable;
 import edu.monash.fit2099.engine.displays.Display;
 import edu.monash.fit2099.engine.positions.GameMap;
 import edu.monash.fit2099.engine.displays.Menu;
@@ -13,6 +14,9 @@ import game.attributes.ExtendedBaseActorAttributes;
 import game.attributes.Status;
 import game.utility.FancyMessage;
 import game.weapons.BareFist;
+
+import java.util.Arrays;
+import java.util.List;
 
 /**
  * Class representing the Player.
@@ -137,6 +141,50 @@ public class Player extends Actor
         super.hurt(newDamage);
     }
 
+    public void displayEquipment(Display display) {
+        display.println("Equipment:");
+
+        display.print("Helmet: ");
+        Equippable helmet = getEquipment().getHelmet();
+        if (helmet == null) {
+            display.println("NONE");
+        } else {
+            display.println(helmet.toString());
+        }
+
+        display.print("Chestplate: ");
+        Equippable chestplate = getEquipment().getChestplate();
+        if (chestplate == null) {
+            display.println("NONE");
+        } else {
+            display.println(chestplate.toString());
+        }
+
+        display.print("Leggings: ");
+        Equippable leggings = getEquipment().getLeggings();
+        if (leggings == null) {
+            display.println("NONE");
+        } else {
+            display.println(leggings.toString());
+        }
+
+        display.print("Boots: ");
+        Equippable boots = getEquipment().getBoots();
+        if (boots == null) {
+            display.println("NONE");
+        } else {
+            display.println(boots.toString());
+        }
+
+        display.print("Accessories: ");
+        List<Equippable> accessories = getEquipment().getAccessories();
+        if (accessories.isEmpty()) {
+            display.println("NONE");
+        } else {
+            display.println(Arrays.toString(accessories.toArray()));
+        }
+    }
+
     /**
      * Defines the player's actions for the current turn.
      * This method is called each turn to determine what the player will do. It displays the player's name, current hit points, mana, and strength.
@@ -156,6 +204,7 @@ public class Player extends Actor
         display.println("Strength: " + getStrength());
         display.println("Defence: " + getDefence());
         display.println("Balance: " + getBalance());
+        displayEquipment(display);
 
         if (!isConscious()) {
             display.println(FancyMessage.YOU_DIED);
