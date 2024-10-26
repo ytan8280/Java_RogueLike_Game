@@ -9,6 +9,7 @@ import edu.monash.fit2099.engine.positions.Ground;
 import edu.monash.fit2099.engine.positions.Location;
 import game.actions.ExplodeAction;
 import game.attributes.Ability;
+import game.attributes.Status;
 import game.items.Fire;
 
 import java.util.Random;
@@ -120,6 +121,11 @@ public class StompBehaviour extends Action implements Behaviour {
             EXPLOSION.execute(actor, map);
             result += "\n" + actor + "'s stomp attack causes a shockwave!";
             igniteGround(actor, map);
+        }
+
+        if (!TARGET.isConscious() && !actor.hasCapability(Status.HOSTILE_TO_ENEMY))
+        {
+            result+= "\n" + TARGET.unconscious(actor, map);
         }
 
         return result;

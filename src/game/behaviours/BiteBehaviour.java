@@ -4,6 +4,7 @@ import edu.monash.fit2099.engine.actions.Action;
 import edu.monash.fit2099.engine.actors.Actor;
 import edu.monash.fit2099.engine.actors.Behaviour;
 import edu.monash.fit2099.engine.positions.GameMap;
+import game.attributes.Status;
 import game.powers.DivinePower;
 import game.powers.DivinePowerManager;
 
@@ -104,6 +105,12 @@ public class BiteBehaviour extends Action implements Behaviour {
         } else {
             result += actor + " misses " + TARGET;
         }
+
+        if (!TARGET.isConscious() && !actor.hasCapability(Status.HOSTILE_TO_ENEMY))
+        {
+            result+= "\n" + TARGET.unconscious(actor, map);
+        }
+
 
         return result;
     }

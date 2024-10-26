@@ -49,6 +49,10 @@ public class ExplodeAction extends Action{
                 Actor adjacentActor = adjacentLocation.getActor();
                 if (adjacentActor != null && adjacentActor.isConscious()) {
                     adjacentActor.hurt(COLLATERAL_DAMAGE);
+                    if (!adjacentActor.isConscious())
+                    {
+                        adjacentActor.unconscious(actor, map);
+                    }
                 } else {
                     result += "";
                 }
