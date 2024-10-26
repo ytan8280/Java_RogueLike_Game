@@ -196,8 +196,8 @@ public class Application {
      * @param gravesiteMap The map to which items will be added.
      */
     private static void addItems(GameMap gravesiteMap) {
-        gravesiteMap.at(5, 8).addItem(new GreatKnife(new Lifesteal()));
-        gravesiteMap.at(7, 8).addItem(new ShortSword(new Memento()));
+        gravesiteMap.at(5, 8).addItem(new GreatKnife(new Memento()));
+        gravesiteMap.at(7, 8).addItem(new ShortSword(new Lifesteal()));
         gravesiteMap.at(5, 9).addItem(new GreatKnife(new Quickstep()));
         gravesiteMap.at(6, 5).addItem(new FlaskOfHealing());
         gravesiteMap.at(8, 5).addItem(new FlaskOfRejuvenation());

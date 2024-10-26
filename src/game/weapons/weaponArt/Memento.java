@@ -29,6 +29,10 @@ public class Memento implements WeaponArt {
      */
     private final PlayerSnapshot playerSnapshot = new PlayerSnapshot();
 
+    /**
+     * An instance of Random for generating random numbers.
+     */
+    private final Random RANDOM = new Random();
 
     /**
      * Executes the Memento weapon art on the attacking actor, allowing them to save or restore their state.
@@ -49,14 +53,13 @@ public class Memento implements WeaponArt {
         if (attacker.getAttribute(BaseActorAttributes.HEALTH) <= HEALTH_DAMAGE) {
             return attacker + " is too weak to use Memento.";
         }
-        Random rand = new Random();
 
         attacker.hurt(HEALTH_DAMAGE);
 
         Stateful snapshot = playerSnapshot;
 
         String res = "";
-        if (rand.nextBoolean()) {
+        if (RANDOM.nextBoolean()) {
             // Save the current state (snapshot)
             res += snapshot.saveState(attacker, target, map);
             return res;
