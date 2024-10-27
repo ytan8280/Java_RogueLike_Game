@@ -23,6 +23,8 @@ import java.util.TreeMap;
  */
 public abstract class Enemy extends Actor
 {
+    private final int coinsDropped;
+
     /**
      * A map holding the behaviours for the enemy.
      * The key is an integer priority, where lower numbers have higher priority.
@@ -36,8 +38,9 @@ public abstract class Enemy extends Actor
      * @param displayChar the character to represent the enemy on the map
      * @param hitPoints the starting hit points of the enemy
      */
-    public Enemy(String name, char displayChar, int hitPoints) {
+    public Enemy(String name, char displayChar, int hitPoints, int coinsDropped) {
         super(name, displayChar, hitPoints);
+        this.coinsDropped = coinsDropped;
     }
 
     /**
@@ -78,6 +81,13 @@ public abstract class Enemy extends Actor
             actions.add(new AttackAction(this, direction));
         }
         return actions;
+    }
+
+    @Override
+    public String unconscious(Actor actor, GameMap map) {
+        String result = super.unconscious(actor, map);
+        actor.addBalance(coinsDropped);
+        return result + ". " + this + " dropped " + coinsDropped + " coins";
     }
 
     /**

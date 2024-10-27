@@ -27,7 +27,7 @@ public class Scarab extends Enemy implements Consumable {
      * Sets its default behavior to wander around the map.
      */
     public Scarab() {
-        super("Scarab", 'b', 25);
+        super("Scarab", 'b', 25, 15);
         this.behaviours.put(999, new WanderBehaviour());
     }
 

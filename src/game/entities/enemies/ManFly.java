@@ -29,7 +29,7 @@ public class ManFly extends Enemy
      * The Man-Fly has default wandering behavior and poison resistance.
      */
     public ManFly() {
-        super("Man-Fly", '%', 50);
+        super("Man-Fly", '%', 50, 5);
         this.addBehaviour(999, new WanderBehaviour());
         this.addCapability(Ability.POISON_RESISTANT);
     }

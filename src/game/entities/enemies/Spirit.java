@@ -29,7 +29,7 @@ public class Spirit extends Enemy
      * The Spirit wanders the map and can attack enemies with an intrinsic weapon.
      */
     public Spirit() {
-        super("Spirit", '&', 100);
+        super("Spirit", '&', 100, 10);
         this.addBehaviour(999, new WanderBehaviour());
         this.setIntrinsicWeapon(new BareFist());
     }
