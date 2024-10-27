@@ -9,7 +9,7 @@ import edu.monash.fit2099.engine.items.DropAction;
 import edu.monash.fit2099.engine.items.Item;
 import edu.monash.fit2099.engine.positions.GameMap;
 
-public class Accessory extends Item implements Equippable {
+public abstract class Accessory extends Item implements Equippable {
     /***
      * Constructor.
      *  @param name the name of this Item
