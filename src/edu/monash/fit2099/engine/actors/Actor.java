@@ -57,6 +57,9 @@ public abstract class Actor extends GameEntity implements Printable {
     protected float damageMultiplier;
     private final Wallet wallet;
     private IntrinsicWeapon intrinsicWeapon;
+    /**
+     * The actor's equipment
+     */
     private final EquipmentManager equipment = new EquipmentManager();
 
     /**
@@ -399,6 +402,9 @@ public abstract class Actor extends GameEntity implements Printable {
         return intrinsicWeapon;
     }
 
+    /**
+     * @return the equipment of the actor
+     */
     public EquipmentManager getEquipment() {
         return equipment;
     }

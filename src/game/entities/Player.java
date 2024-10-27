@@ -135,12 +135,24 @@ public class Player extends Actor
         return FancyMessage.YOU_DIED + super.unconscious(map);
     }
 
+    /**
+     * Reduces the player's hit points based on incoming damage, taking into account the player's defence.
+     * The damage is reduced by a percentage determined by the player's defence attribute.
+     *
+     * @param damage the amount of damage to be inflicted on the player
+     */
     @Override
     public void hurt(int damage) {
         int newDamage = Math.max(0, damage - Math.round(damage * DEFENCE_DAMAGE_REDUCTION_PERCENTAGE * getDefence()));
         super.hurt(newDamage);
     }
 
+    /**
+     * Displays the player's equipment on the given display.
+     * It checks each equipment slot and prints the item or "NONE" if empty.
+     *
+     * @param display the display used to show equipment information
+     */
     public void displayEquipment(Display display) {
         display.println("Equipment:");
 
@@ -187,7 +199,7 @@ public class Player extends Actor
 
     /**
      * Defines the player's actions for the current turn.
-     * This method is called each turn to determine what the player will do. It displays the player's name, current hit points, mana, and strength.
+     * This method is called each turn to determine what the player will do. It displays the player's name, current hit points, mana, strength, defence, balance, and equipment.
      * If there is a next action queued from the previous turn, it will execute that. Otherwise, the player is shown a menu to choose an action.
      *
      * @param actions    the list of possible actions the player can take during this turn.

@@ -23,7 +23,7 @@ public class Scarab extends Enemy implements Consumable {
 
     /**
      * Constructor for the Scarab.
-     * Initializes the Scarab with a name, display character, and hit points.
+     * Initializes the Scarab with a name, display character, hit points, and coins dropped.
      * Sets its default behavior to wander around the map.
      */
     public Scarab() {

@@ -25,7 +25,7 @@ public class Spirit extends Enemy
 
     /**
      * Constructor.
-     * Initializes a Spirit with a name, display character, and hit points.
+     * Initializes a Spirit with a name, display character, hit points, and coins dropped.
      * The Spirit wanders the map and can attack enemies with an intrinsic weapon.
      */
     public Spirit() {

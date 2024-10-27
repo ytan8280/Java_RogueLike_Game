@@ -70,11 +70,25 @@ public class FlaskOfHealing extends ConsumableItem implements Buyable, Sellable
         }
     }
 
+    /**
+     * Returns the buy price of the Flask of Healing.
+     *
+     * @return the price at which the flask can be bought
+     */
     @Override
     public int getBuyPrice() {
         return 10;
     }
 
+    /**
+     * Executes the buy action for the Flask of Healing.
+     * Transfers the flask from the seller to the buyer and deducts the price from the buyer's balance.
+     *
+     * @param buyer  the actor buying the flask
+     * @param seller the actor selling the flask
+     * @param map    the game map where the transaction takes place
+     * @return a message indicating the transaction result
+     */
     @Override
     public String buy(Actor buyer, Trader seller, GameMap map) {
         seller.removeFromShop(this);
@@ -83,11 +97,25 @@ public class FlaskOfHealing extends ConsumableItem implements Buyable, Sellable
         return buyer + " bought " + this + " from " + seller;
     }
 
+    /**
+     * Returns the sell price of the Flask of Healing.
+     *
+     * @return the price at which the flask can be sold
+     */
     @Override
     public int getSellPrice() {
         return 7;
     }
 
+    /**
+     * Executes the sell action for the Flask of Healing.
+     * Transfers the flask from the seller to the buyer and adds the price to the seller's balance.
+     *
+     * @param buyer  the actor buying the flask
+     * @param seller the actor selling the flask
+     * @param map    the game map where the transaction takes place
+     * @return a message indicating the transaction result
+     */
     @Override
     public String sell(Actor buyer, Actor seller, GameMap map) {
         seller.removeItemFromInventory(this);
@@ -96,6 +124,13 @@ public class FlaskOfHealing extends ConsumableItem implements Buyable, Sellable
         return seller + " sold " + this + " to " + buyer;
     }
 
+    /**
+     * Determines the allowable actions for this consumable item, including selling.
+     *
+     * @param otherActor the actor whose actions are being evaluated
+     * @param location   the location where the actions are evaluated
+     * @return an ActionList containing the allowable actions for the actor
+     */
     @Override
     public ActionList allowableActions(Actor otherActor, Location location) {
         ActionList actions = super.allowableActions(otherActor, location);

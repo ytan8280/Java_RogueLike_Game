@@ -70,11 +70,25 @@ public class ShadowtreeFragment extends ConsumableItem implements Sellable
         return "Shadowtree Fragment consumed by " + actor + ". " + actor + " feels stronger. ";
     }
 
+    /**
+     * Returns the sell price of the Shadowtree Fragment.
+     *
+     * @return the price at which the fragment can be sold
+     */
     @Override
     public int getSellPrice() {
         return 15;
     }
 
+    /**
+     * Executes the sell action for the Shadowtree Fragment.
+     * Transfers the fragment from the seller to the buyer and adds the price to the seller's balance.
+     *
+     * @param buyer  the actor buying the fragment
+     * @param seller the actor selling the fragment
+     * @param map    the game map where the transaction takes place
+     * @return a message indicating the transaction result
+     */
     @Override
     public String sell(Actor buyer, Actor seller, GameMap map) {
         seller.removeItemFromInventory(this);
@@ -83,6 +97,13 @@ public class ShadowtreeFragment extends ConsumableItem implements Sellable
         return seller + " sold " + this + " to " + buyer;
     }
 
+    /**
+     * Determines the allowable actions for this consumable item, including selling.
+     *
+     * @param otherActor the actor whose actions are being evaluated
+     * @param location   the location where the actions are evaluated
+     * @return an ActionList containing the allowable actions for the actor
+     */
     @Override
     public ActionList allowableActions(Actor otherActor, Location location) {
         ActionList actions = super.allowableActions(otherActor, location);
