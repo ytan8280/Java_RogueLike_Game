@@ -4,7 +4,7 @@ import edu.monash.fit2099.engine.actors.Actor;
 import edu.monash.fit2099.engine.actors.attributes.BaseActorAttributes;
 import edu.monash.fit2099.engine.positions.GameMap;
 import game.states.Stateful;
-import java.util.Random;
+import game.utility.RandomChance;
 
 /**
  * The Memento class implements the weapon art that enables the wielder to save or restore their state.
@@ -29,9 +29,9 @@ public class Memento implements WeaponArt {
     private Stateful snapshot;
 
     /**
-     * An instance of Random for generating random numbers.
+     * The chance of triggering the snapshot.
      */
-    private final Random RANDOM = new Random();
+    private static final int SNAPSHOT_CHANCE = 50;
 
     public Memento(Stateful snapshot) {
         this.snapshot = snapshot;
@@ -60,7 +60,7 @@ public class Memento implements WeaponArt {
         attacker.hurt(HEALTH_DAMAGE);
 
         String res = "";
-        if (RANDOM.nextBoolean()) {
+        if (RandomChance.isEventHappening(SNAPSHOT_CHANCE)) {
             // Save the current state (snapshot)
             res += snapshot.saveState(attacker, target, map);
             return res;
