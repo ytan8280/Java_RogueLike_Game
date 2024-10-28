@@ -25,6 +25,7 @@ public class Merchant extends Actor implements Trader {
      */
     public Merchant() {
         super("Merchant", 'M', 200);
+        this.addCapability(Ability.IMMORTAL);
         this.addCapability(Ability.CAN_BE_SOLD_TO);
     }
 

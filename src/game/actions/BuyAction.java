@@ -33,7 +33,7 @@ public class BuyAction extends Action {
      */
     @Override
     public String execute(Actor buyer, GameMap map) {
-        return buyable.buy(buyer, seller, map);
+        return buyer + " bought " + this + " from " + seller + buyable.buy(buyer, seller, map);
     }
 
     /**

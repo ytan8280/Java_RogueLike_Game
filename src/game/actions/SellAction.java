@@ -32,7 +32,7 @@ public class SellAction extends Action {
      */
     @Override
     public String execute(Actor seller, GameMap map) {
-        return sellable.sell(buyer, seller, map);
+        return seller + " sold " + this + " to " + buyer + sellable.sell(buyer, seller, map);
     }
 
     /**
