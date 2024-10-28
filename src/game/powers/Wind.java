@@ -5,6 +5,7 @@ import edu.monash.fit2099.engine.actors.Actor;
 import edu.monash.fit2099.engine.positions.Exit;
 import edu.monash.fit2099.engine.positions.GameMap;
 import edu.monash.fit2099.engine.positions.Location;
+import game.utility.RandomChance;
 
 import java.util.ArrayList;
 import java.util.Random;
@@ -21,11 +22,6 @@ public class Wind implements DivinePower {
      * Random number generator used for determining next power and selecting movement options.
      */
     private final Random RANDOM = new Random();
-
-    /**
-     * A constant representing the boundary for random number generation (used for probability-based decisions).
-     */
-    private static final int BOUNDARY = 100;
 
     /**
      * The chance (in percentage) for the next power transition to be Frost.
@@ -81,9 +77,8 @@ public class Wind implements DivinePower {
     @Override
     public DivinePower transitionToNextPower()
     {
-
         DivinePower nextPower;
-        if (RANDOM.nextInt(BOUNDARY) < FROST_CHANCE) {
+        if (RandomChance.isEventHappening(FROST_CHANCE)) {
             nextPower = new Frost();
         } else {
             nextPower = new Lightning();

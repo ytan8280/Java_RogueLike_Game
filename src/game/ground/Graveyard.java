@@ -4,8 +4,7 @@ import edu.monash.fit2099.engine.actors.Actor;
 import edu.monash.fit2099.engine.positions.Ground;
 import edu.monash.fit2099.engine.positions.Location;
 import game.spawner.EntitySpawner;
-
-import java.util.Random;
+import game.utility.RandomChance;
 
 /**
  * A ground type representing a graveyard, where entities may spawn over time.
@@ -19,19 +18,11 @@ import java.util.Random;
  */
 public class Graveyard extends Ground {
 
-    /** A random number generator used to determine if an entity should spawn */
-    private static final Random random = new Random();
-
     /** The spawner responsible for creating entities at the graveyard */
     private final EntitySpawner<Actor> ENTITY_SPAWNER;
 
     /** The chance of spawning an entity, represented as a percentage (0-100) */
     private final int SPAWN_CHANCE;
-
-    /**
-     * The boundary for random number generation (used for calculating chances).
-     */
-    private static final int BOUNDARY = 100;
 
     /**
      * Constructs a Graveyard object with a specified entity spawner and spawn chance.
@@ -66,7 +57,7 @@ public class Graveyard extends Ground {
      * @param location The location where the entity may be spawned.
      */
     private void spawn(Location location) {
-        if (ENTITY_SPAWNER != null && random.nextInt(BOUNDARY) < SPAWN_CHANCE && !location.containsAnActor()) {
+        if (ENTITY_SPAWNER != null && RandomChance.isEventHappening(SPAWN_CHANCE) && !location.containsAnActor()) {
             ENTITY_SPAWNER.spawnEntity(location);
         }
     }

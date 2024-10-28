@@ -11,8 +11,7 @@ import game.actions.ExplodeAction;
 import game.attributes.Ability;
 import game.attributes.Status;
 import game.items.Fire;
-
-import java.util.Random;
+import game.utility.RandomChance;
 
 /**
  * StompBehaviour represents a stomping attack behaviour that can be performed by an Actor.
@@ -28,16 +27,6 @@ public class StompBehaviour extends Action implements Behaviour {
      * The target Actor to be stomped.
      */
     private final Actor TARGET;
-
-    /**
-     * Random number generator used to determine the success of the stomp and explosion.
-     */
-    private final Random RANDOM = new Random();
-
-    /**
-     * The boundary for random number generation (used for calculating chances).
-     */
-    private static final int BOUNDARY = 100;
 
     /**
      * The percentage chance of successfully stomping the target.
@@ -87,16 +76,6 @@ public class StompBehaviour extends Action implements Behaviour {
     }
 
     /**
-     * Determines if an event occurs based on a given chance.
-     *
-     * @param chance the chance (in percentage) for the event to occur
-     * @return true if the event occurs, false otherwise
-     */
-    private boolean happens(int chance) {
-        return RANDOM.nextInt(BOUNDARY) < chance; // Returns true if the random number is less than the chance.
-    }
-
-    /**
      * Executes the stomp action. If the stomp succeeds, it deals damage to the target.
      * Additionally, there is a chance that an explosion occurs, dealing collateral damage to nearby actors
      * and turning the ground into fire.
@@ -110,14 +89,14 @@ public class StompBehaviour extends Action implements Behaviour {
     public String execute(Actor actor, GameMap map) {
         String result = "";
 
-        if (happens(STOMP_RATE)) {
+        if (RandomChance.isEventHappening(STOMP_RATE)) {
             TARGET.hurt(STOMP_DAMAGE);
             result += actor + " successfully stomps " + TARGET;
         } else {
             result += actor + " misses " + TARGET + ".";
         }
 
-        if (happens(EXPLOSION_RATE)) {
+        if (RandomChance.isEventHappening(EXPLOSION_RATE)) {
             EXPLOSION.execute(actor, map);
             result += "\n" + actor + "'s stomp attack causes a shockwave!";
             igniteGround(actor, map);

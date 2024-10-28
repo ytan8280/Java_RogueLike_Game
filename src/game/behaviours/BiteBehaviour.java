@@ -7,8 +7,7 @@ import edu.monash.fit2099.engine.positions.GameMap;
 import game.attributes.Status;
 import game.powers.DivinePower;
 import game.powers.DivinePowerManager;
-
-import java.util.Random;
+import game.utility.RandomChance;
 
 /**
  * The BiteBehaviour class controls the behaviour of an actor performing a bite attack on a target.
@@ -45,16 +44,6 @@ public class BiteBehaviour extends Action implements Behaviour {
     private static final int POWER_CHANGE_CHANCE = 25;
 
     /**
-     * The boundary for random number generation (used for calculating chances).
-     */
-    private static final int BOUNDARY = 100;
-
-    /**
-     * Random number generator used to determine chance-based outcomes.
-     */
-    private final Random RANDOM = new Random();
-
-    /**
      * Constructor for BiteBehaviour. Initializes the target and divine power manager for the actor using this behaviour.
      *
      * @param target the actor to be targeted by the bite attack
@@ -63,16 +52,6 @@ public class BiteBehaviour extends Action implements Behaviour {
     public BiteBehaviour(Actor target, DivinePowerManager divinePowerManager) {
         this.TARGET = target;
         this.divinePowerManager = divinePowerManager;
-    }
-
-    /**
-     * Determines if an event occurs based on a given chance.
-     *
-     * @param chance the chance (in percentage) for the event to occur
-     * @return true if the event occurs, false otherwise
-     */
-    private boolean happens(int chance) {
-        return RANDOM.nextInt(BOUNDARY) < chance; // Returns true if the random number is less than the chance.
     }
 
     /**
@@ -88,7 +67,7 @@ public class BiteBehaviour extends Action implements Behaviour {
         String result = "";
 
         // Chance to change the current divine power
-        if (happens(POWER_CHANGE_CHANCE)) {
+        if (RandomChance.isEventHappening(POWER_CHANGE_CHANCE)) {
             DivinePower newPower = divinePowerManager.getCurrentDivinePower().transitionToNextPower();
             divinePowerManager.setCurrentDivinePower(newPower);  // Update the current divine power
             result += newPower.toString() + "\n";
@@ -99,7 +78,7 @@ public class BiteBehaviour extends Action implements Behaviour {
         result += specialAttackResult + "\n";
 
         // Chance to bite the target
-        if (happens(BITE_CHANCE)) {
+        if (RandomChance.isEventHappening(BITE_CHANCE)) {
             TARGET.hurt(BITE_DAMAGE);
             result += actor + " chomps " + TARGET + " for " + BITE_DAMAGE + " damage ";
         } else {

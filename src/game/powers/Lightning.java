@@ -4,8 +4,8 @@ import edu.monash.fit2099.engine.actors.Actor;
 import edu.monash.fit2099.engine.positions.GameMap;
 import game.actions.ExplodeAction;
 import game.attributes.Status;
+import game.utility.RandomChance;
 
-import java.util.Random;
 
 /**
  * The Lightning class represents a divine power associated with lightning strikes.
@@ -15,16 +15,6 @@ import java.util.Random;
  * @author: Gurgobind Singh
  */
 public class Lightning implements DivinePower {
-
-    /**
-     * Random number generator used for determining next power and handling random events.
-     */
-    private final Random RANDOM = new Random();
-
-    /**
-     * The boundary for generating random numbers (used for probability-based decisions).
-     */
-    private static final int BOUNDARY = 100;
 
     /**
      * The chance (in percentage) for the next power to be Frost.
@@ -96,13 +86,12 @@ public class Lightning implements DivinePower {
     public DivinePower transitionToNextPower()
     {
 
-        int chance = RANDOM.nextInt(BOUNDARY);
         DivinePower nextPower;
 
         // Determine the next power based on random chance
-        if (chance < FROST_CHANCE) {
+        if (RandomChance.isEventHappening(FROST_CHANCE)) {
             nextPower = new Frost();
-        } else if (chance < WIND_CHANCE) {
+        } else if (RandomChance.isEventHappening(WIND_CHANCE)) {
             nextPower = new Wind();
         } else {
             nextPower = this; // remains Lightning
