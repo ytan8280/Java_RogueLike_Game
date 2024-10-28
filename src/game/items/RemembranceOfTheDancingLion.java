@@ -18,8 +18,8 @@ import game.weapons.DivineBeastHead;
  *
  */
 public class RemembranceOfTheDancingLion extends TradeableItem {
-    private final int MAX_HIT_POINTS_INCREASES = 50;
-    private final int MAX_MANA_INCREASES = 100;
+    private static final int MAX_HIT_POINTS_INCREASES = 50;
+    private static final int MAX_MANA_INCREASES = 100;
 
     /**
      * Constructor for RemembranceOfTheDancingLion.
