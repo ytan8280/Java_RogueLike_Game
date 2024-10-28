@@ -94,7 +94,7 @@ public class FlaskOfHealing extends ConsumableItem implements Buyable, Sellable
         seller.removeFromShop(this);
         buyer.addItemToInventory(this);
         buyer.deductBalance(getBuyPrice());
-        return buyer + " bought " + this + " from " + seller;
+        return "";
     }
 
     /**
@@ -121,7 +121,7 @@ public class FlaskOfHealing extends ConsumableItem implements Buyable, Sellable
         seller.removeItemFromInventory(this);
         buyer.addItemToInventory(this);
         seller.addBalance(getSellPrice());
-        return seller + " sold " + this + " to " + buyer;
+        return "";
     }
 
     /**

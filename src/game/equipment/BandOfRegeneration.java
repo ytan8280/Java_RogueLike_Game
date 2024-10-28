@@ -58,9 +58,9 @@ public class BandOfRegeneration extends Accessory implements Buyable {
      */
     @Override
     public String buy(Actor buyer, Trader seller, GameMap map) {
-        buyer.addItemToInventory(this);  // Add the band to the buyer's inventory
-        seller.removeFromShop(this);      // Remove the band from the seller's inventory
-        buyer.deductBalance(getBuyPrice()); // Deduct the buy price from the buyer's balance
-        return ""; // Optionally, return a message confirming the purchase
+        buyer.addItemToInventory(this);
+        seller.removeFromShop(this);
+        buyer.deductBalance(getBuyPrice());
+        return "";
     }
 }

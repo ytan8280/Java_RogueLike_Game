@@ -94,7 +94,7 @@ public class ShadowtreeFragment extends ConsumableItem implements Sellable
         seller.removeItemFromInventory(this);
         buyer.addItemToInventory(this);
         seller.addBalance(getSellPrice());
-        return seller + " sold " + this + " to " + buyer;
+        return "";
     }
 
     /**
