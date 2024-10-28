@@ -125,10 +125,11 @@ public abstract class WeaponItem extends Item implements Weapon
      * @return an `ActionList` containing the available actions for this weapon
      */
     @Override
-    public ActionList allowableActions(Actor otherActor, Location location)
-    {
-        ActionList actions = new ActionList(new AttackAction(otherActor, location.toString(), this));
+    public ActionList allowableActions(Actor otherActor, Location location){
+        ActionList actions = new ActionList();
+        if (!otherActor.hasCapability(Ability.IMMORTAL)) {
+            actions.add(new AttackAction(otherActor, location.toString(), this));
+        }
         return actions;
     }
-
 }

@@ -9,7 +9,7 @@ import edu.monash.fit2099.engine.actions.Action;
 /**
  * The Explosion class handles the logic for causing an explosion, dealing collateral damage to adjacent actors
  * and setting the ground on fire.
- * @author Bryan Ong
+ * @author Bryan Ong, Gurgobind Singh
  */
 public class ExplodeAction extends Action{
 
@@ -34,21 +34,32 @@ public class ExplodeAction extends Action{
      *
      * @param actor The actor causing the explosion.
      * @param map   The game map where the explosion occurs.
-     * @return a descriptive String of the results of the action.
+     * @return an empty String of the results of the action.
      */
 
     @Override
-    public String execute(Actor actor, GameMap map) {
+    public String execute(Actor actor, GameMap map)
+    {
+        String result = "";
+
         Location actorLocation = map.locationOf(actor);
-        for (Exit exit : actorLocation.getExits()) {
-            Location adjacentLocation = exit.getDestination();
-            Actor adjacentActor = adjacentLocation.getActor();
-            if (adjacentActor != null) {
-                adjacentActor.hurt(COLLATERAL_DAMAGE);
+        if (actorLocation != null) {
+            for (Exit exit : actorLocation.getExits()) {
+                Location adjacentLocation = exit.getDestination();
+                Actor adjacentActor = adjacentLocation.getActor();
+                if (adjacentActor != null && adjacentActor.isConscious()) {
+                    adjacentActor.hurt(COLLATERAL_DAMAGE);
+                    if (!adjacentActor.isConscious())
+                    {
+                        adjacentActor.unconscious(actor, map);
+                    }
+                } else {
+                    result += "";
+                }
             }
         }
 
-        return actor + " exploded damaging all surrounding actors.";
+        return result;
     }
 
     /**

@@ -3,11 +3,13 @@ package game.entities.enemies;
 import edu.monash.fit2099.engine.actions.ActionList;
 import edu.monash.fit2099.engine.actors.Actor;
 import edu.monash.fit2099.engine.positions.GameMap;
+import edu.monash.fit2099.engine.positions.Location;
 import game.attributes.Ability;
 import game.behaviours.FollowBehaviour;
 import game.behaviours.StompBehaviour;
 import game.behaviours.WanderBehaviour;
 import game.attributes.Status;
+import game.items.RemembranceOfFurnaceGolem;
 
 /**
  * Class representing the Furnace Golem, a powerful enemy entity that can wander around the map,
@@ -17,7 +19,7 @@ import game.attributes.Status;
  * Extends the abstract Enemy class.
  *
  * Created by Adrian Kristanto
- * Modified by Gurgobind Singh
+ * Modified by Gurgobind Singh, Tan Yan Yi
  */
 public class FurnaceGolem extends Enemy {
     /**
@@ -50,5 +52,26 @@ public class FurnaceGolem extends Enemy {
         }
 
         return actions;
+    }
+
+    /**
+     * Handles the behavior of the Furnace Golem upon becoming unconscious.
+     * When the Golem is defeated, it drops an item called "Remembrance of Furnace Golem" at its location on the map,
+     * allowing players to potentially acquire it as a reward.
+     *
+     * @param actor the actor causing the Furnace Golem to become unconscious
+     * @param map the GameMap on which the Golem is currently located
+     * @return a String describing the Golem's actions upon becoming unconscious, including the dropped item
+     */
+    @Override
+    public String unconscious(Actor actor, GameMap map)
+    {
+        Location actorLocation = map.locationOf(this);
+        if (actorLocation != null)
+        {
+            actorLocation.addItem(new RemembranceOfFurnaceGolem());
+        }
+
+        return this + " drops Remembrance of Furnace Golem.\n" + super.unconscious(actor, map);
     }
 }

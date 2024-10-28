@@ -5,14 +5,14 @@ import edu.monash.fit2099.engine.actors.Actor;
 import edu.monash.fit2099.engine.actors.Behaviour;
 import edu.monash.fit2099.engine.positions.Exit;
 import edu.monash.fit2099.engine.positions.GameMap;
-
-import java.util.Random;
-
 import edu.monash.fit2099.engine.positions.Ground;
 import edu.monash.fit2099.engine.positions.Location;
 import game.actions.ExplodeAction;
 import game.attributes.Ability;
+import game.attributes.Status;
 import game.items.Fire;
+
+import java.util.Random;
 
 /**
  * StompBehaviour represents a stomping attack behaviour that can be performed by an Actor.
@@ -35,35 +35,45 @@ public class StompBehaviour extends Action implements Behaviour {
     private final Random RANDOM = new Random();
 
     /**
+     * The boundary for random number generation (used for calculating chances).
+     */
+    private static final int BOUNDARY = 100;
+
+    /**
      * The percentage chance of successfully stomping the target.
      */
-    private final int STOMP_RATE = 5;
+    private static final int STOMP_RATE = 5;
 
     /**
      * The amount of damage dealt by a successful stomp.
      */
-    private final int STOMP_DAMAGE = 100;
+    private static final int STOMP_DAMAGE = 100;
 
     /**
      * The percentage chance of an explosion occurring after a stomp.
      */
-    private final int EXPLOSION_RATE = 10;
+    private static final int EXPLOSION_RATE = 10;
+
+    /**
+     * The amount of damage dealt by a successful explosion.
+     */
+    private static final int EXPLOSION_DAMAGE = 50;
 
     /**
      * The duration for which the ground will burn.
      */
-    private final int BURN_DURATION = 5;
+    private static final int BURN_DURATION = 5;
 
     /**
      * The amount of damage the fire deals per turn.
      */
-    private final int FIRE_DAMAGE = 5;
+    private static final int FIRE_DAMAGE = 5;
 
     /**
      * The explosion action triggered if the explosion chance occurs.
      * This handles collateral damage and potential environmental effects.
      */
-    private final ExplodeAction EXPLOSION = new ExplodeAction(50);
+    private final ExplodeAction EXPLOSION = new ExplodeAction(EXPLOSION_DAMAGE);
 
     /**
      * Constructor.
@@ -74,6 +84,16 @@ public class StompBehaviour extends Action implements Behaviour {
      */
     public StompBehaviour(Actor target) {
         this.TARGET = target;
+    }
+
+    /**
+     * Determines if an event occurs based on a given chance.
+     *
+     * @param chance the chance (in percentage) for the event to occur
+     * @return true if the event occurs, false otherwise
+     */
+    private boolean happens(int chance) {
+        return RANDOM.nextInt(BOUNDARY) < chance; // Returns true if the random number is less than the chance.
     }
 
     /**
@@ -89,24 +109,23 @@ public class StompBehaviour extends Action implements Behaviour {
     @Override
     public String execute(Actor actor, GameMap map) {
         String result = "";
-        boolean stompOccurred = RANDOM.nextInt(100) < STOMP_RATE;
-        boolean explosionOccurred = RANDOM.nextInt(100) < EXPLOSION_RATE;
 
-        if (stompOccurred) {
+        if (happens(STOMP_RATE)) {
             TARGET.hurt(STOMP_DAMAGE);
             result += actor + " successfully stomps " + TARGET;
         } else {
             result += actor + " misses " + TARGET + ".";
         }
 
-        if (explosionOccurred) {
+        if (happens(EXPLOSION_RATE)) {
             EXPLOSION.execute(actor, map);
             result += "\n" + actor + "'s stomp attack causes a shockwave!";
             igniteGround(actor, map);
         }
 
-        if (!TARGET.isConscious()) {
-            result += "\n" + TARGET.unconscious(actor, map);
+        if (!TARGET.isConscious() && !actor.hasCapability(Status.HOSTILE_TO_ENEMY))
+        {
+            result+= "\n" + TARGET.unconscious(actor, map);
         }
 
         return result;
@@ -130,7 +149,6 @@ public class StompBehaviour extends Action implements Behaviour {
             }
         }
     }
-
 
     /**
      * Returns the Action associated with this behaviour if the target is adjacent to the actor.

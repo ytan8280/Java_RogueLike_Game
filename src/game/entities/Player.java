@@ -25,7 +25,7 @@ import java.util.List;
  * It also includes custom behavior for when the player is unconscious, printing a special "You Died" message when the player dies.
  * Created by:
  * @author Adrian Kristanto
- * Modified by: Gurgobind Singh, Tan Yan Yi
+ * Modified by: Gurgobind Singh, Tan Yan Yi, Bryan Ong
  *
  */
 public class Player extends Actor
@@ -230,6 +230,5 @@ public class Player extends Actor
         return menu.showMenu(this, display);
 
     }
-
 
 }
