@@ -5,6 +5,7 @@ import edu.monash.fit2099.engine.actions.ActionList;
 import edu.monash.fit2099.engine.actors.Actor;
 import edu.monash.fit2099.engine.actors.attributes.BaseActorAttribute;
 import edu.monash.fit2099.engine.actors.attributes.BaseActorAttributes;
+import edu.monash.fit2099.engine.actors.equipment.EquipmentSlot;
 import edu.monash.fit2099.engine.actors.equipment.Equippable;
 import edu.monash.fit2099.engine.displays.Display;
 import edu.monash.fit2099.engine.positions.GameMap;
@@ -157,7 +158,7 @@ public class Player extends Actor
         display.println("Equipment:");
 
         display.print("Helmet: ");
-        Equippable helmet = getEquipment().getHelmet();
+        Equippable helmet = getEquipment().getArmour(EquipmentSlot.HELMET);
         if (helmet == null) {
             display.println("NONE");
         } else {
@@ -165,7 +166,7 @@ public class Player extends Actor
         }
 
         display.print("Chestplate: ");
-        Equippable chestplate = getEquipment().getChestplate();
+        Equippable chestplate = getEquipment().getArmour(EquipmentSlot.CHESTPLATE);
         if (chestplate == null) {
             display.println("NONE");
         } else {
@@ -173,7 +174,7 @@ public class Player extends Actor
         }
 
         display.print("Leggings: ");
-        Equippable leggings = getEquipment().getLeggings();
+        Equippable leggings = getEquipment().getArmour(EquipmentSlot.LEGGINGS);
         if (leggings == null) {
             display.println("NONE");
         } else {
@@ -181,7 +182,7 @@ public class Player extends Actor
         }
 
         display.print("Boots: ");
-        Equippable boots = getEquipment().getBoots();
+        Equippable boots = getEquipment().getArmour(EquipmentSlot.BOOTS);
         if (boots == null) {
             display.println("NONE");
         } else {

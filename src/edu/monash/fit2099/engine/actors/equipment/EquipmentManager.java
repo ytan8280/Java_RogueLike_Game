@@ -3,9 +3,7 @@ package edu.monash.fit2099.engine.actors.equipment;
 import edu.monash.fit2099.engine.actors.Actor;
 import edu.monash.fit2099.engine.positions.GameMap;
 
-import java.util.ArrayList;
-import java.util.Collections;
-import java.util.List;
+import java.util.*;
 
 /**
  * Manages an actor's equipped items, including armor pieces and accessories.
@@ -14,24 +12,9 @@ import java.util.List;
 public class EquipmentManager {
 
     /**
-     * Equipped helmet item.
+     * Equipped armour.
      */
-    private Equippable helmet;
-
-    /**
-     * Equipped chestplate item.
-     */
-    private Equippable chestplate;
-
-    /**
-     * Equipped leggings item.
-     */
-    private Equippable leggings;
-
-    /**
-     * Equipped boots item.
-     */
-    private Equippable boots;
+    private final Map<EquipmentSlot, Equippable> armour = new HashMap<>();
 
     /**
      * List of additional equipped accessories.
@@ -46,17 +29,8 @@ public class EquipmentManager {
      * @param map the game map where the action occurs
      */
     public void tickEquipped(Actor actor, GameMap map) {
-        if (helmet != null) {
-            helmet.tickEquipped(actor, map);
-        }
-        if (chestplate != null) {
-            chestplate.tickEquipped(actor, map);
-        }
-        if (leggings != null) {
-            leggings.tickEquipped(actor, map);
-        }
-        if (boots != null) {
-            boots.tickEquipped(actor, map);
+        for (Equippable equippable : armour.values()) {
+            equippable.tickEquipped(actor, map);
         }
         for (Equippable accessory : accessories) {
             accessory.tickEquipped(actor, map);
@@ -64,39 +38,13 @@ public class EquipmentManager {
     }
 
     /**
-     * Gets the equipped helmet.
+     * Gets the equipped armour in the armour slot.
      *
-     * @return the equipped helmet item, or null if none is equipped
+     * @param equipmentSlot equipment slot of the armour to get
+     * @return the equipped armour in the equipment slot, or null if none is equipped
      */
-    public Equippable getHelmet() {
-        return helmet;
-    }
-
-    /**
-     * Gets the equipped chestplate.
-     *
-     * @return the equipped chestplate item, or null if none is equipped
-     */
-    public Equippable getChestplate() {
-        return chestplate;
-    }
-
-    /**
-     * Gets the equipped leggings.
-     *
-     * @return the equipped leggings item, or null if none is equipped
-     */
-    public Equippable getLeggings() {
-        return leggings;
-    }
-
-    /**
-     * Gets the equipped boots.
-     *
-     * @return the equipped boots item, or null if none is equipped
-     */
-    public Equippable getBoots() {
-        return boots;
+    public Equippable getArmour(EquipmentSlot equipmentSlot) {
+        return armour.get(equipmentSlot);
     }
 
     /**
@@ -109,39 +57,13 @@ public class EquipmentManager {
     }
 
     /**
-     * Sets the equipped helmet.
+     * Sets the equipped armour in the armour slot.
      *
-     * @param helmet the helmet item to equip
+     * @param equipmentSlot equipment slot of the armour to equip
+     * @param equippable the equippable to equip
      */
-    public void setHelmet(Equippable helmet) {
-        this.helmet = helmet;
-    }
-
-    /**
-     * Sets the equipped chestplate.
-     *
-     * @param chestplate the chestplate item to equip
-     */
-    public void setChestplate(Equippable chestplate) {
-        this.chestplate = chestplate;
-    }
-
-    /**
-     * Sets the equipped leggings.
-     *
-     * @param leggings the leggings item to equip
-     */
-    public void setLeggings(Equippable leggings) {
-        this.leggings = leggings;
-    }
-
-    /**
-     * Sets the equipped boots.
-     *
-     * @param boots the boots item to equip
-     */
-    public void setBoots(Equippable boots) {
-        this.boots = boots;
+    public void setArmour(EquipmentSlot equipmentSlot, Equippable equippable) {
+        armour.put(equipmentSlot, equippable);
     }
 
     /**
@@ -151,6 +73,15 @@ public class EquipmentManager {
      */
     public void addAccessory(Equippable accessory) {
         accessories.add(accessory);
+    }
+
+    /**
+     * Sets the equipped armour in the armour slot to null.
+     *
+     * @param equipmentSlot equipment slot of the armour to unequip
+     */
+    public void removeArmour(EquipmentSlot equipmentSlot) {
+        armour.remove(equipmentSlot);
     }
 
     /**
