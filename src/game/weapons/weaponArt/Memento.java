@@ -3,7 +3,6 @@ package game.weapons.weaponArt;
 import edu.monash.fit2099.engine.actors.Actor;
 import edu.monash.fit2099.engine.actors.attributes.BaseActorAttributes;
 import edu.monash.fit2099.engine.positions.GameMap;
-import game.states.PlayerSnapshot;
 import game.states.Stateful;
 import java.util.Random;
 
@@ -25,14 +24,18 @@ public class Memento implements WeaponArt {
     private static final int HEALTH_DAMAGE = 5;
 
     /**
-     * An instance of PlayerSnapshot that manages the saving and restoring of player states.
+     * An instance of Stateful that manages the saving and restoring of player states.
      */
-    private final PlayerSnapshot playerSnapshot = new PlayerSnapshot();
+    private Stateful snapshot;
 
     /**
      * An instance of Random for generating random numbers.
      */
     private final Random RANDOM = new Random();
+
+    public Memento(Stateful snapshot) {
+        this.snapshot = snapshot;
+    }
 
     /**
      * Executes the Memento weapon art on the attacking actor, allowing them to save or restore their state.
@@ -55,8 +58,6 @@ public class Memento implements WeaponArt {
         }
 
         attacker.hurt(HEALTH_DAMAGE);
-
-        Stateful snapshot = playerSnapshot;
 
         String res = "";
         if (RANDOM.nextBoolean()) {

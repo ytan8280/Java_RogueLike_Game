@@ -22,6 +22,7 @@ import game.ground.Wall;
 import game.spawner.EntitySpawner;
 import game.spawner.ManFlySpawner;
 import game.spawner.SpiritSpawner;
+import game.states.PlayerSnapshot;
 import game.weapons.GreatKnife;
 import game.weapons.ShortSword;
 import game.weapons.weaponArt.Lifesteal;
@@ -196,7 +197,7 @@ public class Application {
      * @param gravesiteMap The map to which items will be added.
      */
     private static void addItems(GameMap gravesiteMap) {
-        gravesiteMap.at(5, 8).addItem(new GreatKnife(new Memento()));
+        gravesiteMap.at(5, 8).addItem(new GreatKnife(new Memento(new PlayerSnapshot())));
         gravesiteMap.at(7, 8).addItem(new ShortSword(new Lifesteal()));
         gravesiteMap.at(5, 9).addItem(new GreatKnife(new Quickstep()));
         gravesiteMap.at(6, 5).addItem(new FlaskOfHealing());
