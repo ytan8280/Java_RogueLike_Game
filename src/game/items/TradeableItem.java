@@ -8,8 +8,8 @@ import game.attributes.Ability;
 /**
  * An abstract class representing an item that can be traded by actors in the game.
  *
- * This class extends {@link Item} and implements {@link Tradeable}, defining the essential
- * properties of tradeable items and incorporating the {@link Ability#CAN_TRADE} capability.
+ * This class extends Item and implements Tradeable, defining the essential
+ * properties of tradeable items and incorporating the Ability#CAN_TRADE capability.
  * Each TradeableItem is assigned an itemId, which is set as the item's name.
  *
  * Subclasses are expected to implement the {@code trade} method, which specifies the
