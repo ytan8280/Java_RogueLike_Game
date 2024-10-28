@@ -5,6 +5,7 @@ import edu.monash.fit2099.engine.actions.ActionList;
 import edu.monash.fit2099.engine.actors.Actor;
 import edu.monash.fit2099.engine.actors.attributes.BaseActorAttribute;
 import edu.monash.fit2099.engine.actors.attributes.BaseActorAttributes;
+import edu.monash.fit2099.engine.actors.equipment.Equippable;
 import edu.monash.fit2099.engine.displays.Display;
 import edu.monash.fit2099.engine.positions.GameMap;
 import edu.monash.fit2099.engine.displays.Menu;
@@ -13,6 +14,9 @@ import game.attributes.ExtendedBaseActorAttributes;
 import game.attributes.Status;
 import game.utility.FancyMessage;
 import game.weapons.BareFist;
+
+import java.util.Arrays;
+import java.util.List;
 
 /**
  * Class representing the Player.
@@ -26,6 +30,8 @@ import game.weapons.BareFist;
  */
 public class Player extends Actor
 {
+    private static final float DEFENCE_DAMAGE_REDUCTION_PERCENTAGE = 0.02f;
+
     /**
      * Constructor.
      * Initializes the player's attributes like name, display character, hit points, mana, and strength.
@@ -43,10 +49,11 @@ public class Player extends Actor
         this.addCapability(Status.HOSTILE_TO_ENEMY);
         this.addCapability(Ability.ENTER_GROUND);
         this.addCapability(Ability.PICK_UP_WEAPON);
+        this.addCapability(Ability.CAN_BUY);
         this.setIntrinsicWeapon(new BareFist());
         this.addAttribute(BaseActorAttributes.MANA, new BaseActorAttribute(mana));
         this.addAttribute(ExtendedBaseActorAttributes.STRENGTH, new BaseActorAttribute(strength));
-
+        this.addAttribute(ExtendedBaseActorAttributes.DEFENCE, new BaseActorAttribute(0));
     }
 
     /**
@@ -67,6 +74,16 @@ public class Player extends Actor
     public int getStrength()
     {
         return this.getAttribute(ExtendedBaseActorAttributes.STRENGTH);
+    }
+
+    /**
+     * Returns the player's current defence.
+     *
+     * @return the player's defence
+     */
+    public int getDefence()
+    {
+        return this.getAttribute(ExtendedBaseActorAttributes.DEFENCE);
     }
 
     /**
@@ -119,8 +136,70 @@ public class Player extends Actor
     }
 
     /**
+     * Reduces the player's hit points based on incoming damage, taking into account the player's defence.
+     * The damage is reduced by a percentage determined by the player's defence attribute.
+     *
+     * @param damage the amount of damage to be inflicted on the player
+     */
+    @Override
+    public void hurt(int damage) {
+        int newDamage = Math.max(0, damage - Math.round(damage * DEFENCE_DAMAGE_REDUCTION_PERCENTAGE * getDefence()));
+        super.hurt(newDamage);
+    }
+
+    /**
+     * Displays the player's equipment on the given display.
+     * It checks each equipment slot and prints the item or "NONE" if empty.
+     *
+     * @param display the display used to show equipment information
+     */
+    public void displayEquipment(Display display) {
+        display.println("Equipment:");
+
+        display.print("Helmet: ");
+        Equippable helmet = getEquipment().getHelmet();
+        if (helmet == null) {
+            display.println("NONE");
+        } else {
+            display.println(helmet.toString());
+        }
+
+        display.print("Chestplate: ");
+        Equippable chestplate = getEquipment().getChestplate();
+        if (chestplate == null) {
+            display.println("NONE");
+        } else {
+            display.println(chestplate.toString());
+        }
+
+        display.print("Leggings: ");
+        Equippable leggings = getEquipment().getLeggings();
+        if (leggings == null) {
+            display.println("NONE");
+        } else {
+            display.println(leggings.toString());
+        }
+
+        display.print("Boots: ");
+        Equippable boots = getEquipment().getBoots();
+        if (boots == null) {
+            display.println("NONE");
+        } else {
+            display.println(boots.toString());
+        }
+
+        display.print("Accessories: ");
+        List<Equippable> accessories = getEquipment().getAccessories();
+        if (accessories.isEmpty()) {
+            display.println("NONE");
+        } else {
+            display.println(Arrays.toString(accessories.toArray()));
+        }
+    }
+
+    /**
      * Defines the player's actions for the current turn.
-     * This method is called each turn to determine what the player will do. It displays the player's name, current hit points, mana, and strength.
+     * This method is called each turn to determine what the player will do. It displays the player's name, current hit points, mana, strength, defence, balance, and equipment.
      * If there is a next action queued from the previous turn, it will execute that. Otherwise, the player is shown a menu to choose an action.
      *
      * @param actions    the list of possible actions the player can take during this turn.
@@ -135,6 +214,9 @@ public class Player extends Actor
         display.println(getNameAndHitPoints());
         display.println("Mana: (" + getMana() + "/" + getMaxMana() + ")");
         display.println("Strength: " + getStrength());
+        display.println("Defence: " + getDefence());
+        display.println("Balance: " + getBalance());
+        displayEquipment(display);
 
         if (!isConscious()) {
             display.println(FancyMessage.YOU_DIED);

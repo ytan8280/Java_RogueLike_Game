@@ -23,6 +23,8 @@ import java.util.TreeMap;
  */
 public abstract class Enemy extends Actor
 {
+    private final int coinsDropped;
+
     /**
      * A map holding the behaviours for the enemy.
      * The key is an integer priority, where lower numbers have higher priority.
@@ -35,9 +37,11 @@ public abstract class Enemy extends Actor
      * @param name the name of the enemy
      * @param displayChar the character to represent the enemy on the map
      * @param hitPoints the starting hit points of the enemy
+     * @param coinsDropped the number of coins the enemy drops when killed
      */
-    public Enemy(String name, char displayChar, int hitPoints) {
+    public Enemy(String name, char displayChar, int hitPoints, int coinsDropped) {
         super(name, displayChar, hitPoints);
+        this.coinsDropped = coinsDropped;
     }
 
     /**
@@ -78,6 +82,21 @@ public abstract class Enemy extends Actor
             actions.add(new AttackAction(this, direction));
         }
         return actions;
+    }
+
+    /**
+     * Method that is executed when the enemy is killed by another actor.
+     * Gives the perpetrator the amount of coins specified by the coinsDropped attribute.
+     *
+     * @param actor the perpetrator
+     * @param map   where the actor fell unconscious
+     * @return a string describing what happened when the actor is unconscious
+     */
+    @Override
+    public String unconscious(Actor actor, GameMap map) {
+        String result = super.unconscious(actor, map);
+        actor.addBalance(coinsDropped);
+        return result + ". " + this + " dropped " + coinsDropped + " coins";
     }
 
     /**

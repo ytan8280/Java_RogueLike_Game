@@ -238,6 +238,7 @@ public class GameMap {
                 for (StatusEffect statusEffect : new ArrayList<StatusEffect>(actor.getStatusEffects())) {
                     statusEffect.tick(actorLocations.locationOf(actor), actor);
                 }
+                actor.getEquipment().tickEquipped(actor, this);
             }
         }
 

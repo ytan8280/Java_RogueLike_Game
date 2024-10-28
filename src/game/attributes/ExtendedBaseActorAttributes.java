@@ -7,6 +7,6 @@ package game.attributes;
  */
 public enum ExtendedBaseActorAttributes
 {
-    STRENGTH
-
+    STRENGTH,
+    DEFENCE,
 }

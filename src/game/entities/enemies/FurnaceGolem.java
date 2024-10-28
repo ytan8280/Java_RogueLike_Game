@@ -25,11 +25,11 @@ public class FurnaceGolem extends Enemy {
     /**
      * Constructor.
      *
-     * Initializes the Furnace Golem with a name, display character, and hit points.
+     * Initializes the Furnace Golem with a name, display character, hit points, and coins dropped.
      * The Golem starts with the FIRE_RESISTANT ability and a default behaviour of wandering the map.
      */
     public FurnaceGolem() {
-        super("Furnace Golem", 'A', 1000);
+        super("Furnace Golem", 'A', 1000, 100);
         this.addCapability(Ability.FIRE_RESISTANT);
         this.addBehaviour(999, new WanderBehaviour());
     }

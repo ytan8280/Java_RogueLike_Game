@@ -8,6 +8,7 @@ import edu.monash.fit2099.engine.actors.attributes.ActorAttribute;
 import edu.monash.fit2099.engine.actors.attributes.ActorAttributeOperations;
 import edu.monash.fit2099.engine.actors.attributes.BaseActorAttribute;
 import edu.monash.fit2099.engine.actors.attributes.BaseActorAttributes;
+import edu.monash.fit2099.engine.actors.equipment.EquipmentManager;
 import edu.monash.fit2099.engine.displays.Display;
 import edu.monash.fit2099.engine.displays.Printable;
 import edu.monash.fit2099.engine.weapons.IntrinsicWeapon;
@@ -56,6 +57,10 @@ public abstract class Actor extends GameEntity implements Printable {
     protected float damageMultiplier;
     private final Wallet wallet;
     private IntrinsicWeapon intrinsicWeapon;
+    /**
+     * The actor's equipment
+     */
+    private final EquipmentManager equipment = new EquipmentManager();
 
     /**
      * The constructor of the Actor class.
@@ -395,6 +400,13 @@ public abstract class Actor extends GameEntity implements Printable {
      */
     public IntrinsicWeapon getIntrinsicWeapon() {
         return intrinsicWeapon;
+    }
+
+    /**
+     * @return the equipment of the actor
+     */
+    public EquipmentManager getEquipment() {
+        return equipment;
     }
 
     /**

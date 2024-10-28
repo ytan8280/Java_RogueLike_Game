@@ -21,11 +21,11 @@ public class ManFly extends Enemy
 
     /**
      * Constructor.
-     * Initializes a Man-Fly with a name, display character, and hit points.
+     * Initializes a Man-Fly with a name, display character, hit points, and coins dropped.
      * The Man-Fly has default wandering behavior and poison resistance.
      */
     public ManFly() {
-        super("Man-Fly", '%', 50);
+        super("Man-Fly", '%', 50, 5);
         this.addBehaviour(999, new WanderBehaviour());
         this.addCapability(Ability.POISON_RESISTANT);
     }
