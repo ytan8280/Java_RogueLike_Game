@@ -35,8 +35,8 @@ public class RemembranceOfTheDancingLion extends TradeableItem {
      * Upon trading, this item is removed from the actor's inventory, and the actor's maximum health and mana are increased.
      * A Divine Beast Head item with a Wind divine power is also added to the actor's inventory.
      *
-     * @param actor the {@link Actor} initiating the trade
-     * @param map the {@link GameMap} where the trade is taking place
+     * @param actor the actor initiating the trade
+     * @param map the gamemap where the trade is taking place
      * @return a string message detailing the result of the trade, including the attribute increases and item exchange
      */
     @Override

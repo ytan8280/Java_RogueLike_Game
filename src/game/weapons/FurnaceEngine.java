@@ -32,9 +32,9 @@ public class FurnaceEngine extends WeaponItem {
      * This attack employs a stomp behavior to perform the action,
      * dealing damage to the target.
      *
-     * @param attacker the {@link Actor} performing the attack
-     * @param target the {@link Actor} being attacked
-     * @param map the {@link GameMap} where the attack occurs
+     * @param attacker the actor performing the attack
+     * @param target the actor being attacked
+     * @param map the gamemap where the attack occurs
      * @return a string detailing the result of the stomp attack,
      *         including any damage dealt or effects triggered
      */
