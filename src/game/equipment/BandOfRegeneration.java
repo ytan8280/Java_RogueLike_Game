@@ -4,8 +4,7 @@ import edu.monash.fit2099.engine.actors.Actor;
 import edu.monash.fit2099.engine.positions.GameMap;
 import game.merchant.Buyable;
 import game.merchant.Trader;
-
-import java.util.Random;
+import game.utility.RandomChance;
 
 /**
  * Class representing a Band of Regeneration accessory that can heal an actor over time.
@@ -33,7 +32,7 @@ public class BandOfRegeneration extends Accessory implements Buyable {
     @Override
     public void tickEquipped(Actor actor, GameMap map) {
         // Generate a random number to determine if healing occurs
-        if (new Random().nextInt(0, 100) < HEALING_CHANCE) {
+        if (RandomChance.isEventHappening(HEALING_CHANCE)) {
             actor.heal(HEALING_AMOUNT); // Heal the actor if the condition is met
         }
     }
