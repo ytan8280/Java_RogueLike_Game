@@ -31,8 +31,8 @@ public class RemembranceOfFurnaceGolem extends TradeableItem {
      * Upon trading, this item is removed from the actor's inventory, the actor receives a Furnace Engine,
      * and a Regeneration effect is applied to the actor to gradually restore health.
      *
-     * @param actor the {@link Actor} initiating the trade
-     * @param map the {@link GameMap} where the trade is taking place
+     * @param actor the actor initiating the trade
+     * @param map the gamemap where the trade is taking place
      * @return a string message detailing the result of the trade, including the item and effect received
      */
     @Override
