@@ -20,8 +20,8 @@ public interface Tradeable {
      * Implementing classes should define the specific trading behavior,
      * including any conditions, effects, or items exchanged as part of the trade.
      *
-     * @param actor the {@link Actor} initiating the trade
-     * @param map the {@link GameMap} where the trade is taking place
+     * @param actor the actor initiating the trade
+     * @param map the gamemap where the trade is taking place
      * @return a string message detailing the result of the trade action, including any items received,
      *         effects triggered, or relevant status updates
      */

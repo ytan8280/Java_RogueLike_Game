@@ -22,8 +22,8 @@ public class TradeAction extends Action {
     /**
      * Constructor for TradeAction.
      *
-     * @param trader the {@link Actor} initiating or performing the trade
-     * @param tradeableItem the {@link Tradeable} item being exchanged in the trade
+     * @param trader the actor initiating or performing the trade
+     * @param tradeableItem the tradeable item being exchanged in the trade
      */
     public TradeAction(Actor trader, Tradeable tradeableItem) {
         this.trader = trader;
@@ -35,8 +35,8 @@ public class TradeAction extends Action {
      * with the trader. The result of the trade is determined by the trade logic
      * within the item.
      *
-     * @param actor the {@link Actor} performing the trade
-     * @param map the {@link GameMap} where the trade is occurring
+     * @param actor the actor performing the trade
+     * @param map the gamemap where the trade is occurring
      * @return a descriptive string detailing the trade outcome
      */
     @Override
@@ -48,7 +48,7 @@ public class TradeAction extends Action {
     /**
      * Returns a description of this trade action for the menu display.
      *
-     * @param actor the {@link Actor} who would perform this action
+     * @param actor the actor who would perform this action
      * @return a string describing the trade action
      */
     @Override

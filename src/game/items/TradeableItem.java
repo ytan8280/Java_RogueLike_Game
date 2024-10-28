@@ -55,8 +55,8 @@ public abstract class TradeableItem extends Item implements Tradeable {
      * Implementing classes should define the trade behavior, detailing any items exchanged
      * or effects applied as a result of the trade.
      *
-     * @param actor the {@link Actor} initiating the trade
-     * @param map the {@link GameMap} where the trade is occurring
+     * @param actor the actor initiating the trade
+     * @param map the gamemap where the trade is occurring
      * @return a {@code String} describing the result or outcome of the trade
      */
     @Override

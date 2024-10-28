@@ -6,8 +6,7 @@ import edu.monash.fit2099.engine.actors.Behaviour;
 import edu.monash.fit2099.engine.positions.GameMap;
 import game.attributes.Ability;
 import game.effects.PoisonEffect;
-
-import java.util.Random;
+import game.utility.RandomChance;
 
 /**
  * Class representing a Sting Action where the Man-Fly stings the target.
@@ -22,11 +21,6 @@ public class StingBehaviour extends Action implements Behaviour
      * The target of the sting attack.
      */
     private final Actor TARGET;
-
-    /**
-     * The boundary for random number generation (used for calculating chances).
-     */
-    private static final int BOUNDARY = 100;
 
     /**
      * The chance to hit with the sting attack (25%).
@@ -54,11 +48,6 @@ public class StingBehaviour extends Action implements Behaviour
     private static final int POISON_DURATION = 2;
 
     /**
-     * Random number generator used to determine the outcome of the sting action.
-     */
-    private final Random RANDOM = new Random();
-
-    /**
      * Constructor for the StingAction.
      * Initializes the sting action with the target actor.
      *
@@ -66,16 +55,6 @@ public class StingBehaviour extends Action implements Behaviour
      */
     public StingBehaviour(Actor target) {
         this.TARGET = target;
-    }
-
-    /**
-     * Determines if an event occurs based on a given chance.
-     *
-     * @param chance the chance (in percentage) for the event to occur
-     * @return true if the event occurs, false otherwise
-     */
-    private boolean happens(int chance) {
-        return RANDOM.nextInt(BOUNDARY) < chance; // Returns true if the random number is less than the chance.
     }
 
     /**
@@ -90,12 +69,12 @@ public class StingBehaviour extends Action implements Behaviour
     public String execute(Actor actor, GameMap map) {
         String result = "";
         // Check if the attack hits
-        if (happens(HIT_CHANCE)) {
+        if (RandomChance.isEventHappening(HIT_CHANCE)) {
             TARGET.hurt(DAMAGE);
             result += actor + " stings " + TARGET;
 
             // Check if poison is applied
-            if (happens(POISON_CHANCE))
+            if (RandomChance.isEventHappening(POISON_CHANCE))
             {
                 if (!TARGET.hasCapability(Ability.POISON_RESISTANT))
                 {

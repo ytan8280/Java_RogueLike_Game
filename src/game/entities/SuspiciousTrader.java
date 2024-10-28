@@ -40,9 +40,9 @@ public class SuspiciousTrader extends Actor {
      * Returns an ActionList of trade actions for the items in the other actor's inventory
      * that can be traded with the Suspicious Trader.
      *
-     * @param otherActor the {@link Actor} interacting with the Suspicious Trader
+     * @param otherActor the actor interacting with the Suspicious Trader
      * @param direction the direction from which the other actor is approaching
-     * @param map the {@link GameMap} where the interaction occurs
+     * @param map the gamemap where the interaction occurs
      * @return an ActionList containing available trade actions
      */
     @Override
@@ -66,7 +66,7 @@ public class SuspiciousTrader extends Actor {
      *
      * @param actions the list of possible actions
      * @param lastAction the last action performed
-     * @param map the current {@link GameMap}
+     * @param map the current gamemap
      * @param display the display to use for showing messages
      * @return a DoNothingAction, as the Suspicious Trader does not engage actively in the game
      */
