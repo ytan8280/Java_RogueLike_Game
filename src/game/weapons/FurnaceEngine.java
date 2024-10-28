@@ -21,7 +21,7 @@ public class FurnaceEngine extends WeaponItem {
     /**
      * Constructor for the Furnace Engine.
      *
-     * @param weaponArt the {@link WeaponArt} associated with the weapon
+     * @param weaponArt the WeaponArt associated with the weapon
      */
     public FurnaceEngine(WeaponArt weaponArt) {
         super("Furnace Engine", 'E', 100, "stomps", 5, weaponArt);
